@@ -66,24 +66,24 @@ export function Modal({
       aria-describedby={description ? descriptionId : undefined}
     >
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px] transition-opacity"
+        className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       <div
         className={cn(
-          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl',
+          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-white/[0.10] bg-[#121215] shadow-2xl',
           sizeClasses[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
           <div>
-            <h2 id={titleId} className="text-base font-semibold text-slate-900">
+            <h2 id={titleId} className="text-base font-semibold text-white">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-slate-500">
+              <p id={descriptionId} className="mt-1 text-sm text-zinc-400">
                 {description}
               </p>
             )}
@@ -92,7 +92,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+            className="cursor-pointer rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -101,7 +101,7 @@ export function Modal({
         <div className="overflow-y-auto px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] bg-white/[0.02] px-6 py-4">
             {footer}
           </div>
         )}

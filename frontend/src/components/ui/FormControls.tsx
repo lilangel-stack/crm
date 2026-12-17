@@ -19,25 +19,25 @@ function FieldWrapper({ id, label, hint, error, required, children }: FieldWrapp
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-slate-700">
+        <label htmlFor={id} className="block text-xs font-medium tracking-wide text-zinc-300">
           {label}
-          {required && <span className="ml-0.5 text-red-500">*</span>}
+          {required && <span className="ml-0.5 text-rose-400">*</span>}
         </label>
       )}
       {children}
       {error ? (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-rose-400">
           {error}
         </p>
       ) : (
-        hint && <p className="text-xs text-slate-500">{hint}</p>
+        hint && <p className="text-xs text-zinc-500">{hint}</p>
       )}
     </div>
   );
 }
 
 const baseFieldClass =
-  'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500';
+  'block w-full rounded-lg border bg-[#161619] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:bg-zinc-900/60 disabled:text-zinc-500';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -58,8 +58,8 @@ export function Input({ id, label, hint, error, required, className, ...props }:
         className={cn(
           baseFieldClass,
           error
-            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100',
+            ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
+            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
           className,
         )}
         {...props}
@@ -104,19 +104,19 @@ export function Select({
         className={cn(
           baseFieldClass,
           error
-            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100',
+            ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
+            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
           className,
         )}
         {...props}
       >
         {placeholder && (
-          <option value="" disabled>
+          <option value="" disabled className="bg-[#141417] text-zinc-500">
             {placeholder}
           </option>
         )}
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <option key={option.value} value={option.value} className="bg-[#141417] text-zinc-100">
             {option.label}
           </option>
         ))}
@@ -154,8 +154,8 @@ export function Textarea({
         className={cn(
           baseFieldClass,
           error
-            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100',
+            ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
+            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
           className,
         )}
         {...props}

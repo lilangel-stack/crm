@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
 import { useAuth } from '../../app/providers/useAuth';
 import { useToast } from '../../components/feedback/useToast';
-import { Badge, Button, Card, Input } from '../../components/ui';
+import { Button, Input } from '../../components/ui';
 import { ApiClientError } from '../../services/http-client';
 
 export function LoginPage() {
@@ -55,25 +55,24 @@ export function LoginPage() {
   };
 
   return (
-    <Card className="p-6 sm:p-8">
-      <div className="space-y-2">
-        <Badge variant="info">Acceso al CRM</Badge>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Iniciar sesión</h1>
-        <p className="text-sm text-slate-500">
-          Ingresa tus credenciales para acceder al panel asignado a tu rol.
+    <div className="space-y-6">
+      <div className="space-y-1.5 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Iniciar sesión</h1>
+        <p className="text-sm text-zinc-400">
+          Ingresa tus credenciales para acceder a tu panel CRM.
         </p>
       </div>
 
       {formError && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
         >
           {formError}
         </p>
       )}
 
-      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-4">
         <Input
           label="Correo electrónico"
           type="email"
@@ -101,7 +100,7 @@ export function LoginPage() {
         <div className="flex items-center justify-end">
           <Link
             to="/forgot-password"
-            className="text-xs font-medium text-blue-600 hover:text-blue-700"
+            className="text-xs font-medium text-zinc-400 transition-colors hover:text-white"
           >
             ¿Olvidaste tu contraseña?
           </Link>
@@ -112,12 +111,21 @@ export function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-white/[0.08]" />
+        <span className="text-[11px] text-zinc-500">o</span>
+        <div className="h-px flex-1 bg-white/[0.08]" />
+      </div>
+
+      <p className="text-center text-sm text-zinc-400">
         ¿Aún no tienes cuenta de cliente?{' '}
-        <Link to="/register" className="font-semibold text-blue-600 hover:text-blue-700">
+        <Link
+          to="/register"
+          className="font-medium text-white underline underline-offset-4 transition-colors hover:text-zinc-300"
+        >
           Crear cuenta
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

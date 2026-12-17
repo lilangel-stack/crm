@@ -8,7 +8,7 @@ export function ProtectedRoute() {
 
   if (isBootstrapping) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-[#08080a]">
         <LoadingState message="Verificando sesión segura..." />
       </div>
     );

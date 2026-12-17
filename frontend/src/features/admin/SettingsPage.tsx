@@ -68,8 +68,8 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Configuración General</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Configuración General</h1>
+        <p className="mt-1 text-sm text-zinc-400">
           Parámetros globales de la plataforma CRM. Cada modificación queda registrada en auditoría.
         </p>
       </div>
@@ -95,14 +95,14 @@ export function SettingsPage() {
               <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end">
                 <div className="flex-1">
                   {typeof currentDraft === 'boolean' ? (
-                    <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                    <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-white/[0.10] bg-[#161619] px-3.5 py-2.5 text-sm font-medium text-zinc-200">
                       <input
                         type="checkbox"
                         checked={currentDraft}
                         onChange={(e) =>
                           setDrafts((prev) => ({ ...prev, [item.key]: e.target.checked }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                        className="h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
                       />
                       <span>{currentDraft ? 'Habilitado' : 'Deshabilitado'}</span>
                     </label>

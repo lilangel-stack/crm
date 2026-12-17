@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
 import { useAuth } from '../../app/providers/useAuth';
 import { useToast } from '../../components/feedback/useToast';
-import { Badge, Button, Card, Input } from '../../components/ui';
+import { Button, Input } from '../../components/ui';
 import { ApiClientError } from '../../services/http-client';
 
 interface RegisterErrors {
@@ -80,25 +80,24 @@ export function RegisterPage() {
   };
 
   return (
-    <Card className="p-6 sm:p-8">
-      <div className="space-y-2">
-        <Badge variant="neutral">Portal de Clientes</Badge>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Crear cuenta</h1>
-        <p className="text-sm text-slate-500">
-          El registro público crea una cuenta de cliente sujeta a la configuración del sistema.
+    <div className="space-y-6">
+      <div className="space-y-1.5 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Crear cuenta</h1>
+        <p className="text-sm text-zinc-400">
+          El registro público crea una cuenta de cliente en el portal.
         </p>
       </div>
 
       {formError && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
         >
           {formError}
         </p>
       )}
 
-      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Nombre"
@@ -160,12 +159,15 @@ export function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-zinc-400">
         ¿Ya tienes una cuenta?{' '}
-        <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700">
+        <Link
+          to="/login"
+          className="font-medium text-white underline underline-offset-4 transition-colors hover:text-zinc-300"
+        >
           Iniciar sesión
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

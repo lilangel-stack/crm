@@ -34,8 +34,8 @@ export function ClientDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Portal de Cliente</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Portal de Cliente</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             {data.account.companyName
               ? `Cuenta empresarial: ${data.account.companyName}`
               : 'Resumen privado asociado exclusivamente a tu cuenta.'}
@@ -53,17 +53,17 @@ export function ClientDashboardPage() {
           label="Ejecutivo asignado"
           value={data.account.assignedExecutive?.name ?? 'Sin asignar'}
           helperText={data.account.assignedExecutive?.email ?? 'Contacto en asignación'}
-          icon={<UserCircleIcon className="h-5 w-5" />}
+          icon={<UserCircleIcon className="h-4 w-4" />}
         />
         <StatCard
           label="Actividades visibles"
           value={data.kpis.visibleActivitiesCount}
-          icon={<ActivityIcon className="h-5 w-5" />}
+          icon={<ActivityIcon className="h-4 w-4" />}
         />
         <StatCard
           label="Notificaciones sin leer"
           value={data.kpis.unreadNotificationsCount}
-          icon={<BellIcon className="h-5 w-5" />}
+          icon={<BellIcon className="h-4 w-4" />}
         />
       </section>
 
@@ -74,7 +74,7 @@ export function ClientDashboardPage() {
           action={
             <Link
               to="/client/activities"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+              className="text-xs font-medium text-zinc-300 transition-colors hover:text-white"
             >
               Ver historial →
             </Link>
@@ -89,17 +89,17 @@ export function ClientDashboardPage() {
             />
           </div>
         ) : (
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-4 divide-y divide-white/[0.06]">
             {data.recentActivities.map((act) => (
               <div key={act.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div>
                   <div className="flex items-center gap-2">
                     <Badge variant="info">{act.type}</Badge>
-                    <span className="font-medium text-slate-900">{act.subject}</span>
+                    <span className="font-medium text-zinc-100">{act.subject}</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">Ejecutivo: {act.performedByName}</p>
+                  <p className="mt-1 text-xs text-zinc-400">Ejecutivo: {act.performedByName}</p>
                 </div>
-                <span className="text-xs text-slate-400 tabular-nums">
+                <span className="text-xs text-zinc-500 tabular-nums">
                   {new Date(act.occurredAt).toLocaleDateString('es-CO')}
                 </span>
               </div>

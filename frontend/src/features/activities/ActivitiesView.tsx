@@ -126,8 +126,8 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
       header: 'Interacción',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">{row.subject}</p>
-          {row.description && <p className="mt-0.5 text-xs text-slate-500">{row.description}</p>}
+          <p className="font-medium text-zinc-100">{row.subject}</p>
+          {row.description && <p className="mt-0.5 text-xs text-zinc-400">{row.description}</p>}
         </div>
       ),
     },
@@ -138,8 +138,8 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
             header: 'Cliente / Responsable',
             render: (row: ActivityItem) => (
               <div>
-                <p className="text-slate-900">{row.customerName}</p>
-                <p className="text-xs text-slate-500">Por {row.performedByName}</p>
+                <p className="text-zinc-100">{row.customerName}</p>
+                <p className="text-xs text-zinc-400">Por {row.performedByName}</p>
               </div>
             ),
           },
@@ -159,7 +159,7 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
             key: 'performedBy',
             header: 'Ejecutivo',
             render: (row: ActivityItem) => (
-              <span className="text-slate-700">{row.performedByName}</span>
+              <span className="text-zinc-300">{row.performedByName}</span>
             ),
           },
         ]),
@@ -168,7 +168,7 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
       header: 'Fecha',
       align: 'right',
       render: (row) => (
-        <span className="text-xs text-slate-500 tabular-nums">
+        <span className="text-xs text-zinc-400 tabular-nums">
           {new Date(row.occurredAt).toLocaleDateString('es-CO')}
         </span>
       ),
@@ -179,10 +179,10 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
             {mode === 'client' ? 'Historial de Actividades' : 'Actividades e Interacciones'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-zinc-400">
             {mode === 'client'
               ? 'Interacciones visibles compartidas por tu equipo comercial.'
               : 'Registro cronológico de llamadas, correos, reuniones y notas con visibilidad controlada.'}
@@ -210,7 +210,7 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
         toolbar={
           <>
             <div className="relative w-full sm:max-w-xs">
-              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
+              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-500" />
               <input
                 type="search"
                 value={search}
@@ -220,7 +220,7 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
                 }}
                 placeholder="Buscar asunto o detalle..."
                 aria-label="Buscar actividades"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.10] bg-[#161619] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-white/30 focus:ring-2 focus:ring-white/10 focus:outline-none"
               />
             </div>
 
@@ -300,12 +300,12 @@ export function ActivitiesView({ mode }: ActivitiesViewProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-zinc-300">
               <input
                 type="checkbox"
                 checked={isVisibleToClient}
                 onChange={(e) => setIsVisibleToClient(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                className="h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
               />
               <span>Visible para el cliente en su portal</span>
             </label>

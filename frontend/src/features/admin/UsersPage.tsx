@@ -210,10 +210,10 @@ export function UsersPage() {
       header: 'Usuario',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-zinc-100">
             {row.firstName} {row.lastName}
           </p>
-          <p className="text-xs text-slate-500">{row.email}</p>
+          <p className="text-xs text-zinc-400">{row.email}</p>
         </div>
       ),
     },
@@ -262,8 +262,8 @@ export function UsersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Gestión de Usuarios</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Gestión de Usuarios</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Administra cuentas, estados y asignación de roles RBAC con revocación inmediata de
             sesiones.
           </p>
@@ -281,7 +281,7 @@ export function UsersPage() {
         toolbar={
           <>
             <div className="relative w-full sm:max-w-xs">
-              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
+              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-500" />
               <input
                 type="search"
                 value={search}
@@ -291,7 +291,7 @@ export function UsersPage() {
                 }}
                 placeholder="Buscar por nombre o correo..."
                 aria-label="Buscar usuarios"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.10] bg-[#161619] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-white/30 focus:ring-2 focus:ring-white/10 focus:outline-none"
               />
             </div>
 
@@ -368,18 +368,20 @@ export function UsersPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-slate-700">Roles asignados *</legend>
+            <legend className="text-xs font-medium tracking-wide text-zinc-300">
+              Roles asignados *
+            </legend>
             <div className="grid grid-cols-2 gap-2">
               {roles.map((role) => (
                 <label
                   key={role.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.10] bg-[#161619] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.06]"
                 >
                   <input
                     type="checkbox"
                     checked={selectedRoles.includes(role.code)}
                     onChange={() => setSelectedRoles((prev) => toggleRoleInList(prev, role.code))}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                    className="h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
                   />
                   <span>{role.name}</span>
                 </label>
@@ -436,18 +438,20 @@ export function UsersPage() {
             ]}
           />
           <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-slate-700">Roles asignados</legend>
+            <legend className="text-xs font-medium tracking-wide text-zinc-300">
+              Roles asignados
+            </legend>
             <div className="grid grid-cols-2 gap-2">
               {roles.map((role) => (
                 <label
                   key={role.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.10] bg-[#161619] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.06]"
                 >
                   <input
                     type="checkbox"
                     checked={editRoles.includes(role.code)}
                     onChange={() => setEditRoles((prev) => toggleRoleInList(prev, role.code))}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                    className="h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
                   />
                   <span>{role.name}</span>
                 </label>

@@ -78,8 +78,8 @@ export function ClientProfilePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Mi Perfil</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Mi Perfil</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Consulta y actualiza únicamente la información asociada a tu propia cuenta.
           </p>
         </div>
@@ -137,14 +137,12 @@ export function ClientProfilePage() {
           />
           <div className="mt-5">
             {profile?.assignedExecutive ? (
-              <div className="rounded-lg bg-slate-50 p-4">
-                <p className="text-sm font-semibold text-slate-900">
-                  {profile.assignedExecutive.name}
-                </p>
-                <p className="mt-1 text-xs text-slate-600">{profile.assignedExecutive.email}</p>
+              <div className="rounded-xl border border-white/[0.08] bg-[#161619] p-4">
+                <p className="text-sm font-semibold text-white">{profile.assignedExecutive.name}</p>
+                <p className="mt-1 text-xs text-zinc-400">{profile.assignedExecutive.email}</p>
               </div>
             ) : (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-zinc-500">
                 Aún no tienes un ejecutivo comercial asignado.
               </p>
             )}

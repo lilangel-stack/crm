@@ -242,10 +242,10 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
       header: 'Cliente',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-zinc-100">
             {row.companyName ?? `${row.firstName} ${row.lastName}`}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-400">
             {row.firstName} {row.lastName} · {row.email}
           </p>
         </div>
@@ -273,7 +273,7 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
             ))}
           </div>
         ) : (
-          <span className="text-xs text-slate-400">Sin asignar</span>
+          <span className="text-xs text-zinc-500">Sin asignar</span>
         ),
     },
     {
@@ -312,10 +312,10 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
             {isAdmin ? 'Gestión de Clientes' : 'Mis Clientes Asignados'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-zinc-400">
             {isAdmin
               ? 'Cartera global de clientes y asignaciones a ejecutivos comerciales.'
               : 'Cartera aislada exclusivamente a los clientes asignados a tu perfil.'}
@@ -338,7 +338,7 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
         toolbar={
           <>
             <div className="relative w-full sm:max-w-xs">
-              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
+              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-500" />
               <input
                 type="search"
                 value={search}
@@ -348,7 +348,7 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
                 }}
                 placeholder="Buscar por empresa, nombre o correo..."
                 aria-label="Buscar clientes"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.10] bg-[#161619] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-white/30 focus:ring-2 focus:ring-white/10 focus:outline-none"
               />
             </div>
 
@@ -466,22 +466,22 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
         {assigningCustomer && (
           <div className="space-y-5">
             <div className="space-y-2">
-              <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+              <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
                 Asignaciones activas
               </p>
               {assigningCustomer.activeAssignments.length === 0 ? (
-                <p className="text-sm text-slate-500">Sin empleados asignados todavía.</p>
+                <p className="text-sm text-zinc-500">Sin empleados asignados todavía.</p>
               ) : (
                 <div className="space-y-2">
                   {assigningCustomer.activeAssignments.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between rounded-lg border border-slate-200 px-3.5 py-2.5"
+                      className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#161619] px-3.5 py-2.5"
                     >
                       <div>
-                        <p className="text-sm font-medium text-slate-900">
+                        <p className="text-sm font-medium text-zinc-100">
                           {item.employeeName}{' '}
-                          <span className="text-xs text-slate-500">({item.employeeCode})</span>
+                          <span className="text-xs text-zinc-400">({item.employeeCode})</span>
                         </p>
                         {item.isPrimary && <Badge variant="info">Responsable principal</Badge>}
                       </div>
@@ -500,7 +500,7 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
 
             <form
               onSubmit={(e) => void handleAssignEmployee(e)}
-              className="space-y-3 border-t border-slate-200 pt-4"
+              className="space-y-3 border-t border-white/[0.08] pt-4"
             >
               <Select
                 label="Asignar empleado"
@@ -514,12 +514,12 @@ export function CustomersManagementView({ mode }: CustomersManagementViewProps) 
                 }))}
               />
 
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300">
                 <input
                   type="checkbox"
                   checked={isPrimary}
                   onChange={(e) => setIsPrimary(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                  className="h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
                 />
                 <span>Marcar como responsable principal</span>
               </label>

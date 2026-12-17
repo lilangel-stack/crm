@@ -65,9 +65,9 @@ export function AuditLogsPage() {
       header: 'Entidad',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">{row.entityType}</p>
+          <p className="font-medium text-zinc-100">{row.entityType}</p>
           {row.entityId && (
-            <p className="font-mono text-[11px] text-slate-400">{row.entityId.slice(0, 13)}…</p>
+            <p className="font-mono text-[11px] text-zinc-500">{row.entityId.slice(0, 13)}…</p>
           )}
         </div>
       ),
@@ -78,13 +78,13 @@ export function AuditLogsPage() {
       render: (row) =>
         row.actor ? (
           <div>
-            <p className="text-slate-900">
+            <p className="text-zinc-100">
               {row.actor.firstName} {row.actor.lastName}
             </p>
-            <p className="text-xs text-slate-500">{row.actor.email}</p>
+            <p className="text-xs text-zinc-400">{row.actor.email}</p>
           </div>
         ) : (
-          <span className="text-xs text-slate-400">Anónimo / Sistema</span>
+          <span className="text-xs text-zinc-500">Anónimo / Sistema</span>
         ),
     },
     {
@@ -92,7 +92,7 @@ export function AuditLogsPage() {
       header: 'Fecha y hora',
       align: 'right',
       render: (row) => (
-        <span className="text-xs text-slate-500 tabular-nums">
+        <span className="text-xs text-zinc-400 tabular-nums">
           {new Date(row.createdAt).toLocaleString('es-CO')}
         </span>
       ),
@@ -102,8 +102,8 @@ export function AuditLogsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Auditoría del Sistema</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Auditoría del Sistema</h1>
+        <p className="mt-1 text-sm text-zinc-400">
           Registro inmutable (append-only) de accesos, seguridad y operaciones críticas.
         </p>
       </div>

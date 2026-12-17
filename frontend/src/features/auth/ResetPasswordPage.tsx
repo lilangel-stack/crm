@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '../../components/feedback/useToast';
-import { Badge, Button, Card, Input } from '../../components/ui';
+import { Button, Input } from '../../components/ui';
 import { authService } from '../../services/auth.service';
 import { ApiClientError } from '../../services/http-client';
 
@@ -52,11 +52,10 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <Card className="p-6 sm:p-8">
-      <div className="space-y-2">
-        <Badge variant="warning">Restablecimiento</Badge>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Nueva contraseña</h1>
-        <p className="text-sm text-slate-500">
+    <div className="space-y-6">
+      <div className="space-y-1.5 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Nueva contraseña</h1>
+        <p className="text-sm text-zinc-400">
           Establece una nueva clave segura. Todas las sesiones anteriores se cerrarán.
         </p>
       </div>
@@ -64,13 +63,13 @@ export function ResetPasswordPage() {
       {error && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
         >
           {error}
         </p>
       )}
 
-      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-4">
         <Input
           label="Nueva contraseña"
           type="password"
@@ -94,11 +93,11 @@ export function ResetPasswordPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
-        <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700">
+      <p className="text-center text-sm text-zinc-400">
+        <Link to="/login" className="font-medium text-white transition-colors hover:text-zinc-300">
           ← Volver a iniciar sesión
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

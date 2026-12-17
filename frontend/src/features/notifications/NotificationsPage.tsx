@@ -72,8 +72,8 @@ export function NotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Notificaciones</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Notificaciones</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Alertas privadas dirigidas exclusivamente a tu cuenta ({unreadCount} sin leer).
           </p>
         </div>
@@ -97,7 +97,7 @@ export function NotificationsPage() {
           {items.map((item) => (
             <Card
               key={item.id}
-              className={item.isRead ? 'bg-white' : 'border-blue-200 bg-blue-50/40'}
+              className={item.isRead ? 'bg-[#111113]' : 'border-white/[0.18] bg-[#16161a]'}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1">
@@ -105,10 +105,10 @@ export function NotificationsPage() {
                     <Badge variant={item.isRead ? 'neutral' : 'info'} dot={!item.isRead}>
                       {item.isRead ? 'Leída' : 'Nueva'}
                     </Badge>
-                    <h2 className="text-sm font-semibold text-slate-900">{item.title}</h2>
+                    <h2 className="text-sm font-semibold text-white">{item.title}</h2>
                   </div>
-                  <p className="text-sm text-slate-600">{item.message}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm text-zinc-300">{item.message}</p>
+                  <p className="text-xs text-zinc-500">
                     {new Date(item.createdAt).toLocaleString('es-CO')}
                   </p>
                 </div>

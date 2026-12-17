@@ -5,20 +5,20 @@ import { ToastContext, type ToastInput, type ToastItem, type ToastVariant } from
 
 const variantStyles: Record<ToastVariant, { container: string; icon: string }> = {
   info: {
-    container: 'border-blue-200 bg-white text-slate-900',
-    icon: 'text-blue-600',
+    container: 'border-white/15 bg-[#151518] text-zinc-100',
+    icon: 'text-zinc-200',
   },
   success: {
-    container: 'border-emerald-200 bg-white text-slate-900',
-    icon: 'text-emerald-600',
+    container: 'border-emerald-500/30 bg-[#151518] text-zinc-100',
+    icon: 'text-emerald-400',
   },
   warning: {
-    container: 'border-amber-200 bg-white text-slate-900',
-    icon: 'text-amber-600',
+    container: 'border-amber-500/30 bg-[#151518] text-zinc-100',
+    icon: 'text-amber-400',
   },
   error: {
-    container: 'border-red-200 bg-white text-slate-900',
-    icon: 'text-red-600',
+    container: 'border-rose-500/30 bg-[#151518] text-zinc-100',
+    icon: 'text-rose-400',
   },
 };
 
@@ -76,22 +76,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={toast.id}
             role="status"
             className={cn(
-              'pointer-events-auto flex items-start gap-3 rounded-xl border p-4 shadow-lg',
+              'pointer-events-auto flex items-start gap-3 rounded-xl border p-4 shadow-2xl backdrop-blur-md',
               variantStyles[toast.variant].container,
             )}
           >
             <ToastIcon variant={toast.variant} />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-slate-900">{toast.title}</p>
+              <p className="text-sm font-semibold text-white">{toast.title}</p>
               {toast.description && (
-                <p className="mt-1 text-xs text-slate-600">{toast.description}</p>
+                <p className="mt-1 text-xs text-zinc-400">{toast.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Cerrar notificación"
-              className="cursor-pointer rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="cursor-pointer rounded-md p-1 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-white"
             >
               <CloseIcon className="h-4 w-4" />
             </button>

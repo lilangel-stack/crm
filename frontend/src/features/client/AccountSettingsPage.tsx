@@ -48,10 +48,10 @@ export function AccountSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">
           Configuración de Cuenta
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-zinc-400">
           Actualiza tu contraseña de acceso. Por seguridad, tus demás sesiones activas se cerrarán.
         </p>
       </div>
@@ -65,7 +65,7 @@ export function AccountSettingsPage() {
         {error && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+            className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
           >
             {error}
           </p>

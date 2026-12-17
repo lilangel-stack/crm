@@ -46,8 +46,8 @@ export function EmployeeDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Panel de Empleado</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Panel de Empleado</h1>
+        <p className="mt-1 text-sm text-zinc-400">
           Resumen en tiempo real de tus clientes asignados, oportunidades abiertas y tareas.
         </p>
       </div>
@@ -59,23 +59,24 @@ export function EmployeeDashboardPage() {
         <StatCard
           label="Clientes asignados"
           value={data.kpis.assignedCustomers}
-          icon={<BuildingIcon className="h-5 w-5" />}
+          icon={<BuildingIcon className="h-4 w-4" />}
         />
         <StatCard
           label="Oportunidades abiertas"
           value={data.kpis.openOpportunities}
           helperText={`Pipeline: ${formatUsd(data.kpis.openPipelineAmount)}`}
-          icon={<TrendingUpIcon className="h-5 w-5" />}
+          icon={<TrendingUpIcon className="h-4 w-4" />}
         />
         <StatCard
           label="Ventas ganadas"
           value={formatUsd(data.kpis.wonAmount)}
-          icon={<TrendingUpIcon className="h-5 w-5" />}
+          trend={{ value: 'Ganado', positive: true }}
+          icon={<TrendingUpIcon className="h-4 w-4" />}
         />
         <StatCard
           label="Tareas pendientes"
           value={data.kpis.pendingTasks}
-          icon={<CheckSquareIcon className="h-5 w-5" />}
+          icon={<CheckSquareIcon className="h-4 w-4" />}
         />
       </section>
 
@@ -86,7 +87,7 @@ export function EmployeeDashboardPage() {
           action={
             <Link
               to="/employee/activities"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+              className="text-xs font-medium text-zinc-300 transition-colors hover:text-white"
             >
               Ver todas →
             </Link>
@@ -102,7 +103,7 @@ export function EmployeeDashboardPage() {
             />
           </div>
         ) : (
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-4 divide-y divide-white/[0.06]">
             {data.recentActivities.map((act) => (
               <div
                 key={act.id}
@@ -111,13 +112,13 @@ export function EmployeeDashboardPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <Badge variant="info">{act.type}</Badge>
-                    <span className="font-medium text-slate-900">{act.subject}</span>
+                    <span className="font-medium text-zinc-100">{act.subject}</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-zinc-400">
                     {act.customerName} · {act.isVisibleToClient ? 'Visible al cliente' : 'Interno'}
                   </p>
                 </div>
-                <span className="text-xs text-slate-400 tabular-nums">
+                <span className="text-xs text-zinc-500 tabular-nums">
                   {new Date(act.occurredAt).toLocaleDateString('es-CO')}
                 </span>
               </div>

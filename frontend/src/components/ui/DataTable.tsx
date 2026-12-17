@@ -53,12 +53,12 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs',
+        'overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113]',
         className,
       )}
     >
       {toolbar && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
           {toolbar}
         </div>
       )}
@@ -71,15 +71,15 @@ export function DataTable<T>({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200">
-            <thead className="bg-slate-50">
+          <table className="min-w-full divide-y divide-white/[0.07]">
+            <thead className="bg-white/[0.02]">
               <tr>
                 {columns.map((column) => (
                   <th
                     key={column.key}
                     scope="col"
                     className={cn(
-                      'px-5 py-3 text-xs font-semibold tracking-wider text-slate-500 uppercase',
+                      'px-5 py-3.5 text-xs font-medium tracking-wider text-zinc-400 uppercase',
                       alignClass[column.align ?? 'left'],
                       column.className,
                     )}
@@ -89,14 +89,14 @@ export function DataTable<T>({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-white/[0.05] bg-transparent">
               {data.map((row) => (
-                <tr key={rowKey(row)} className="transition-colors hover:bg-slate-50/80">
+                <tr key={rowKey(row)} className="transition-colors hover:bg-white/[0.03]">
                   {columns.map((column) => (
                     <td
                       key={column.key}
                       className={cn(
-                        'px-5 py-3.5 text-sm text-slate-700',
+                        'px-5 py-3.5 text-sm text-zinc-300',
                         alignClass[column.align ?? 'left'],
                         column.className,
                       )}
@@ -112,11 +112,11 @@ export function DataTable<T>({
       )}
 
       {pagination && pagination.total > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/70 px-5 py-3 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-white/[0.015] px-5 py-3 text-xs text-zinc-400">
           <p className="tabular-nums">
-            Página <span className="font-semibold text-slate-900">{pagination.page}</span> de{' '}
-            <span className="font-semibold text-slate-900">{pagination.totalPages}</span> ·{' '}
-            <span className="font-semibold text-slate-900">{pagination.total}</span> registros
+            Página <span className="font-semibold text-white">{pagination.page}</span> de{' '}
+            <span className="font-semibold text-white">{pagination.totalPages}</span> ·{' '}
+            <span className="font-semibold text-white">{pagination.total}</span> registros
           </p>
           <div className="flex items-center gap-2">
             <Button

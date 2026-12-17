@@ -173,8 +173,8 @@ export function RolesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Roles y Permisos</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Roles y Permisos</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Administra los roles RBAC y sus permisos granulares. Todos los cambios se registran en
             auditoría.
           </p>
@@ -193,18 +193,18 @@ export function RolesPage() {
                   key={role.id}
                   type="button"
                   onClick={() => handleSelectRole(role)}
-                  className={`flex w-full cursor-pointer items-start justify-between rounded-lg border p-3.5 text-left transition-colors ${
+                  className={`flex w-full cursor-pointer items-start justify-between rounded-xl border p-3.5 text-left transition-colors ${
                     active
-                      ? 'border-blue-500 bg-blue-50/70'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-white/30 bg-white/[0.08]'
+                      : 'border-white/[0.07] bg-[#161619] hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-slate-900">{role.name}</span>
+                      <span className="font-semibold text-white">{role.name}</span>
                       {role.isSystem && <Badge variant="info">Sistema</Badge>}
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-zinc-400">
                       {role.code} · {role.permissions.length} permisos · {role.usersCount} usuarios
                     </p>
                   </div>
@@ -240,10 +240,13 @@ export function RolesPage() {
 
               <div className="mt-6 space-y-5">
                 {permissionsByResource.map(([resource, items]) => (
-                  <div key={resource} className="rounded-lg border border-slate-200 p-4">
+                  <div
+                    key={resource}
+                    className="rounded-xl border border-white/[0.08] bg-[#0e0e11] p-4"
+                  >
                     <div className="mb-3 flex items-center gap-2">
-                      <ShieldIcon className="h-4 w-4 text-blue-600" />
-                      <h3 className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                      <ShieldIcon className="h-4 w-4 text-zinc-300" />
+                      <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
                         {resource}
                       </h3>
                     </div>
@@ -253,20 +256,20 @@ export function RolesPage() {
                         return (
                           <label
                             key={perm.id}
-                            className="flex cursor-pointer items-start gap-2.5 rounded-md border border-slate-100 p-2.5 hover:bg-slate-50"
+                            className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-white/[0.06] bg-[#141418] p-2.5 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04]"
                           >
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => togglePermission(perm.code)}
-                              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-zinc-900 accent-white"
                             />
                             <span className="min-w-0">
-                              <span className="block text-xs font-semibold text-slate-900">
+                              <span className="block text-xs font-semibold text-zinc-100">
                                 {perm.code}
                               </span>
                               {perm.description && (
-                                <span className="block text-xs text-slate-500">
+                                <span className="block text-xs text-zinc-400">
                                   {perm.description}
                                 </span>
                               )}
@@ -280,7 +283,7 @@ export function RolesPage() {
               </div>
             </>
           ) : (
-            <p className="text-sm text-slate-500">Selecciona un rol para ver sus permisos.</p>
+            <p className="text-sm text-zinc-400">Selecciona un rol para ver sus permisos.</p>
           )}
         </Card>
       </div>

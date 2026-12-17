@@ -46,10 +46,10 @@ export function ReportsOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
             Reportes y Estadísticas
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-zinc-400">
             {data.scope === 'global'
               ? 'Consolidado global de cartera, ventas y desempeño operativo.'
               : 'Indicadores consolidados de tu cartera comercial asignada.'}
@@ -91,8 +91,8 @@ export function ReportsOverviewPage() {
           <div className="mt-4 space-y-2.5 text-sm">
             {data.opportunitiesByStage.map((item) => (
               <div key={item.stage} className="flex items-center justify-between">
-                <span className="text-slate-600">{item.stage}</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
+                <span className="text-zinc-400">{item.stage}</span>
+                <span className="font-semibold text-white tabular-nums">
                   {item.count} · {formatUsd(item.totalAmount)}
                 </span>
               </div>
@@ -104,12 +104,12 @@ export function ReportsOverviewPage() {
           <CardHeader title="Clientes por estado" />
           <div className="mt-4 space-y-2.5 text-sm">
             {data.customersByStatus.length === 0 ? (
-              <p className="text-slate-500">Sin clientes.</p>
+              <p className="text-zinc-500">Sin clientes.</p>
             ) : (
               data.customersByStatus.map((item) => (
                 <div key={item.status} className="flex items-center justify-between">
                   <Badge variant="neutral">{item.status}</Badge>
-                  <span className="font-semibold text-slate-900 tabular-nums">{item.count}</span>
+                  <span className="font-semibold text-white tabular-nums">{item.count}</span>
                 </div>
               ))
             )}
@@ -120,12 +120,12 @@ export function ReportsOverviewPage() {
           <CardHeader title="Tareas por estado" />
           <div className="mt-4 space-y-2.5 text-sm">
             {data.tasksByStatus.length === 0 ? (
-              <p className="text-slate-500">Sin tareas registradas.</p>
+              <p className="text-zinc-500">Sin tareas registradas.</p>
             ) : (
               data.tasksByStatus.map((item) => (
                 <div key={item.status} className="flex items-center justify-between">
                   <Badge variant="neutral">{item.status}</Badge>
-                  <span className="font-semibold text-slate-900 tabular-nums">{item.count}</span>
+                  <span className="font-semibold text-white tabular-nums">{item.count}</span>
                 </div>
               ))
             )}

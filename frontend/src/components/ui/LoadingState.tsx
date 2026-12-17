@@ -23,9 +23,9 @@ export function LoadingState({
     >
       <span
         aria-hidden="true"
-        className="h-8 w-8 animate-spin rounded-full border-3 border-slate-200 border-t-blue-600"
+        className="h-8 w-8 animate-spin rounded-full border-3 border-white/10 border-t-white"
       />
-      <p className="mt-3 text-sm font-medium text-slate-600">{message}</p>
+      <p className="mt-3 text-sm font-medium text-zinc-400">{message}</p>
     </div>
   );
 }
@@ -37,7 +37,7 @@ export interface TableSkeletonProps {
 
 export function TableSkeleton({ rows = 5, columns = 4 }: TableSkeletonProps) {
   return (
-    <div role="status" aria-label="Cargando tabla" className="divide-y divide-slate-100">
+    <div role="status" aria-label="Cargando tabla" className="divide-y divide-white/[0.06]">
       {Array.from({ length: rows }).map((_, rowIndex) => (
         <div
           key={rowIndex}
@@ -45,7 +45,7 @@ export function TableSkeleton({ rows = 5, columns = 4 }: TableSkeletonProps) {
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: columns }).map((__, colIndex) => (
-            <div key={colIndex} className="h-4 animate-pulse rounded bg-slate-200/80" />
+            <div key={colIndex} className="h-4 animate-pulse rounded bg-white/[0.07]" />
           ))}
         </div>
       ))}

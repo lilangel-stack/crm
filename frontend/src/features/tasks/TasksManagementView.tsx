@@ -141,8 +141,8 @@ export function TasksManagementView({ scopeLabel }: { scopeLabel: string }) {
       header: 'Tarea',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">{row.title}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-medium text-zinc-100">{row.title}</p>
+          <p className="text-xs text-zinc-400">
             Responsable: {row.assignedToName}
             {row.customerName ? ` · Cliente: ${row.customerName}` : ''}
           </p>
@@ -173,7 +173,7 @@ export function TasksManagementView({ scopeLabel }: { scopeLabel: string }) {
             Completar
           </Button>
         ) : (
-          <span className="text-xs text-slate-400">Finalizada</span>
+          <span className="text-xs text-zinc-500">Finalizada</span>
         ),
     },
   ];
@@ -182,8 +182,8 @@ export function TasksManagementView({ scopeLabel }: { scopeLabel: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Tareas Operativas</h1>
-          <p className="mt-1 text-sm text-slate-500">{scopeLabel}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-white">Tareas Operativas</h1>
+          <p className="mt-1 text-sm text-zinc-400">{scopeLabel}</p>
         </div>
         <Button onClick={() => setCreateOpen(true)}>Nueva tarea</Button>
       </div>
@@ -198,7 +198,7 @@ export function TasksManagementView({ scopeLabel }: { scopeLabel: string }) {
         toolbar={
           <>
             <div className="relative w-full sm:max-w-xs">
-              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
+              <SearchIcon className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-500" />
               <input
                 type="search"
                 value={search}
@@ -208,7 +208,7 @@ export function TasksManagementView({ scopeLabel }: { scopeLabel: string }) {
                 }}
                 placeholder="Buscar tarea..."
                 aria-label="Buscar tareas"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.10] bg-[#161619] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-white/30 focus:ring-2 focus:ring-white/10 focus:outline-none"
               />
             </div>
 

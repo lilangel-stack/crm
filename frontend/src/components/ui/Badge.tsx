@@ -11,19 +11,19 @@ export interface BadgeProps {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-slate-100 text-slate-700 ring-slate-200',
-  info: 'bg-blue-50 text-blue-700 ring-blue-200',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200',
-  danger: 'bg-red-50 text-red-700 ring-red-200',
+  neutral: 'bg-white/[0.06] text-zinc-300 ring-white/[0.10]',
+  info: 'bg-zinc-800/90 text-zinc-100 ring-white/[0.14]',
+  success: 'bg-emerald-500/15 text-emerald-400 ring-emerald-500/25',
+  warning: 'bg-amber-500/15 text-amber-300 ring-amber-500/25',
+  danger: 'bg-rose-500/15 text-rose-400 ring-rose-500/25',
 };
 
 const dotClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-slate-500',
-  info: 'bg-blue-600',
-  success: 'bg-emerald-600',
-  warning: 'bg-amber-500',
-  danger: 'bg-red-600',
+  neutral: 'bg-zinc-400',
+  info: 'bg-white',
+  success: 'bg-emerald-400',
+  warning: 'bg-amber-400',
+  danger: 'bg-rose-400',
 };
 
 export function Badge({ variant = 'neutral', dot = false, className, children }: BadgeProps) {

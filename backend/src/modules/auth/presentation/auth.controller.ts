@@ -9,6 +9,7 @@ import type { AuthenticatedUser } from '../../../common/types/authenticated-user
 import type { RequestWithContext } from '../../../common/types/http-request.type';
 import type { EnvConfig } from '../../../config/env.schema';
 import { AuthService } from '../application/auth.service';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -134,6 +135,18 @@ export class AuthController {
     @Req() req: RequestWithContext,
   ): Promise<{ message: string }> {
     return this.authService.resetPassword(dto, this.extractMeta(req));
+  }
+
+  @Post('change-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Change password for currently authenticated user and revoke sessions' })
+  changePassword(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: ChangePasswordDto,
+    @Req() req: RequestWithContext,
+  ): Promise<{ message: string }> {
+    return this.authService.changePassword(user.id, dto, this.extractMeta(req));
   }
 
   private extractRefreshCookie(req: RequestWithContext): string | undefined {

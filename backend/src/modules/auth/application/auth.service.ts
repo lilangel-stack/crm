@@ -383,6 +383,38 @@ export class AuthService {
     };
   }
 
+  async changePassword(
+    userId: string,
+    input: { currentPassword: string; newPassword: string },
+    meta: AuthRequestMeta,
+  ): Promise<{ message: string }> {
+    const user = await this.authRepository.findUserById(userId);
+    if (!user) {
+      throw new UnauthorizedDomainException('User account not found.');
+    }
+
+    const currentValid = await this.passwordHasher.verify(user.passwordHash, input.currentPassword);
+    if (!currentValid) {
+      throw new BusinessRuleViolationException('La contraseña actual es incorrecta.');
+    }
+
+    const newHash = await this.passwordHasher.hash(input.newPassword);
+    await this.authRepository.updatePasswordAndRevokeSessions(userId, newHash);
+
+    await this.auditService.record({
+      actorUserId: userId,
+      action: 'PASSWORD_CHANGED',
+      entityType: 'Auth',
+      entityId: userId,
+      ipAddress: meta.ipAddress,
+      userAgent: meta.userAgent,
+    });
+
+    return {
+      message: 'Contraseña actualizada correctamente. Tus otras sesiones han sido cerradas.',
+    };
+  }
+
   private signAccessToken(user: AuthUserRecord): Promise<string> {
     const payload: JwtAccessPayload = {
       sub: user.id,

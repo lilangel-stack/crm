@@ -5,10 +5,7 @@ import {
   ForbiddenResourceException,
 } from '../../../common/exceptions/domain.exception';
 import type { ApiSuccessResponse, PaginationMeta } from '../../../common/types/api-response.type';
-import type {
-  CreateNotificationInput,
-  NotificationEntity,
-} from '../domain/notification.entity';
+import type { CreateNotificationInput, NotificationEntity } from '../domain/notification.entity';
 import {
   NOTIFICATION_REPOSITORY,
   type NotificationRepository,
@@ -50,9 +47,7 @@ export class NotificationsService {
     }
 
     if (existing.recipientUserId !== userId) {
-      throw new ForbiddenResourceException(
-        'You can only mark your own notifications as read.',
-      );
+      throw new ForbiddenResourceException('You can only mark your own notifications as read.');
     }
 
     if (existing.isRead) {

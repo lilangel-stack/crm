@@ -14,7 +14,9 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CustomersModule } from './modules/customers/customers.module';
 import { EmployeesModule } from './modules/employees/employees.module';
 import { HealthModule } from './modules/health/health.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { PermissionsModule } from './modules/permissions/permissions.module';
+import { ReportsModule } from './modules/reports/reports.module';
 import { RolesModule } from './modules/roles/roles.module';
 import { SalesModule } from './modules/sales/sales.module';
 import { SettingsModule } from './modules/settings/settings.module';
@@ -41,6 +43,7 @@ import { UsersModule } from './modules/users/users.module';
     DatabaseModule,
     SecurityModule,
     AuditModule,
+    NotificationsModule,
     SettingsModule,
     PermissionsModule,
     RolesModule,
@@ -50,6 +53,7 @@ import { UsersModule } from './modules/users/users.module';
     SalesModule,
     TasksModule,
     ActivitiesModule,
+    ReportsModule,
     AuthModule,
     HealthModule,
   ],

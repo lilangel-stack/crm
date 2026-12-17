@@ -48,6 +48,7 @@ describe('AuthService', () => {
       createPasswordResetToken: jest.fn(),
       findPasswordResetTokenByHash: jest.fn(),
       completePasswordReset: jest.fn().mockResolvedValue(undefined),
+      updatePasswordAndRevokeSessions: jest.fn().mockResolvedValue(undefined),
     };
     const passwordHasher: jest.Mocked<PasswordHasherPort> = {
       hash: jest.fn().mockResolvedValue('new_argon2_hash'),

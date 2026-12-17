@@ -248,4 +248,17 @@ export class PrismaAuthRepository implements AuthRepository {
       });
     });
   }
+
+  async updatePasswordAndRevokeSessions(userId: string, newPasswordHash: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: userId },
+        data: { passwordHash: newPasswordHash },
+      });
+      await tx.refreshToken.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+    });
+  }
 }

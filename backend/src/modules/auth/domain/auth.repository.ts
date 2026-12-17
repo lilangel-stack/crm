@@ -47,4 +47,5 @@ export interface AuthRepository {
     userId: string;
     newPasswordHash: string;
   }): Promise<void>;
+  updatePasswordAndRevokeSessions(userId: string, newPasswordHash: string): Promise<void>;
 }

@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ActivitiesView } from '../features/activities/ActivitiesView';
-import { AdminDashboardShellPage } from '../features/admin/AdminDashboardShellPage';
+import { AdminDashboardPage } from '../features/admin/AdminDashboardPage';
+import { AuditLogsPage } from '../features/admin/AuditLogsPage';
 import { EmployeesPage } from '../features/admin/EmployeesPage';
 import { RolesPage } from '../features/admin/RolesPage';
 import { SettingsPage } from '../features/admin/SettingsPage';
@@ -9,15 +10,17 @@ import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
-import { ClientDashboardShellPage } from '../features/client/ClientDashboardShellPage';
+import { AccountSettingsPage } from '../features/client/AccountSettingsPage';
+import { ClientDashboardPage } from '../features/client/ClientDashboardPage';
 import { ClientProfilePage } from '../features/client/ClientProfilePage';
 import { CustomersManagementView } from '../features/customers/CustomersManagementView';
-import { EmployeeDashboardShellPage } from '../features/employee/EmployeeDashboardShellPage';
+import { EmployeeDashboardPage } from '../features/employee/EmployeeDashboardPage';
+import { NotificationsPage } from '../features/notifications/NotificationsPage';
 import { ForbiddenPage } from '../features/public/ForbiddenPage';
 import { HomePage } from '../features/public/HomePage';
 import { NotFoundPage } from '../features/public/NotFoundPage';
+import { ReportsOverviewPage } from '../features/reports/ReportsOverviewPage';
 import { SalesManagementView } from '../features/sales/SalesManagementView';
-import { ModulePlaceholderPage } from '../features/shared/ModulePlaceholderPage';
 import { TasksManagementView } from '../features/tasks/TasksManagementView';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
@@ -37,7 +40,7 @@ export function AppRouter() {
           <Route path="/" element={<HomePage />} />
         </Route>
 
-        {/* Authentication pages (redirect to role dashboard if already authenticated) */}
+        {/* Authentication pages */}
         <Route element={<PublicOnlyRoute />}>
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
@@ -47,16 +50,15 @@ export function AppRouter() {
           </Route>
         </Route>
 
-        {/* Protected routes requiring valid session */}
+        {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
-          {/* Admin Dashboard */}
           <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
             <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardShellPage />} />
-              <Route path="roles" element={<RolesPage />} />
+              <Route index element={<AdminDashboardPage />} />
               <Route path="users" element={<UsersPage />} />
               <Route path="employees" element={<EmployeesPage />} />
               <Route path="customers" element={<CustomersManagementView mode="admin" />} />
+              <Route path="roles" element={<RolesPage />} />
               <Route
                 path="sales"
                 element={
@@ -70,34 +72,16 @@ export function AppRouter() {
                 }
               />
               <Route path="activities" element={<ActivitiesView mode="admin" />} />
-              <Route
-                path="reports"
-                element={
-                  <ModulePlaceholderPage
-                    title="Reportes y Estadísticas"
-                    description="Indicadores de desempeño comercial y operativo."
-                    phase="Fase 8"
-                  />
-                }
-              />
-              <Route
-                path="audit"
-                element={
-                  <ModulePlaceholderPage
-                    title="Auditoría del Sistema"
-                    description="Bitácora inmutable de operaciones sensibles y seguridad."
-                    phase="Fase 8"
-                  />
-                }
-              />
+              <Route path="reports" element={<ReportsOverviewPage />} />
+              <Route path="audit" element={<AuditLogsPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="notifications" element={<NotificationsPage />} />
             </Route>
           </Route>
 
-          {/* Employee Dashboard */}
           <Route element={<RoleRoute allowedRoles={['EMPLOYEE', 'ADMIN']} />}>
             <Route path="/employee" element={<EmployeeLayout />}>
-              <Route index element={<EmployeeDashboardShellPage />} />
+              <Route index element={<EmployeeDashboardPage />} />
               <Route path="customers" element={<CustomersManagementView mode="employee" />} />
               <Route
                 path="sales"
@@ -112,50 +96,22 @@ export function AppRouter() {
                 }
               />
               <Route path="activities" element={<ActivitiesView mode="employee" />} />
-              <Route
-                path="reports"
-                element={
-                  <ModulePlaceholderPage
-                    title="Indicadores Comerciales"
-                    description="Resumen de rendimiento de tu cartera asignada."
-                    phase="Fase 8"
-                  />
-                }
-              />
+              <Route path="reports" element={<ReportsOverviewPage />} />
+              <Route path="notifications" element={<NotificationsPage />} />
             </Route>
           </Route>
 
-          {/* Client Portal */}
           <Route element={<RoleRoute allowedRoles={['CLIENT']} />}>
             <Route path="/client" element={<ClientLayout />}>
-              <Route index element={<ClientDashboardShellPage />} />
+              <Route index element={<ClientDashboardPage />} />
               <Route path="profile" element={<ClientProfilePage />} />
               <Route path="activities" element={<ActivitiesView mode="client" />} />
-              <Route
-                path="notifications"
-                element={
-                  <ModulePlaceholderPage
-                    title="Notificaciones"
-                    description="Alertas y avisos recientes de tu cuenta."
-                    phase="Fase 8"
-                  />
-                }
-              />
-              <Route
-                path="settings"
-                element={
-                  <ModulePlaceholderPage
-                    title="Configuración de Cuenta"
-                    description="Seguridad de contraseña y preferencias personales."
-                    phase="Fase 8"
-                  />
-                }
-              />
+              <Route path="notifications" element={<NotificationsPage />} />
+              <Route path="settings" element={<AccountSettingsPage />} />
             </Route>
           </Route>
         </Route>
 
-        {/* Error routes */}
         <Route path="/403" element={<ForbiddenPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

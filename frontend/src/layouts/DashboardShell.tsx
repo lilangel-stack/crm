@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../app/providers/useAuth';
 import { useToast } from '../components/feedback/useToast';
 import { Badge, type BadgeVariant } from '../components/ui/Badge';
@@ -11,6 +11,7 @@ import {
   ShieldIcon,
   UserCircleIcon,
 } from '../components/ui/Icons';
+import { notificationsService } from '../services/notifications.service';
 import type { SidebarNavItem, UserRoleCode } from '../types/navigation.types';
 import { cn } from '../utils/cn';
 
@@ -23,6 +24,7 @@ export interface DashboardShellProps {
 }
 
 export function DashboardShell({
+  role,
   roleLabel,
   roleBadgeVariant,
   portalTitle,
@@ -30,12 +32,29 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const { user, logout } = useAuth();
   const { notify } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const userDisplayName = user ? `${user.firstName} ${user.lastName}` : 'Usuario';
   const userEmail = user?.email ?? '';
+  const notificationsPath = `/${role.toLowerCase()}/notifications`;
+
+  useEffect(() => {
+    let active = true;
+    void notificationsService
+      .getUnreadCount()
+      .then((count) => {
+        if (active) setUnreadCount(count);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, [location.pathname]);
 
   const handleLogout = async (): Promise<void> => {
     setLoggingOut(true);
@@ -85,7 +104,6 @@ export function DashboardShell({
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
-      {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-100 lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
           <Link to="/" className="flex items-center gap-2.5">
@@ -107,7 +125,6 @@ export function DashboardShell({
         </div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
           <div
@@ -132,7 +149,6 @@ export function DashboardShell({
         </div>
       )}
 
-      {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">
@@ -151,20 +167,18 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                notify({
-                  title: 'Centro de notificaciones',
-                  description: 'Las alertas en tiempo real del backend se conectarán en la Fase 8.',
-                  variant: 'info',
-                })
-              }
+            <Link
+              to={notificationsPath}
               aria-label="Ver notificaciones"
-              className="relative cursor-pointer rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="relative rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <BellIcon className="h-5 w-5" />
-            </button>
+              {unreadCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </Link>
 
             <div className="hidden items-center gap-2.5 border-l border-slate-200 pl-3 sm:flex">
               <UserCircleIcon className="h-7 w-7 text-slate-400" />

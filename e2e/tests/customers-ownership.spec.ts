@@ -63,6 +63,7 @@ test.describe('CRM Phase 6 Customers, Assignments & Client Portal E2E', () => {
 
     await page.getByRole('link', { name: 'Mi perfil' }).click();
     await expect(page).toHaveURL(/\/client\/profile$/);
+    await expect(page.getByRole('heading', { name: 'Mi Perfil' })).toBeVisible();
     await expect(page.getByText('Sofía Comercial')).toBeVisible();
 
     const updatedAddress = `Calle E2E ${suffix}, Bogotá`;

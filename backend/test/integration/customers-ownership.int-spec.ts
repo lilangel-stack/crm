@@ -36,6 +36,7 @@ describe('Customers, Assignments & Anti-IDOR Ownership (PostgreSQL Integration)'
     await prisma.auditLog.deleteMany();
     await prisma.passwordResetToken.deleteMany();
     await prisma.refreshToken.deleteMany();
+    await prisma.notification.deleteMany();
     await prisma.activity.deleteMany();
     await prisma.task.deleteMany();
     await prisma.opportunity.deleteMany();

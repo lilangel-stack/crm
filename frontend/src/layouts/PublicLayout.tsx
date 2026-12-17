@@ -79,7 +79,7 @@ export function PublicLayout() {
             {isAuthenticated ? (
               <Link
                 to={dashboardPath}
-                className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                className="rounded-full bg-white px-5 py-2 font-mono text-xs font-medium tracking-wider text-zinc-950 uppercase transition-colors hover:bg-zinc-200"
               >
                 Ir al Dashboard
               </Link>
@@ -87,13 +87,13 @@ export function PublicLayout() {
               <>
                 <Link
                   to="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="rounded-full bg-white px-5 py-2 font-mono text-xs font-medium tracking-wider text-zinc-950 uppercase transition-colors hover:bg-zinc-200"
                 >
                   Iniciar sesión
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                  className="rounded-full border border-white/15 bg-white/[0.03] px-5 py-2 font-mono text-xs font-medium tracking-wider text-zinc-200 uppercase transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
                 >
                   Registrarse
                 </Link>

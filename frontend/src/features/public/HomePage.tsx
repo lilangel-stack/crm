@@ -20,6 +20,7 @@ import {
   UsersIcon,
 } from '../../components/ui/Icons';
 import { useHealthStatus } from '../../hooks/useHealthStatus';
+import { AureonHeroSection } from './AureonHeroSection';
 
 const features = [
   {
@@ -116,127 +117,13 @@ export function HomePage() {
 
   return (
     <div className="bg-[#08080a]">
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.07]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_60%)]"
-        />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="info">Arquitectura Monolito Modular</Badge>
-              {loading ? (
-                <Badge variant="neutral">Verificando API...</Badge>
-              ) : health?.status === 'ok' ? (
-                <Badge variant="success" dot>
-                  Backend y PostgreSQL operativos
-                </Badge>
-              ) : (
-                <Badge variant="warning" dot>
-                  {error ? 'API sin conexión' : 'Base de datos degradada'}
-                </Badge>
-              )}
-            </div>
-
-            <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              Gestiona tus clientes, ventas y operaciones desde un CRM diseñado para escalar.
-            </h1>
-
-            <p className="max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Centraliza el ciclo comercial completo con interfaces dedicadas para administradores,
-              empleados y clientes, respaldadas por seguridad RBAC en servidor, PostgreSQL y
-              auditoría de extremo a extremo.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {isAuthenticated ? (
-                <>
-                  <Link
-                    to={dashboardPath}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
-                  >
-                    Ir al Dashboard
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                  <a
-                    href="#acceso"
-                    className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
-                  >
-                    Ver opciones de acceso
-                  </a>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
-                  >
-                    Iniciar sesión
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
-                  >
-                    Registrarse
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <Card className="border-white/[0.10] bg-[#111113] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-              <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-                <div>
-                  <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
-                    Estado técnico en vivo
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-white">Plataforma CRM · API v1</p>
-                </div>
-                <Badge variant={health?.status === 'ok' ? 'success' : 'warning'} dot>
-                  {loading ? 'Comprobando' : health?.status === 'ok' ? 'Saludable' : 'Degradado'}
-                </Badge>
-              </div>
-
-              <dl className="mt-5 grid grid-cols-2 gap-3.5 text-sm">
-                <div className="rounded-xl border border-white/[0.07] bg-[#161619] p-3.5">
-                  <dt className="text-xs text-zinc-500">Servicio Backend</dt>
-                  <dd className="mt-1 font-semibold text-white">
-                    {loading ? '...' : (health?.service ?? 'No disponible')}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/[0.07] bg-[#161619] p-3.5">
-                  <dt className="text-xs text-zinc-500">PostgreSQL</dt>
-                  <dd className="mt-1 font-semibold text-white">
-                    {loading ? '...' : health?.database === 'up' ? 'Conectada' : 'Sin conexión'}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/[0.07] bg-[#161619] p-3.5">
-                  <dt className="text-xs text-zinc-500">Entorno</dt>
-                  <dd className="mt-1 font-semibold text-white capitalize">
-                    {loading ? '...' : (health?.environment ?? '—')}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/[0.07] bg-[#161619] p-3.5">
-                  <dt className="text-xs text-zinc-500">Arquitectura</dt>
-                  <dd className="mt-1 font-semibold text-white">4 Capas · RBAC</dd>
-                </div>
-              </dl>
-
-              {error && (
-                <p
-                  role="alert"
-                  className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300"
-                >
-                  {error}
-                </p>
-              )}
-            </Card>
-          </div>
-        </div>
-      </section>
+      <AureonHeroSection
+        health={health}
+        loadingHealth={loading}
+        healthError={error}
+        isAuthenticated={isAuthenticated}
+        dashboardPath={dashboardPath}
+      />
 
       {/* Access / Onboarding Flow: Landing -> Login / Register -> Dashboard */}
       <section id="acceso" className="border-b border-white/[0.07] bg-[#0b0b0d]">
@@ -246,7 +133,7 @@ export function HomePage() {
               <p className="text-xs font-medium tracking-wider text-zinc-400 uppercase">
                 Acceso a la plataforma
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
                 Iniciar sesión o registrarse
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">

@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ActivitiesView } from '../features/activities/ActivitiesView';
 import { AdminDashboardShellPage } from '../features/admin/AdminDashboardShellPage';
 import { EmployeesPage } from '../features/admin/EmployeesPage';
 import { RolesPage } from '../features/admin/RolesPage';
@@ -15,7 +16,9 @@ import { EmployeeDashboardShellPage } from '../features/employee/EmployeeDashboa
 import { ForbiddenPage } from '../features/public/ForbiddenPage';
 import { HomePage } from '../features/public/HomePage';
 import { NotFoundPage } from '../features/public/NotFoundPage';
+import { SalesManagementView } from '../features/sales/SalesManagementView';
 import { ModulePlaceholderPage } from '../features/shared/ModulePlaceholderPage';
+import { TasksManagementView } from '../features/tasks/TasksManagementView';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { ClientLayout } from '../layouts/ClientLayout';
@@ -57,33 +60,16 @@ export function AppRouter() {
               <Route
                 path="sales"
                 element={
-                  <ModulePlaceholderPage
-                    title="Gestión de Ventas"
-                    description="Pipeline comercial y seguimiento global de oportunidades."
-                    phase="Fase 7"
-                  />
+                  <SalesManagementView scopeLabel="Pipeline comercial global de toda la organización." />
                 }
               />
               <Route
                 path="tasks"
                 element={
-                  <ModulePlaceholderPage
-                    title="Tareas"
-                    description="Supervisión y asignación de tareas operativas."
-                    phase="Fase 7"
-                  />
+                  <TasksManagementView scopeLabel="Supervisión global de tareas comerciales y operativas." />
                 }
               />
-              <Route
-                path="activities"
-                element={
-                  <ModulePlaceholderPage
-                    title="Actividades"
-                    description="Historial global de interacciones con clientes."
-                    phase="Fase 7"
-                  />
-                }
-              />
+              <Route path="activities" element={<ActivitiesView mode="admin" />} />
               <Route
                 path="reports"
                 element={
@@ -116,33 +102,16 @@ export function AppRouter() {
               <Route
                 path="sales"
                 element={
-                  <ModulePlaceholderPage
-                    title="Oportunidades Comerciales"
-                    description="Gestión de propuestas, etapas y cierres de venta."
-                    phase="Fase 7"
-                  />
+                  <SalesManagementView scopeLabel="Oportunidades comerciales de tu cartera asignada." />
                 }
               />
               <Route
                 path="tasks"
                 element={
-                  <ModulePlaceholderPage
-                    title="Mis Tareas"
-                    description="Agenda operativa, prioridades y vencimientos."
-                    phase="Fase 7"
-                  />
+                  <TasksManagementView scopeLabel="Agenda operativa de tus tareas y clientes asignados." />
                 }
               />
-              <Route
-                path="activities"
-                element={
-                  <ModulePlaceholderPage
-                    title="Actividades Comerciales"
-                    description="Registro de llamadas, correos, reuniones y seguimiento."
-                    phase="Fase 7"
-                  />
-                }
-              />
+              <Route path="activities" element={<ActivitiesView mode="employee" />} />
               <Route
                 path="reports"
                 element={
@@ -161,16 +130,7 @@ export function AppRouter() {
             <Route path="/client" element={<ClientLayout />}>
               <Route index element={<ClientDashboardShellPage />} />
               <Route path="profile" element={<ClientProfilePage />} />
-              <Route
-                path="activities"
-                element={
-                  <ModulePlaceholderPage
-                    title="Historial de Actividades"
-                    description="Interacciones visibles asociadas exclusivamente a tu cuenta."
-                    phase="Fase 7"
-                  />
-                }
-              />
+              <Route path="activities" element={<ActivitiesView mode="client" />} />
               <Route
                 path="notifications"
                 element={

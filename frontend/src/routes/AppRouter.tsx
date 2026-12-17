@@ -1,6 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AdminDashboardShellPage } from '../features/admin/AdminDashboardShellPage';
+import { EmployeesPage } from '../features/admin/EmployeesPage';
 import { RolesPage } from '../features/admin/RolesPage';
+import { SettingsPage } from '../features/admin/SettingsPage';
+import { UsersPage } from '../features/admin/UsersPage';
 import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
@@ -46,26 +49,8 @@ export function AppRouter() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardShellPage />} />
               <Route path="roles" element={<RolesPage />} />
-              <Route
-                path="users"
-                element={
-                  <ModulePlaceholderPage
-                    title="Gestión de Usuarios"
-                    description="Alta, edición, estado y asignación de roles a usuarios."
-                    phase="Fase 5"
-                  />
-                }
-              />
-              <Route
-                path="employees"
-                element={
-                  <ModulePlaceholderPage
-                    title="Gestión de Empleados"
-                    description="Administración de perfiles comerciales, cargos y departamentos."
-                    phase="Fase 5"
-                  />
-                }
-              />
+              <Route path="users" element={<UsersPage />} />
+              <Route path="employees" element={<EmployeesPage />} />
               <Route
                 path="customers"
                 element={
@@ -126,16 +111,7 @@ export function AppRouter() {
                   />
                 }
               />
-              <Route
-                path="settings"
-                element={
-                  <ModulePlaceholderPage
-                    title="Configuración General"
-                    description="Parámetros globales de la plataforma y reglas de registro."
-                    phase="Fase 5"
-                  />
-                }
-              />
+              <Route path="settings" element={<SettingsPage />} />
             </Route>
           </Route>
 

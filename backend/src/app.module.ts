@@ -5,13 +5,17 @@ import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
+import { SecurityModule } from './common/security/security.module';
 import { type EnvConfig, validateEnv } from './config/env.schema';
 import { DatabaseModule } from './database/database.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { EmployeesModule } from './modules/employees/employees.module';
 import { HealthModule } from './modules/health/health.module';
 import { PermissionsModule } from './modules/permissions/permissions.module';
 import { RolesModule } from './modules/roles/roles.module';
+import { SettingsModule } from './modules/settings/settings.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -31,9 +35,13 @@ import { RolesModule } from './modules/roles/roles.module';
     }),
     JwtModule.register({}),
     DatabaseModule,
+    SecurityModule,
     AuditModule,
+    SettingsModule,
     PermissionsModule,
     RolesModule,
+    UsersModule,
+    EmployeesModule,
     AuthModule,
     HealthModule,
   ],

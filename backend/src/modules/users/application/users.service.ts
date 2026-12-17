@@ -134,7 +134,9 @@ export class UsersService {
     const existing = await this.getById(id);
 
     if (id === meta.actorUserId && input.status && input.status !== UserStatus.ACTIVE) {
-      throw new BusinessRuleViolationException('Administrators cannot deactivate their own account.');
+      throw new BusinessRuleViolationException(
+        'Administrators cannot deactivate their own account.',
+      );
     }
 
     let roleIds: string[] | undefined;

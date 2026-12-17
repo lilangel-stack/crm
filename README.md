@@ -488,8 +488,8 @@ No subir secretos ni archivos `.env` reales al repositorio.
 - [x] Gestión de usuarios y empleados.
 - [x] Gestión de clientes.
 - [ ] Desarrollo del dashboard del cliente.
-- [ ] Gestión de ventas.
-- [ ] Gestión de tareas y actividades.
+- [x] Gestión de ventas.
+- [x] Gestión de tareas y actividades.
 - [ ] Reportes y estadísticas.
 - [ ] Auditoría.
 - [ ] Pruebas unitarias.
@@ -502,7 +502,7 @@ No subir secretos ni archivos `.env` reales al repositorio.
 
 ## Estado del proyecto
 
-**Estado:** Fase 6 completada (Gestión de Clientes, Asignaciones a Empleados, Portal de Perfil Cliente y Protección Anti-IDOR auditada). Siguiente fase: Fase 7 (Gestión de Ventas/Oportunidades, Tareas y Actividades).
+**Estado:** Fase 7 completada (Gestión de Ventas/Oportunidades, Tareas y Actividades con control estricto de visibilidad para clientes). Siguiente fase: Fase 8 (Notificaciones, Reportes, Auditoría UI y Dashboards completos por rol).
 
 Este proyecto busca aplicar buenas prácticas de ingeniería de software, arquitectura modular, seguridad, separación de responsabilidades y desarrollo orientado al dominio.
 

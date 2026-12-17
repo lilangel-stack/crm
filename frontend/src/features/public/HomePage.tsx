@@ -1,113 +1,123 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
 import { useAuth } from '../../app/providers/useAuth';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
-import {
-  ActivityIcon,
-  ArrowRightIcon,
-  BarChartIcon,
-  BriefcaseIcon,
-  BuildingIcon,
-  CheckCircleIcon,
-  CheckSquareIcon,
-  FileTextIcon,
-  LayoutDashboardIcon,
-  ShieldIcon,
-  TrendingUpIcon,
-  UserCircleIcon,
-  UsersIcon,
-} from '../../components/ui/Icons';
+import { ArrowRightIcon, CheckCircleIcon, LayoutDashboardIcon } from '../../components/ui/Icons';
 import { useHealthStatus } from '../../hooks/useHealthStatus';
 import { AureonHeroSection } from './AureonHeroSection';
 
-const features = [
+const sculpturalCapabilities = [
   {
-    title: 'Gestión centralizada de clientes',
+    number: '01',
+    title: 'Gestión de Clientes',
+    eyebrow: 'CARTERA SIN FRICCIONES',
     description:
-      'Unifica perfiles, historial de interacciones, asignaciones comerciales y visibilidad controlada por cliente.',
-    icon: <BuildingIcon className="h-5 w-5" />,
+      'Unifica perfiles empresariales e individuales, asignaciones a ejecutivos comerciales e historial completo bajo políticas anti-IDOR.',
+    image: '/hero/sculpt-coin.jpg',
+    alt: 'Escultura en oro y mármol de moneda comercial',
   },
   {
-    title: 'Pipeline y oportunidades de venta',
+    number: '02',
+    title: 'Roles y Permisos',
+    eyebrow: 'MÍNIMO PRIVILEGIO EN SERVIDOR',
     description:
-      'Controla cada etapa comercial desde el primer contacto hasta el cierre ganado o perdido con trazabilidad clara.',
-    icon: <TrendingUpIcon className="h-5 w-5" />,
+      'Control de acceso granular RBAC verificado en cada endpoint NestJS con separación estricta entre administradores, empleados y clientes.',
+    image: '/hero/sculpt-key.jpg',
+    alt: 'Escultura en oro y mármol de llave clásica',
   },
   {
-    title: 'Tareas y seguimiento operativo',
+    number: '03',
+    title: 'Auditoría Inmutable',
+    eyebrow: 'TRAZABILIDAD EN TIEMPO REAL',
     description:
-      'Organiza prioridades, fechas límite, responsables y registro cronológico de llamadas, correos y reuniones.',
-    icon: <CheckSquareIcon className="h-5 w-5" />,
+      'Cada inicio de sesión, cambio de permisos, asignación o ajuste global queda registrado en un libro mayor append-only en PostgreSQL.',
+    image: '/hero/sculpt-quill.jpg',
+    alt: 'Escultura en oro y mármol de pluma editorial',
   },
   {
-    title: 'Roles y permisos granulares (RBAC)',
+    number: '04',
+    title: 'Pipeline y Conectividad',
+    eyebrow: 'VENTAS, TAREAS Y ACTIVIDADES',
     description:
-      'Principio de mínimo privilegio validado en el servidor con verificación estricta de propiedad de recursos.',
-    icon: <ShieldIcon className="h-5 w-5" />,
-  },
-  {
-    title: 'Reportes e indicadores por perfil',
-    description:
-      'Métricas ejecutivas para dirección, seguimiento comercial para empleados y resumen personal para clientes.',
-    icon: <BarChartIcon className="h-5 w-5" />,
-  },
-  {
-    title: 'Auditoría inmutable de operaciones',
-    description:
-      'Cada cambio administrativo, de permisos o de seguridad queda registrado para trazabilidad y cumplimiento.',
-    icon: <FileTextIcon className="h-5 w-5" />,
+      'Conecta oportunidades por etapa, seguimiento de tareas, notificaciones privadas e interacciones con visibilidad controlada para clientes.',
+    image: '/hero/sculpt-knot.jpg',
+    alt: 'Escultura en oro y mármol de nudo geométrico',
   },
 ];
 
-const roleCards = [
+const rolePortals = [
   {
-    role: 'Administrador',
+    id: 'ADMIN',
+    label: 'Administrador',
     badgeVariant: 'info' as const,
     summary:
-      'Control global sobre usuarios, empleados, clientes, roles, permisos, auditoría y configuración de la plataforma.',
+      'Control global sobre usuarios, empleados, clientes, matriz de roles y permisos, reportes ejecutivos, auditoría y configuración del sistema.',
     highlights: [
-      'Gestión de usuarios, roles y matriz de permisos',
-      'Supervisión de ventas, clientes y reportes globales',
-      'Consulta de auditoría y configuración del sistema',
+      'Gestión integral de usuarios, roles personalizados y matriz RBAC',
+      'Supervisión de cartera global, oportunidades y analítica consolidada',
+      'Consulta de auditoría inmutable y parámetros globales del sistema',
     ],
     to: '/admin',
-    icon: <UsersIcon className="h-5 w-5" />,
   },
   {
-    role: 'Empleado',
+    id: 'EMPLOYEE',
+    label: 'Empleado',
     badgeVariant: 'success' as const,
     summary:
-      'Espacio operativo optimizado para gestionar clientes asignados, oportunidades comerciales, tareas y actividades.',
+      'Espacio operativo enfocado exclusivamente en los clientes asignados a tu perfil, oportunidades comerciales, tareas diarias e indicadores.',
     highlights: [
-      'Cartera aislada exclusivamente a clientes asignados',
-      'Seguimiento de oportunidades y registro de interacciones',
-      'Gestión diaria de tareas y metas comerciales',
+      'Aislamiento automático de cartera a clientes asignados',
+      'Seguimiento de oportunidades por etapa y registro de interacciones',
+      'Control granular de visibilidad de actividades hacia cada cliente',
     ],
     to: '/employee',
-    icon: <BriefcaseIcon className="h-5 w-5" />,
   },
   {
-    role: 'Cliente',
+    id: 'CLIENT',
+    label: 'Cliente',
     badgeVariant: 'neutral' as const,
     summary:
-      'Portal autoservicio privado con acceso restringido únicamente a la información y actividades de su propia cuenta.',
+      'Portal autoservicio privado con acceso restringido únicamente a la información de su propia cuenta, ejecutivo asignado y actividades visibles.',
     highlights: [
-      'Consulta y actualización de datos permitidos del perfil',
-      'Historial de actividades visibles y notificaciones',
-      'Aislamiento estricto anti-IDOR validado en backend',
+      'Actualización segura de perfil y cambio de contraseña autenticado',
+      'Historial exclusivo de actividades compartidas y notificaciones',
+      'Protección estricta anti-IDOR validada en el backend',
     ],
     to: '/client',
-    icon: <ActivityIcon className="h-5 w-5" />,
   },
 ];
 
-const securityPillars = [
-  'Autorización verificada en cada endpoint NestJS (nunca solo en frontend).',
-  'Hashing Argon2id de contraseñas y sesiones con refresh tokens rotatorios en cookies HttpOnly.',
-  'Validación estricta de DTOs, rate limiting, cabeceras Helmet y CORS controlado.',
-  'Identificadores UUID y políticas de ownership para impedir acceso cruzado entre clientes.',
+const securityQuotes = [
+  {
+    quote:
+      'La autorización nunca depende solo de la interfaz: cada solicitud valida sesión JWT, permisos granulares RBAC y propiedad del recurso en PostgreSQL.',
+    author: 'Arquitectura RBAC + Anti-IDOR',
+    role: 'Módulos Auth, Roles y Customers · NestJS',
+    tag: 'MÍNIMO PRIVILEGIO',
+  },
+  {
+    quote:
+      'Sesiones protegidas con Argon2id, tokens de acceso de corta duración en memoria y refresh tokens rotatorios en cookies HttpOnly con detección de reutilización.',
+    author: 'Motor de Sesiones Seguras',
+    role: 'Rotación de familia de tokens · Cookie HttpOnly',
+    tag: 'SESIONES ROTATORIAS',
+  },
+  {
+    quote:
+      'Cada operación sensible —desde cambios de rol hasta actualizaciones de configuración— se registra de forma inmutable para cumplimiento y trazabilidad.',
+    author: 'Auditoría Append-Only',
+    role: 'Registro inmutable en PostgreSQL + Prisma ORM',
+    tag: 'CUMPLIMIENTO Y TRAZABILIDAD',
+  },
+];
+
+const roleWidgetRows = [
+  { code: 'ADMIN', name: 'Panel Ejecutivo Global', status: '27 permisos' },
+  { code: 'EMP', name: 'Cartera Comercial Asignada', status: 'Scope aislado' },
+  { code: 'CLI', name: 'Portal Autoservicio Cliente', status: 'Anti-IDOR' },
+  { code: 'AUD', name: 'Libro Mayor Append-Only', status: 'Inmutable' },
 ];
 
 export function HomePage() {
@@ -115,8 +125,23 @@ export function HomePage() {
   const { user, isAuthenticated, logout } = useAuth();
   const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
 
+  const [activeRoleTab, setActiveRoleTab] = useState<'ADMIN' | 'EMPLOYEE' | 'CLIENT'>('ADMIN');
+  const [quoteIndex, setQuoteIndex] = useState(0);
+
+  const selectedPortal = rolePortals.find((r) => r.id === activeRoleTab) ?? rolePortals[0];
+  const currentQuote = securityQuotes[quoteIndex];
+
+  const handlePrevQuote = (): void => {
+    setQuoteIndex((prev) => (prev === 0 ? securityQuotes.length - 1 : prev - 1));
+  };
+
+  const handleNextQuote = (): void => {
+    setQuoteIndex((prev) => (prev + 1) % securityQuotes.length);
+  };
+
   return (
-    <div className="bg-[#08080a]">
+    <div className="bg-[#08080a] text-zinc-100">
+      {/* 1 & 2. Aureon-style Interactive Hero + Framed Dashboard Perspective (0:00 - 0:09) */}
       <AureonHeroSection
         health={health}
         loadingHealth={loading}
@@ -125,230 +150,453 @@ export function HomePage() {
         dashboardPath={dashboardPath}
       />
 
-      {/* Access / Onboarding Flow: Landing -> Login / Register -> Dashboard */}
-      <section id="acceso" className="border-b border-white/[0.07] bg-[#0b0b0d]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-wider text-zinc-400 uppercase">
-                Acceso a la plataforma
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
-                Iniciar sesión o registrarse
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Accede con tu cuenta existente o regístrate como cliente para ingresar directamente
-                a tu dashboard personalizado.
-              </p>
+      {/* 2B. Two-column Atmospheric Split Cards with Floating Obsidian Widgets (0:10 - 0:11) */}
+      <section className="border-b border-white/[0.07] bg-[#08080a]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
+          {/* Left Atmospheric Card */}
+          <div className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0f0f12] p-7 sm:p-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(217,164,65,0.16),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(113,113,122,0.14),transparent_55%)]"
+            />
+            <div className="relative z-10 mx-auto my-auto w-full max-w-sm rounded-xl border border-white/[0.10] bg-[#0b0b0d]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="mb-3 flex items-center justify-between border-b border-white/[0.07] pb-2.5">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+                  MATRIZ DE ACCESO RBAC
+                </span>
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              </div>
+              <ul className="space-y-2">
+                {roleWidgetRows.map((row) => (
+                  <li
+                    key={row.code}
+                    className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-white/[0.02] px-3 py-2 text-xs transition-colors hover:border-white/[0.12] hover:bg-white/[0.05]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="rounded border border-amber-400/25 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-200">
+                        {row.code}
+                      </span>
+                      <span className="font-medium text-zinc-200">{row.name}</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-zinc-500">{row.status}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-zinc-400">
-              <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-medium text-white">
-                1. Inicio
-              </span>
-              <span aria-hidden="true">→</span>
-              <span className="rounded-full border border-white/10 bg-[#111113] px-2.5 py-1">
-                2. Acceso / Registro
-              </span>
-              <span aria-hidden="true">→</span>
-              <span className="rounded-full border border-white/10 bg-[#111113] px-2.5 py-1">
-                3. Dashboard
-              </span>
+            <div className="relative z-10 mt-8">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+                // ACCESO MULTI-ROL
+              </p>
+              <h3 className="mt-1.5 font-serif text-3xl leading-tight font-medium text-white">
+                Múltiples roles.
+                <span className="block italic text-zinc-300">Una experiencia fluida.</span>
+              </h3>
             </div>
           </div>
 
-          {isAuthenticated && user && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-5 py-4">
-              <div className="flex items-center gap-3">
-                <LayoutDashboardIcon className="h-5 w-5 text-emerald-400" />
+          {/* Right Atmospheric Card */}
+          <div className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0f0f12] p-7 sm:p-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_22%,rgba(250,224,150,0.14),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(63,63,70,0.18),transparent_55%)]"
+            />
+            <div className="relative z-10 mx-auto my-auto w-full max-w-sm rounded-xl border border-white/[0.10] bg-[#0b0b0d]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="flex items-center justify-between font-mono text-[10px] tracking-wider text-zinc-500 uppercase">
+                <span>PIPELINE ACTIVO</span>
+                <span className="text-emerald-400">+24.6% TRIMESTRAL</span>
+              </div>
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-white tabular-nums">
+                $59,752 <span className="text-xs font-normal text-zinc-500">USD</span>
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-3.5 text-xs">
                 <div>
-                  <p className="text-sm font-medium text-white">
-                    Sesión activa como {user.firstName} {user.lastName} ({user.email})
-                  </p>
-                  <p className="text-xs text-zinc-300">
-                    Puedes ir directamente a tu dashboard o cerrar sesión para cambiar de cuenta.
-                  </p>
+                  <p className="text-zinc-500">Propuesta</p>
+                  <p className="mt-0.5 font-semibold text-zinc-200 tabular-nums">$34,200</p>
                 </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Link
-                  to={dashboardPath}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-4 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
-                >
-                  Ir al Dashboard
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
-                </Link>
-                <Button variant="outline" size="sm" onClick={() => void logout()}>
-                  Cambiar cuenta
-                </Button>
+                <div>
+                  <p className="text-zinc-500">Negociación</p>
+                  <p className="mt-0.5 font-semibold text-amber-200 tabular-nums">$25,552</p>
+                </div>
               </div>
             </div>
-          )}
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <Card className="flex flex-col justify-between border-white/[0.10] bg-[#111113] transition-colors hover:border-white/[0.18]">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.05] text-white">
-                    <ShieldIcon className="h-5 w-5" />
-                  </span>
-                  <Badge variant="info">Paso 2 · Acceso</Badge>
-                </div>
-                <h3 className="mt-5 text-xl font-semibold text-white">Iniciar sesión</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                  Si ya tienes cuenta de Administrador, Empleado o Cliente, autentícate en nuestra
-                  pantalla de acceso seguro y te llevaremos automáticamente a tu dashboard.
-                </p>
-              </div>
-              <div className="mt-6">
-                <Link
-                  to={isAuthenticated ? dashboardPath : '/login'}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 sm:w-auto"
-                >
-                  {isAuthenticated ? 'Continuar al Dashboard' : 'Ir a iniciar sesión'}
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              </div>
-            </Card>
-
-            <Card className="flex flex-col justify-between border-white/[0.10] bg-[#111113] transition-colors hover:border-white/[0.18]">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.05] text-white">
-                    <UserCircleIcon className="h-5 w-5" />
-                  </span>
-                  <Badge variant="neutral">Paso 2 · Registro</Badge>
-                </div>
-                <h3 className="mt-5 text-xl font-semibold text-white">Registrarse</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                  ¿Eres cliente nuevo? Crea tu cuenta en segundos para acceder de inmediato al
-                  Portal de Clientes con tu perfil, actividades y notificaciones.
-                </p>
-              </div>
-              <div className="mt-6">
-                <Link
-                  to={isAuthenticated ? dashboardPath : '/register'}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:bg-white/[0.10] sm:w-auto"
-                >
-                  {isAuthenticated ? 'Abrir mi Dashboard' : 'Crear cuenta nueva'}
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              </div>
-            </Card>
+            <div className="relative z-10 mt-8">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+                // VISIBILIDAD COMERCIAL
+              </p>
+              <h3 className="mt-1.5 font-serif text-3xl leading-tight font-medium text-white">
+                Adelántate a cada
+                <span className="block italic text-zinc-300">movimiento de tu pipeline.</span>
+              </h3>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section id="caracteristicas" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium tracking-wider text-zinc-400 uppercase">
-            Capacidades del CRM
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Módulos independientes con responsabilidades claras
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Cada dominio de negocio se construye con separación estricta entre presentación,
-            aplicación, dominio e infraestructura para facilitar el mantenimiento y las pruebas.
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <Card key={feature.title} className="transition-colors hover:border-white/[0.15]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-200">
-                {feature.icon}
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-white">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{feature.description}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Role Portals */}
-      <section id="roles" className="border-y border-white/[0.07] bg-[#0b0b0d]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-zinc-400 uppercase">
-              Interfaces según perfil
+      {/* 3. Editorial Connectivity & Login / Register Access Section (0:12 - 0:13) */}
+      <section id="acceso" className="border-b border-white/[0.07] bg-[#0a0a0c]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="space-y-6 lg:col-span-6">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+              // Acceso y Onboarding
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Tres experiencias dedicadas bajo un mismo sistema visual
+            <h2 className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-white sm:text-5xl">
+              Convertimos la complejidad comercial en{' '}
+              <span className="italic text-zinc-400">conectividad fluida</span>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Navegación, vistas y permisos adaptados al rol de cada usuario con control de acceso
-              validado en el servidor.
+            <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Inicia sesión con tu cuenta o regístrate como cliente para ingresar de inmediato a tu
+              dashboard personalizado. Todo bajo una arquitectura limpia, rápida y verificada en
+              servidor.
+            </p>
+
+            {/* 3-step visual flow pill tracker */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px] text-zinc-400">
+              <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-white">
+                01. Inicio
+              </span>
+              <span aria-hidden="true">→</span>
+              <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-amber-200">
+                02. Iniciar sesión / Registrarse
+              </span>
+              <span aria-hidden="true">→</span>
+              <span className="rounded-full border border-white/10 bg-[#111113] px-3 py-1">
+                03. Dashboard
+              </span>
+            </div>
+
+            {isAuthenticated && user ? (
+              <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-5">
+                <div className="flex items-center gap-3">
+                  <LayoutDashboardIcon className="h-5 w-5 shrink-0 text-emerald-400" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-white">
+                      Sesión activa: {user.firstName} {user.lastName} ({user.email})
+                    </p>
+                    <p className="text-xs text-zinc-300">
+                      Continúa directamente a tu dashboard o cierra sesión para cambiar de cuenta.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Link
+                    to={dashboardPath}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 font-mono text-xs font-medium tracking-[0.14em] text-zinc-950 uppercase transition-colors hover:bg-zinc-200"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" aria-hidden="true" />
+                    Ir al Dashboard
+                  </Link>
+                  <Button
+                    variant="outline"
+                    size="md"
+                    className="rounded-full"
+                    onClick={() => void logout()}
+                  >
+                    Cambiar cuenta
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  to="/login"
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 font-mono text-xs font-medium tracking-[0.14em] text-zinc-950 uppercase transition-all hover:scale-[1.02] hover:bg-zinc-200"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" aria-hidden="true" />
+                  Iniciar sesión
+                </Link>
+                <Link
+                  to="/register"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 font-mono text-xs font-medium tracking-[0.14em] text-zinc-200 uppercase transition-colors hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                >
+                  Registrarse
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <div className="relative lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#08080a]">
+              <img
+                src="/hero/scholar-laptop.jpg"
+                alt="Figura clásica revisando dashboard moderno del CRM"
+                className="h-full w-full object-cover mix-blend-lighten"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Sculptural 2x2 Architectural Grid 01 - 04 (0:14 - 0:18) */}
+      <section id="caracteristicas" className="border-b border-white/[0.07] bg-[#08080a]">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+                // Capacidades del Monolito Modular
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl">
+                Cuatro pilares diseñados para escalar
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-zinc-400">
+              Separación estricta en 4 capas por dominio: presentación, aplicación, dominio e
+              infraestructura.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {roleCards.map((item) => (
-              <Card
-                key={item.role}
-                className="flex flex-col justify-between transition-colors hover:border-white/[0.15]"
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2 lg:gap-px">
+            {sculpturalCapabilities.map((item) => (
+              <article
+                key={item.number}
+                className="group flex flex-col justify-between bg-[#0c0c0f] p-8 transition-colors hover:bg-[#101014] sm:p-10"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-200">
-                      {item.icon}
-                    </span>
-                    <Badge variant={item.badgeVariant}>{item.role}</Badge>
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-white">Portal de {item.role}</h3>
-                  <p className="mt-2 text-sm text-zinc-400">{item.summary}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-zinc-300">
-                    {item.highlights.map((point) => (
-                      <li key={point} className="flex items-start gap-2">
-                        <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="font-mono text-xs text-zinc-500">{item.number}</span>
+                  <h3 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                    {item.title}
+                  </h3>
                 </div>
 
-                <Link
-                  to={item.to}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-zinc-300"
-                >
-                  Acceder a {item.role}
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              </Card>
+                <div className="my-8 flex items-center justify-center">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-52 w-52 object-contain mix-blend-lighten transition-transform duration-500 ease-out group-hover:scale-105 sm:h-60 sm:w-60"
+                  />
+                </div>
+
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-amber-200/80 uppercase">
+                    {item.eyebrow}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.description}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Security */}
-      <section id="seguridad" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <Card className="border-white/[0.10] bg-[#111113] p-8 sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-3 lg:col-span-5">
-              <Badge variant="info">Seguridad por diseño</Badge>
-              <h2 className="text-2xl font-semibold tracking-tight text-white">
-                Principio de mínimo privilegio desde el primer día
-              </h2>
-              <p className="text-sm leading-relaxed text-zinc-400">
-                La interfaz ofrece una navegación limpia por rol, mientras el backend NestJS valida
-                autenticación, permisos y propiedad de cada recurso en cada solicitud HTTP.
+      {/* 5. Classical Pedestal, Impact Metrics & Role Portals (0:19 - 0:21) */}
+      <section id="roles" className="border-b border-white/[0.07] bg-[#0a0a0c]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="relative flex justify-center lg:col-span-5">
+            <img
+              src="/hero/column-coin.jpg"
+              alt="Columna clásica corintia sosteniendo moneda dorada"
+              className="w-full max-w-sm rounded-2xl object-contain mix-blend-lighten"
+            />
+          </div>
+
+          <div className="space-y-8 lg:col-span-7">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+                // CRM en Números y Portales por Rol
               </p>
+              <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium tracking-tight text-white sm:text-5xl">
+                Impulsando ventas trazables, clientes protegidos y operación centralizada en una
+                sola arquitectura.
+              </h2>
             </div>
 
-            <ul className="grid gap-3.5 sm:grid-cols-2 lg:col-span-7">
-              {securityPillars.map((pillar) => (
-                <li
-                  key={pillar}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-[#161619] p-4 text-sm text-zinc-300"
-                >
-                  <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-zinc-100" />
-                  <span>{pillar}</span>
-                </li>
-              ))}
-            </ul>
+            {/* Oversized editorial metrics (exact homage to 5M+ / 600K+ at 0:21) */}
+            <div className="grid grid-cols-1 gap-6 border-y border-white/[0.08] py-7 sm:grid-cols-3">
+              <div>
+                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                  14+
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+                  Módulos CRM integrados
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                  3
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+                  Portales dedicados por rol
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                  100%
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+                  RBAC verificado en backend
+                </p>
+              </div>
+            </div>
+
+            {/* Interactive Role Portal Explorer */}
+            <div className="rounded-2xl border border-white/[0.08] bg-[#111113] p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                {rolePortals.map((portal) => {
+                  const active = portal.id === activeRoleTab;
+                  return (
+                    <button
+                      key={portal.id}
+                      type="button"
+                      onClick={() => setActiveRoleTab(portal.id as 'ADMIN' | 'EMPLOYEE' | 'CLIENT')}
+                      className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs tracking-wider uppercase transition-all ${
+                        active
+                          ? 'bg-white font-semibold text-zinc-950'
+                          : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:bg-white/[0.08] hover:text-white'
+                      }`}
+                    >
+                      {portal.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-serif text-2xl font-medium text-white">
+                    Portal de {selectedPortal.label}
+                  </h3>
+                  <Badge variant={selectedPortal.badgeVariant}>{selectedPortal.label}</Badge>
+                </div>
+                <p className="text-sm leading-relaxed text-zinc-400">{selectedPortal.summary}</p>
+                <ul className="space-y-2 text-sm text-zinc-300">
+                  {selectedPortal.highlights.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-2">
+                  <Link
+                    to={selectedPortal.to}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-wider text-white uppercase transition-colors hover:text-amber-200"
+                  >
+                    Acceder a {selectedPortal.label}
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
-        </Card>
+        </div>
+      </section>
+
+      {/* 6. Editorial Security & Trust Quote Showcase (0:22 - 0:24) */}
+      <section id="seguridad" className="border-b border-white/[0.07] bg-[#08080a]">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          {/* Left Chiaroscuro Framed Panel */}
+          <div className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101014] p-8 lg:col-span-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_60%_25%,rgba(217,164,65,0.22),transparent_60%)]"
+            />
+            <div className="relative z-10">
+              <Badge variant="success" dot>
+                Seguridad por diseño
+              </Badge>
+            </div>
+            <div className="relative z-10 mt-16">
+              <p className="font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
+                // GARANTÍA ARQUITECTÓNICA
+              </p>
+              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-white">
+                Confianza construida para equipos que avanzan.
+              </h2>
+            </div>
+          </div>
+
+          {/* Right Editorial Pull-Quote Carousel */}
+          <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0e0e11] p-8 sm:p-10 lg:col-span-8">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-6xl leading-none text-zinc-600 select-none">
+                  “
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-amber-200 uppercase">
+                  {currentQuote.tag}
+                </span>
+              </div>
+              <blockquote className="mt-2 font-serif text-2xl leading-snug font-normal text-white sm:text-3xl">
+                {currentQuote.quote}
+              </blockquote>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6">
+              <div>
+                <p className="text-sm font-semibold text-white">{currentQuote.author}</p>
+                <p className="text-xs text-zinc-500">{currentQuote.role}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrevQuote}
+                  aria-label="Anterior principio de seguridad"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-sm text-zinc-300 transition-colors hover:bg-white hover:text-zinc-950"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextQuote}
+                  aria-label="Siguiente principio de seguridad"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-sm text-zinc-300 transition-colors hover:bg-white hover:text-zinc-950"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Final Editorial CTA Banner with Keystone Arch Artwork (0:25 - 0:29) */}
+      <section className="relative overflow-hidden bg-[#0a0a0c]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(217,164,65,0.10),transparent_60%)]"
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="space-y-6 lg:col-span-6">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+              // Comenzar Ahora
+            </p>
+            <h2 className="font-serif text-4xl leading-[1.04] font-medium tracking-tight text-white sm:text-6xl">
+              Construyamos una base más sólida para{' '}
+              <span className="italic text-zinc-300">tu futuro comercial</span>
+            </h2>
+            <p className="max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Ingresa a tu cuenta o registra un nuevo perfil de cliente y comienza a operar con
+              trazabilidad completa en segundos.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                to={isAuthenticated ? dashboardPath : '/login'}
+                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 font-mono text-xs font-medium tracking-[0.14em] text-zinc-950 uppercase transition-all hover:scale-[1.02] hover:bg-zinc-200"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" aria-hidden="true" />
+                {isAuthenticated ? 'Ir al Dashboard' : 'Iniciar sesión'}
+              </Link>
+              {!isAuthenticated && (
+                <Link
+                  to="/register"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 font-mono text-xs font-medium tracking-[0.14em] text-zinc-200 uppercase transition-colors hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                >
+                  Registrarse
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="relative lg:col-span-6">
+            <img
+              src="/hero/arch-hand.jpg"
+              alt="Mano clásica colocando la piedra clave dorada sobre un arco"
+              className="w-full rounded-2xl object-contain mix-blend-lighten"
+            />
+          </div>
+        </div>
       </section>
     </div>
   );

@@ -501,7 +501,7 @@ No subir secretos ni archivos `.env` reales al repositorio.
 
 ## Estado del proyecto
 
-**Estado:** Fase 2 completada (Configuración base de Frontend, Backend, Prisma, Docker y Testing). Siguiente fase: Fase 3 (Base visual reutilizable y layouts).
+**Estado:** Fase 3 completada (Base visual reutilizable, Landing pública, pantallas base de autenticación y layouts por rol). Siguiente fase: Fase 4 (Autenticación, sesiones, RBAC y Auditoría base).
 
 Este proyecto busca aplicar buenas prácticas de ingeniería de software, arquitectura modular, seguridad, separación de responsabilidades y desarrollo orientado al dominio.
 

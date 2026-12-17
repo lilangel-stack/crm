@@ -13,6 +13,12 @@ enum UserStatus {
   SUSPENDED
 }
 
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  ON_LEAVE
+}
+
 model User {
   id           String     @id @default(uuid())
   email        String     @unique
@@ -32,6 +38,7 @@ model User {
   passwordResetTokens PasswordResetToken[]
   auditLogs           AuditLog[]           @relation("AuditActor")
   updatedSettings     SystemSetting[]      @relation("SettingUpdatedBy")
+  employeeProfile     Employee?
 
   @@index([status])
   @@index([deletedAt])
@@ -166,4 +173,22 @@ model SystemSetting {
   @@index([category])
   @@index([isPublic])
   @@map("system_settings")
+}
+
+model Employee {
+  id           String         @id @default(uuid())
+  userId       String         @unique @map("user_id")
+  employeeCode String         @unique @map("employee_code")
+  department   String?
+  jobTitle     String?        @map("job_title")
+  hireDate     DateTime?      @map("hire_date")
+  status       EmployeeStatus @default(ACTIVE)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@index([department])
+  @@map("employees")
 }

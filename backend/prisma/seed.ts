@@ -1,4 +1,4 @@
-import { PrismaClient, UserStatus } from '@prisma/client';
+import { EmployeeStatus, PrismaClient, UserStatus } from '@prisma/client';
 import * as argon2 from 'argon2';
 import {
   DEFAULT_ROLE_PERMISSIONS,
@@ -195,6 +195,20 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
         where: { userId_roleId: { userId, roleId } },
         update: {},
         create: { userId, roleId },
+      });
+    }
+
+    if (seedUser.role === SYSTEM_ROLES.EMPLOYEE) {
+      await client.employee.upsert({
+        where: { userId },
+        update: {},
+        create: {
+          userId,
+          employeeCode: 'EMP-001',
+          department: 'Ventas',
+          jobTitle: 'Ejecutivo Comercial',
+          status: EmployeeStatus.ACTIVE,
+        },
       });
     }
   }

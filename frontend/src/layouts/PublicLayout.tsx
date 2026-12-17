@@ -45,6 +45,12 @@ export function PublicLayout() {
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-7 md:flex">
             <a
+              href="/#acceso"
+              className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+            >
+              Acceso
+            </a>
+            <a
               href="/#caracteristicas"
               className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
             >
@@ -75,7 +81,7 @@ export function PublicLayout() {
                 to={dashboardPath}
                 className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
               >
-                Ir a mi panel
+                Ir al Dashboard
               </Link>
             ) : (
               <>
@@ -89,7 +95,7 @@ export function PublicLayout() {
                   to="/register"
                   className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
                 >
-                  Crear cuenta
+                  Registrarse
                 </Link>
               </>
             )}
@@ -109,6 +115,13 @@ export function PublicLayout() {
         {mobileMenuOpen && (
           <div className="border-t border-white/[0.07] bg-[#0c0c0e] px-4 py-4 md:hidden">
             <nav className="flex flex-col gap-2">
+              <a
+                href="/#acceso"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+              >
+                Acceso
+              </a>
               <a
                 href="/#caracteristicas"
                 onClick={() => setMobileMenuOpen(false)}
@@ -137,7 +150,7 @@ export function PublicLayout() {
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-lg bg-white px-4 py-2 text-center text-sm font-medium text-zinc-950 hover:bg-zinc-200"
                   >
-                    Ir a mi panel
+                    Ir al Dashboard
                   </Link>
                 ) : (
                   <>
@@ -153,7 +166,7 @@ export function PublicLayout() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="rounded-lg bg-white px-4 py-2 text-center text-sm font-medium text-zinc-950 hover:bg-zinc-200"
                     >
-                      Crear cuenta
+                      Registrarse
                     </Link>
                   </>
                 )}

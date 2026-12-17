@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
+import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
+import { useAuth } from '../../app/providers/useAuth';
 import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import {
   ActivityIcon,
@@ -10,8 +13,10 @@ import {
   CheckCircleIcon,
   CheckSquareIcon,
   FileTextIcon,
+  LayoutDashboardIcon,
   ShieldIcon,
   TrendingUpIcon,
+  UserCircleIcon,
   UsersIcon,
 } from '../../components/ui/Icons';
 import { useHealthStatus } from '../../hooks/useHealthStatus';
@@ -106,6 +111,8 @@ const securityPillars = [
 
 export function HomePage() {
   const { data: health, loading, error } = useHealthStatus();
+  const { user, isAuthenticated, logout } = useAuth();
+  const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
 
   return (
     <div className="bg-[#08080a]">
@@ -143,19 +150,39 @@ export function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to="/login"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
-              >
-                Iniciar sesión
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/admin"
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
-              >
-                Explorar paneles
-              </Link>
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to={dashboardPath}
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                  >
+                    Ir al Dashboard
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="#acceso"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
+                  >
+                    Ver opciones de acceso
+                  </a>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                  >
+                    Iniciar sesión
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
+                  >
+                    Registrarse
+                  </Link>
+                </>
+              )}
             </div>
           </div>
 
@@ -206,6 +233,120 @@ export function HomePage() {
                   {error}
                 </p>
               )}
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Access / Onboarding Flow: Landing -> Login / Register -> Dashboard */}
+      <section id="acceso" className="border-b border-white/[0.07] bg-[#0b0b0d]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium tracking-wider text-zinc-400 uppercase">
+                Acceso a la plataforma
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Iniciar sesión o registrarse
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Accede con tu cuenta existente o regístrate como cliente para ingresar directamente
+                a tu dashboard personalizado.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs text-zinc-400">
+              <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-medium text-white">
+                1. Inicio
+              </span>
+              <span aria-hidden="true">→</span>
+              <span className="rounded-full border border-white/10 bg-[#111113] px-2.5 py-1">
+                2. Acceso / Registro
+              </span>
+              <span aria-hidden="true">→</span>
+              <span className="rounded-full border border-white/10 bg-[#111113] px-2.5 py-1">
+                3. Dashboard
+              </span>
+            </div>
+          </div>
+
+          {isAuthenticated && user && (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-5 py-4">
+              <div className="flex items-center gap-3">
+                <LayoutDashboardIcon className="h-5 w-5 text-emerald-400" />
+                <div>
+                  <p className="text-sm font-medium text-white">
+                    Sesión activa como {user.firstName} {user.lastName} ({user.email})
+                  </p>
+                  <p className="text-xs text-zinc-300">
+                    Puedes ir directamente a tu dashboard o cerrar sesión para cambiar de cuenta.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  to={dashboardPath}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-4 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                >
+                  Ir al Dashboard
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+                <Button variant="outline" size="sm" onClick={() => void logout()}>
+                  Cambiar cuenta
+                </Button>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Card className="flex flex-col justify-between border-white/[0.10] bg-[#111113] transition-colors hover:border-white/[0.18]">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.05] text-white">
+                    <ShieldIcon className="h-5 w-5" />
+                  </span>
+                  <Badge variant="info">Paso 2 · Acceso</Badge>
+                </div>
+                <h3 className="mt-5 text-xl font-semibold text-white">Iniciar sesión</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  Si ya tienes cuenta de Administrador, Empleado o Cliente, autentícate en nuestra
+                  pantalla de acceso seguro y te llevaremos automáticamente a tu dashboard.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  to={isAuthenticated ? dashboardPath : '/login'}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 sm:w-auto"
+                >
+                  {isAuthenticated ? 'Continuar al Dashboard' : 'Ir a iniciar sesión'}
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
+            </Card>
+
+            <Card className="flex flex-col justify-between border-white/[0.10] bg-[#111113] transition-colors hover:border-white/[0.18]">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.10] bg-white/[0.05] text-white">
+                    <UserCircleIcon className="h-5 w-5" />
+                  </span>
+                  <Badge variant="neutral">Paso 2 · Registro</Badge>
+                </div>
+                <h3 className="mt-5 text-xl font-semibold text-white">Registrarse</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  ¿Eres cliente nuevo? Crea tu cuenta en segundos para acceder de inmediato al
+                  Portal de Clientes con tu perfil, actividades y notificaciones.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  to={isAuthenticated ? dashboardPath : '/register'}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:bg-white/[0.10] sm:w-auto"
+                >
+                  {isAuthenticated ? 'Abrir mi Dashboard' : 'Crear cuenta nueva'}
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
             </Card>
           </div>
         </div>

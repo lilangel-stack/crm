@@ -9,6 +9,8 @@ import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { ClientDashboardShellPage } from '../features/client/ClientDashboardShellPage';
+import { ClientProfilePage } from '../features/client/ClientProfilePage';
+import { CustomersManagementView } from '../features/customers/CustomersManagementView';
 import { EmployeeDashboardShellPage } from '../features/employee/EmployeeDashboardShellPage';
 import { ForbiddenPage } from '../features/public/ForbiddenPage';
 import { HomePage } from '../features/public/HomePage';
@@ -51,16 +53,7 @@ export function AppRouter() {
               <Route path="roles" element={<RolesPage />} />
               <Route path="users" element={<UsersPage />} />
               <Route path="employees" element={<EmployeesPage />} />
-              <Route
-                path="customers"
-                element={
-                  <ModulePlaceholderPage
-                    title="Gestión de Clientes"
-                    description="Cartera global de clientes y asignaciones a empleados."
-                    phase="Fase 6"
-                  />
-                }
-              />
+              <Route path="customers" element={<CustomersManagementView mode="admin" />} />
               <Route
                 path="sales"
                 element={
@@ -119,16 +112,7 @@ export function AppRouter() {
           <Route element={<RoleRoute allowedRoles={['EMPLOYEE', 'ADMIN']} />}>
             <Route path="/employee" element={<EmployeeLayout />}>
               <Route index element={<EmployeeDashboardShellPage />} />
-              <Route
-                path="customers"
-                element={
-                  <ModulePlaceholderPage
-                    title="Clientes Asignados"
-                    description="Cartera filtrada únicamente a los clientes bajo tu gestión."
-                    phase="Fase 6"
-                  />
-                }
-              />
+              <Route path="customers" element={<CustomersManagementView mode="employee" />} />
               <Route
                 path="sales"
                 element={
@@ -176,16 +160,7 @@ export function AppRouter() {
           <Route element={<RoleRoute allowedRoles={['CLIENT']} />}>
             <Route path="/client" element={<ClientLayout />}>
               <Route index element={<ClientDashboardShellPage />} />
-              <Route
-                path="profile"
-                element={
-                  <ModulePlaceholderPage
-                    title="Mi Perfil"
-                    description="Consulta y edición controlada de tu información personal."
-                    phase="Fase 6"
-                  />
-                }
-              />
+              <Route path="profile" element={<ClientProfilePage />} />
               <Route
                 path="activities"
                 element={

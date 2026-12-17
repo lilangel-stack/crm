@@ -354,6 +354,44 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
               },
             });
           }
+
+          const existingClientNotif = await client.notification.findFirst({
+            where: {
+              recipientUserId: client1UserId,
+              title: 'Bienvenido al Portal de Clientes',
+            },
+          });
+          if (!existingClientNotif) {
+            await client.notification.create({
+              data: {
+                recipientUserId: client1UserId,
+                type: 'SYSTEM_WELCOME',
+                title: 'Bienvenido al Portal de Clientes',
+                message: 'Tu ejecutivo comercial Sofía Comercial está disponible para ayudarte.',
+                entityType: 'Customer',
+                entityId: customer1.id,
+              },
+            });
+          }
+
+          const existingEmpNotif = await client.notification.findFirst({
+            where: {
+              recipientUserId: employeeUserId,
+              title: 'Cliente asignado: Andes Tech S.A.S.',
+            },
+          });
+          if (!existingEmpNotif) {
+            await client.notification.create({
+              data: {
+                recipientUserId: employeeUserId,
+                type: 'CUSTOMER_ASSIGNED',
+                title: 'Cliente asignado: Andes Tech S.A.S.',
+                message: 'Se te ha asignado como responsable principal de Andes Tech S.A.S.',
+                entityType: 'Customer',
+                entityId: customer1.id,
+              },
+            });
+          }
         }
       }
     }

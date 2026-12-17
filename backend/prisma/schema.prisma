@@ -88,6 +88,7 @@ model User {
   assignedTasks       Task[]               @relation("TaskAssignedTo")
   createdTasks        Task[]               @relation("TaskCreatedBy")
   performedActivities Activity[]           @relation("ActivityPerformedBy")
+  notifications       Notification[]
 
   @@index([status])
   @@index([deletedAt])
@@ -370,4 +371,22 @@ model Activity {
   @@index([customerId, isVisibleToClient, occurredAt])
   @@index([opportunityId])
   @@map("activities")
+}
+
+model Notification {
+  id              String    @id @default(uuid())
+  recipientUserId String    @map("recipient_user_id")
+  type            String
+  title           String
+  message         String
+  entityType      String?   @map("entity_type")
+  entityId        String?   @map("entity_id")
+  isRead          Boolean   @default(false) @map("is_read")
+  readAt          DateTime? @map("read_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  recipient User @relation(fields: [recipientUserId], references: [id], onDelete: Cascade)
+
+  @@index([recipientUserId, isRead, createdAt])
+  @@map("notifications")
 }

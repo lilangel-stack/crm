@@ -19,6 +19,18 @@ enum EmployeeStatus {
   ON_LEAVE
 }
 
+enum CustomerType {
+  INDIVIDUAL
+  COMPANY
+}
+
+enum CustomerStatus {
+  LEAD
+  PROSPECT
+  ACTIVE
+  INACTIVE
+}
+
 model User {
   id           String     @id @default(uuid())
   email        String     @unique
@@ -39,6 +51,9 @@ model User {
   auditLogs           AuditLog[]           @relation("AuditActor")
   updatedSettings     SystemSetting[]      @relation("SettingUpdatedBy")
   employeeProfile     Employee?
+  customerProfile     Customer?            @relation("CustomerPortalUser")
+  createdCustomers    Customer[]           @relation("CustomerCreatedBy")
+  assignedCustomers   CustomerAssignment[] @relation("CustomerAssignedBy")
 
   @@index([status])
   @@index([deletedAt])
@@ -188,7 +203,57 @@ model Employee {
 
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
+  customerAssignments CustomerAssignment[]
+
   @@index([status])
   @@index([department])
   @@map("employees")
+}
+
+model Customer {
+  id          String         @id @default(uuid())
+  userId      String?        @unique @map("user_id")
+  type        CustomerType   @default(INDIVIDUAL)
+  companyName String?        @map("company_name")
+  firstName   String         @map("first_name")
+  lastName    String         @map("last_name")
+  email       String
+  phone       String?
+  taxId       String?        @map("tax_id")
+  address     String?
+  status      CustomerStatus @default(LEAD)
+  source      String?
+  notes       String?
+  createdById String         @map("created_by_id")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  deletedAt   DateTime?      @map("deleted_at")
+
+  user        User?                @relation("CustomerPortalUser", fields: [userId], references: [id], onDelete: SetNull)
+  createdBy   User                 @relation("CustomerCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  assignments CustomerAssignment[]
+
+  @@index([email])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([createdById])
+  @@map("customers")
+}
+
+model CustomerAssignment {
+  id           String    @id @default(uuid())
+  customerId   String    @map("customer_id")
+  employeeId   String    @map("employee_id")
+  isPrimary    Boolean   @default(false) @map("is_primary")
+  assignedAt   DateTime  @default(now()) @map("assigned_at")
+  unassignedAt DateTime? @map("unassigned_at")
+  assignedById String    @map("assigned_by_id")
+
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  assignedBy User     @relation("CustomerAssignedBy", fields: [assignedById], references: [id], onDelete: Restrict)
+
+  @@index([customerId, unassignedAt])
+  @@index([employeeId, unassignedAt])
+  @@map("customer_assignments")
 }

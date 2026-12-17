@@ -1,4 +1,10 @@
-import { EmployeeStatus, PrismaClient, UserStatus } from '@prisma/client';
+import {
+  CustomerStatus,
+  CustomerType,
+  EmployeeStatus,
+  PrismaClient,
+  UserStatus,
+} from '@prisma/client';
 import * as argon2 from 'argon2';
 import {
   DEFAULT_ROLE_PERMISSIONS,
@@ -170,8 +176,18 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
         lastName: 'Cliente',
         role: SYSTEM_ROLES.CLIENT,
       },
+      {
+        email: 'cliente2@crm.local',
+        password: process.env.SEED_CLIENT_PASSWORD ?? 'Cliente1234!',
+        firstName: 'Valeria',
+        lastName: 'Mendoza',
+        role: SYSTEM_ROLES.CLIENT,
+      },
     );
   }
+
+  const userIdByEmail = new Map<string, string>();
+  let seededEmployeeId: string | null = null;
 
   for (const seedUser of seedUsers) {
     const existing = await client.user.findUnique({ where: { email: seedUser.email } });
@@ -189,6 +205,8 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
           })
         ).id;
 
+    userIdByEmail.set(seedUser.email, userId);
+
     const roleId = roleIdByCode.get(seedUser.role);
     if (roleId) {
       await client.userRole.upsert({
@@ -199,7 +217,7 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
     }
 
     if (seedUser.role === SYSTEM_ROLES.EMPLOYEE) {
-      await client.employee.upsert({
+      const emp = await client.employee.upsert({
         where: { userId },
         update: {},
         create: {
@@ -210,6 +228,94 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
           status: EmployeeStatus.ACTIVE,
         },
       });
+      seededEmployeeId = emp.id;
+    }
+  }
+
+  // 5. Seed Demo Customers & Assignment (non-production only)
+  if (process.env.NODE_ENV !== 'production') {
+    const adminUserId = userIdByEmail.get(adminEmail);
+    const client1UserId = userIdByEmail.get('cliente@crm.local');
+    const client2UserId = userIdByEmail.get('cliente2@crm.local');
+
+    if (adminUserId && client1UserId) {
+      const customer1 = await client.customer.upsert({
+        where: { userId: client1UserId },
+        update: {},
+        create: {
+          userId: client1UserId,
+          type: CustomerType.COMPANY,
+          companyName: 'Andes Tech S.A.S.',
+          firstName: 'Carlos',
+          lastName: 'Cliente',
+          email: 'cliente@crm.local',
+          phone: '+57 300 100 2000',
+          address: 'Av. Principal 123, Bogotá',
+          status: CustomerStatus.ACTIVE,
+          source: 'Portal Web',
+          createdById: adminUserId,
+        },
+      });
+
+      if (seededEmployeeId) {
+        const existingAssignment = await client.customerAssignment.findFirst({
+          where: {
+            customerId: customer1.id,
+            employeeId: seededEmployeeId,
+            unassignedAt: null,
+          },
+        });
+        if (!existingAssignment) {
+          await client.customerAssignment.create({
+            data: {
+              customerId: customer1.id,
+              employeeId: seededEmployeeId,
+              isPrimary: true,
+              assignedById: adminUserId,
+            },
+          });
+        }
+      }
+    }
+
+    if (adminUserId && client2UserId) {
+      await client.customer.upsert({
+        where: { userId: client2UserId },
+        update: {},
+        create: {
+          userId: client2UserId,
+          type: CustomerType.COMPANY,
+          companyName: 'Norte Logística Ltda.',
+          firstName: 'Valeria',
+          lastName: 'Mendoza',
+          email: 'cliente2@crm.local',
+          phone: '+57 311 222 3333',
+          status: CustomerStatus.ACTIVE,
+          source: 'Referido',
+          createdById: adminUserId,
+        },
+      });
+    }
+
+    if (adminUserId) {
+      const unassignedCustomer = await client.customer.findFirst({
+        where: { email: 'contacto@pacificoretail.local', deletedAt: null },
+      });
+      if (!unassignedCustomer) {
+        await client.customer.create({
+          data: {
+            type: CustomerType.COMPANY,
+            companyName: 'Pacífico Retail',
+            firstName: 'Andrés',
+            lastName: 'Castro',
+            email: 'contacto@pacificoretail.local',
+            phone: '+57 315 444 5555',
+            status: CustomerStatus.PROSPECT,
+            source: 'Evento',
+            createdById: adminUserId,
+          },
+        });
+      }
     }
   }
 }

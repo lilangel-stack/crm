@@ -175,9 +175,7 @@ export class TasksService {
       ...(input.priority !== undefined ? { priority: input.priority } : {}),
       ...(parsedDueDate !== undefined ? { dueDate: parsedDueDate } : {}),
       ...(completedAt !== undefined ? { completedAt } : {}),
-      ...(input.assignedToUserId !== undefined
-        ? { assignedToUserId: input.assignedToUserId }
-        : {}),
+      ...(input.assignedToUserId !== undefined ? { assignedToUserId: input.assignedToUserId } : {}),
     });
   }
 }

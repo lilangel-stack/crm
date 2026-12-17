@@ -36,8 +36,7 @@ function mapOpportunity(row: PrismaOpportunityRow): OpportunityEntity {
   return {
     id: row.id,
     customerId: row.customerId,
-    customerName:
-      row.customer.companyName ?? `${row.customer.firstName} ${row.customer.lastName}`,
+    customerName: row.customer.companyName ?? `${row.customer.firstName} ${row.customer.lastName}`,
     ownerEmployeeId: row.ownerEmployeeId,
     ownerEmployeeCode: row.ownerEmployee.employeeCode,
     ownerEmployeeName: `${row.ownerEmployee.user.firstName} ${row.ownerEmployee.user.lastName}`,

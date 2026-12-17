@@ -134,7 +134,9 @@ export class SalesService {
 
     const stage = input.stage ?? OpportunityStage.NEW;
     const probability = input.probability ?? STAGE_DEFAULT_PROBABILITY[stage];
-    const currency = input.currency?.trim().toUpperCase() || (await this.opportunityRepository.getDefaultCurrency());
+    const currency =
+      input.currency?.trim().toUpperCase() ||
+      (await this.opportunityRepository.getDefaultCurrency());
     const parsedCloseDate = input.expectedCloseDate ? new Date(input.expectedCloseDate) : null;
     if (parsedCloseDate && Number.isNaN(parsedCloseDate.getTime())) {
       throw new BusinessRuleViolationException('Invalid expectedCloseDate provided.');
@@ -151,7 +153,7 @@ export class SalesService {
       probability,
       expectedCloseDate: parsedCloseDate,
       closedAt: isClosedStage(stage) ? new Date() : null,
-      lostReason: stage === OpportunityStage.LOST ? (input.lostReason?.trim() || null) : null,
+      lostReason: stage === OpportunityStage.LOST ? input.lostReason?.trim() || null : null,
     });
 
     await this.auditService.record({

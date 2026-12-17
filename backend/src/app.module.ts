@@ -8,6 +8,7 @@ import { PermissionsGuard } from './common/guards/permissions.guard';
 import { SecurityModule } from './common/security/security.module';
 import { type EnvConfig, validateEnv } from './config/env.schema';
 import { DatabaseModule } from './database/database.module';
+import { ActivitiesModule } from './modules/activities/activities.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CustomersModule } from './modules/customers/customers.module';
@@ -15,7 +16,9 @@ import { EmployeesModule } from './modules/employees/employees.module';
 import { HealthModule } from './modules/health/health.module';
 import { PermissionsModule } from './modules/permissions/permissions.module';
 import { RolesModule } from './modules/roles/roles.module';
+import { SalesModule } from './modules/sales/sales.module';
 import { SettingsModule } from './modules/settings/settings.module';
+import { TasksModule } from './modules/tasks/tasks.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -44,6 +47,9 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     EmployeesModule,
     CustomersModule,
+    SalesModule,
+    TasksModule,
+    ActivitiesModule,
     AuthModule,
     HealthModule,
   ],

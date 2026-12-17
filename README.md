@@ -485,7 +485,7 @@ No subir secretos ni archivos `.env` reales al repositorio.
 - [x] Implementación de autenticación.
 - [x] Implementación de roles y permisos.
 - [ ] Desarrollo del dashboard administrativo.
-- [ ] Gestión de usuarios y empleados.
+- [x] Gestión de usuarios y empleados.
 - [ ] Gestión de clientes.
 - [ ] Desarrollo del dashboard del cliente.
 - [ ] Gestión de ventas.
@@ -502,7 +502,7 @@ No subir secretos ni archivos `.env` reales al repositorio.
 
 ## Estado del proyecto
 
-**Estado:** Fase 4 completada (Autenticación, Sesiones rotatorias HttpOnly, RBAC granular, Auditoría base y protección de rutas). Siguiente fase: Fase 5 (Gestión de Usuarios, Empleados y Configuración General).
+**Estado:** Fase 5 completada (Gestión de Usuarios, Empleados y Configuración General en backend, frontend, pruebas y auditoría). Siguiente fase: Fase 6 (Gestión de Clientes y Asignaciones con políticas estrictas de ownership).
 
 Este proyecto busca aplicar buenas prácticas de ingeniería de software, arquitectura modular, seguridad, separación de responsabilidades y desarrollo orientado al dominio.
 

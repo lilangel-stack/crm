@@ -6,10 +6,12 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import type { Response } from 'express';
+import { Public } from '../../../common/decorators/public.decorator';
 import { GetHealthUseCase } from '../application/get-health.use-case';
 import { HealthResponseDto } from './dto/health-response.dto';
 
 @ApiTags('Health')
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(private readonly getHealthUseCase: GetHealthUseCase) {}

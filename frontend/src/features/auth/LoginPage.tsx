@@ -1,18 +1,27 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
+import { useAuth } from '../../app/providers/useAuth';
 import { useToast } from '../../components/feedback/useToast';
 import { Badge, Button, Card, Input } from '../../components/ui';
+import { ApiClientError } from '../../services/http-client';
 
 export function LoginPage() {
+  const { login } = useAuth();
   const { notify } = useToast();
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const nextErrors: { email?: string; password?: string } = {};
+    setFormError(null);
 
+    const nextErrors: { email?: string; password?: string } = {};
     if (!email.trim() || !email.includes('@')) {
       nextErrors.email = 'Ingresa un correo electrónico válido.';
     }
@@ -25,12 +34,24 @@ export function LoginPage() {
       return;
     }
 
-    notify({
-      title: 'Autenticación pendiente de Fase 4',
-      description:
-        'La interfaz está lista. El endpoint POST /api/v1/auth/login se conectará en la Fase 4.',
-      variant: 'info',
-    });
+    setSubmitting(true);
+    try {
+      const user = await login({ email: email.trim(), password });
+      notify({
+        title: `Bienvenido, ${user.firstName}`,
+        description: 'Sesión iniciada correctamente.',
+        variant: 'success',
+      });
+      navigate(getDefaultRouteForRoles(user.roles), { replace: true });
+    } catch (err) {
+      const message =
+        err instanceof ApiClientError
+          ? err.message
+          : 'No se pudo iniciar sesión. Verifica tu conexión.';
+      setFormError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -43,7 +64,16 @@ export function LoginPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      {formError && (
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        >
+          {formError}
+        </p>
+      )}
+
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
         <Input
           label="Correo electrónico"
           type="email"
@@ -77,7 +107,7 @@ export function LoginPage() {
           </Link>
         </div>
 
-        <Button type="submit" className="w-full" size="lg">
+        <Button type="submit" className="w-full" size="lg" loading={submitting}>
           Entrar al sistema
         </Button>
       </form>

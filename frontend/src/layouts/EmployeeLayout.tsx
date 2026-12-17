@@ -51,8 +51,6 @@ export function EmployeeLayout() {
       roleBadgeVariant="success"
       portalTitle="Panel de Empleados"
       navItems={employeeNavItems}
-      userDisplayName="Perfil Comercial"
-      userEmail="empleado@crm.local (Fase 3)"
     />
   );
 }

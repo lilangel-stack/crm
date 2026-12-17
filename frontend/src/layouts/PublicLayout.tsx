@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { getDefaultRouteForRoles } from '../app/providers/auth.context';
+import { useAuth } from '../app/providers/useAuth';
 import { Badge } from '../components/ui/Badge';
 import { CloseIcon, MenuIcon, ShieldIcon } from '../components/ui/Icons';
 import { useHealthStatus } from '../hooks/useHealthStatus';
@@ -7,6 +9,9 @@ import { useHealthStatus } from '../hooks/useHealthStatus';
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { data: health, loading } = useHealthStatus();
+  const { user, isAuthenticated } = useAuth();
+
+  const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -43,12 +48,6 @@ export function PublicLayout() {
             >
               Seguridad
             </a>
-            <Link
-              to="/admin"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
-            >
-              Base UI
-            </Link>
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
@@ -57,18 +56,29 @@ export function PublicLayout() {
                 API activa
               </Badge>
             )}
-            <Link
-              to="/login"
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
-            >
-              Iniciar sesión
-            </Link>
-            <Link
-              to="/register"
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700"
-            >
-              Crear cuenta
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                to={dashboardPath}
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700"
+              >
+                Ir a mi panel
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                >
+                  Iniciar sesión
+                </Link>
+                <Link
+                  to="/register"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700"
+                >
+                  Crear cuenta
+                </Link>
+              </>
+            )}
           </div>
 
           <button
@@ -106,28 +116,33 @@ export function PublicLayout() {
               >
                 Seguridad
               </a>
-              <Link
-                to="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Base UI (Paneles)
-              </Link>
               <div className="mt-2 flex flex-col gap-2 border-t border-slate-100 pt-3">
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50"
-                >
-                  Iniciar sesión
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
-                >
-                  Crear cuenta
-                </Link>
+                {isAuthenticated ? (
+                  <Link
+                    to={dashboardPath}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
+                  >
+                    Ir a mi panel
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-lg border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      Iniciar sesión
+                    </Link>
+                    <Link
+                      to="/register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
+                    >
+                      Crear cuenta
+                    </Link>
+                  </>
+                )}
               </div>
             </nav>
           </div>
@@ -145,14 +160,8 @@ export function PublicLayout() {
             <Link to="/login" className="hover:text-slate-900">
               Acceso
             </Link>
-            <Link to="/admin" className="hover:text-slate-900">
-              Panel Admin
-            </Link>
-            <Link to="/employee" className="hover:text-slate-900">
-              Panel Empleado
-            </Link>
-            <Link to="/client" className="hover:text-slate-900">
-              Portal Cliente
+            <Link to="/register" className="hover:text-slate-900">
+              Registro
             </Link>
           </div>
         </div>

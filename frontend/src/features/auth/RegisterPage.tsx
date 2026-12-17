@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
+import { useAuth } from '../../app/providers/useAuth';
 import { useToast } from '../../components/feedback/useToast';
 import { Badge, Button, Card, Input } from '../../components/ui';
+import { ApiClientError } from '../../services/http-client';
 
 interface RegisterErrors {
   firstName?: string;
@@ -12,23 +15,29 @@ interface RegisterErrors {
 }
 
 export function RegisterPage() {
+  const { register } = useAuth();
   const { notify } = useToast();
+  const navigate = useNavigate();
+
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<RegisterErrors>({});
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const nextErrors: RegisterErrors = {};
+    setFormError(null);
 
-    if (!firstName.trim()) {
-      nextErrors.firstName = 'El nombre es obligatorio.';
+    const nextErrors: RegisterErrors = {};
+    if (firstName.trim().length < 2) {
+      nextErrors.firstName = 'El nombre debe tener al menos 2 caracteres.';
     }
-    if (!lastName.trim()) {
-      nextErrors.lastName = 'El apellido es obligatorio.';
+    if (lastName.trim().length < 2) {
+      nextErrors.lastName = 'El apellido debe tener al menos 2 caracteres.';
     }
     if (!email.trim() || !email.includes('@')) {
       nextErrors.email = 'Ingresa un correo electrónico válido.';
@@ -45,12 +54,29 @@ export function RegisterPage() {
       return;
     }
 
-    notify({
-      title: 'Registro disponible en Fase 4',
-      description:
-        'El alta de clientes mediante POST /api/v1/auth/register se integrará en la Fase 4.',
-      variant: 'info',
-    });
+    setSubmitting(true);
+    try {
+      const user = await register({
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.trim(),
+        password,
+      });
+      notify({
+        title: 'Cuenta creada',
+        description: `Bienvenido a tu portal de cliente, ${user.firstName}.`,
+        variant: 'success',
+      });
+      navigate(getDefaultRouteForRoles(user.roles), { replace: true });
+    } catch (err) {
+      const message =
+        err instanceof ApiClientError
+          ? err.message
+          : 'No se pudo completar el registro. Intenta nuevamente.';
+      setFormError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -63,7 +89,16 @@ export function RegisterPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      {formError && (
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        >
+          {formError}
+        </p>
+      )}
+
+      <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Nombre"
@@ -120,7 +155,7 @@ export function RegisterPage() {
           error={errors.confirmPassword}
         />
 
-        <Button type="submit" className="w-full" size="lg">
+        <Button type="submit" className="w-full" size="lg" loading={submitting}>
           Registrar cuenta
         </Button>
       </form>

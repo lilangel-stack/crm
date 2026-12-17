@@ -46,7 +46,7 @@ export function AuthLayout() {
         </div>
 
         <p className="text-xs text-slate-500">
-          Fase 3 · Interfaz de autenticación lista para integración backend en Fase 4.
+          Sesiones JWT + Refresh Token rotatorio HttpOnly · RBAC verificado en servidor.
         </p>
       </aside>
 

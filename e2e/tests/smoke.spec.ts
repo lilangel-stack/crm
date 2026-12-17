@@ -1,71 +1,100 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('CRM Phase 3 UI Foundation & Live Connectivity', () => {
-  test('renders public landing page with live PostgreSQL health and auth routes', async ({
+test.describe('CRM Phase 4 Authentication, Sessions & RBAC E2E', () => {
+  test('renders public landing page with live PostgreSQL health and protects private routes', async ({
     page,
   }) => {
     await page.goto('/');
-
     await expect(
-      page.getByRole('heading', {
-        name: /Gestiona tus clientes, ventas y operaciones/i,
-      }),
+      page.getByRole('heading', { name: /Gestiona tus clientes, ventas y operaciones/i }),
     ).toBeVisible();
-
     await expect(page.getByText('Backend y PostgreSQL operativos')).toBeVisible();
 
-    await page.getByRole('link', { name: 'Iniciar sesión' }).first().click();
+    // Unauthenticated navigation to /admin redirects to /login
+    await page.goto('/admin');
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
+  });
 
-    await page.getByRole('link', { name: 'Crear cuenta' }).click();
-    await expect(page).toHaveURL(/\/register$/);
-    await expect(page.getByRole('heading', { name: 'Crear cuenta' })).toBeVisible();
+  test('ADMIN logs in, persists session across reload, views RBAC roles and logs out', async ({
+    page,
+  }) => {
+    await page.goto('/login');
+    await page.getByLabel('Correo electrónico').fill('admin@crm.local');
+    await page.getByLabel('Contraseña').fill('Admin1234!');
+    await page.getByRole('button', { name: 'Entrar al sistema' }).click();
 
-    await page.goto('/forgot-password');
-    await expect(page.getByRole('heading', { name: 'Recuperar contraseña' })).toBeVisible();
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(
+      page.getByRole('heading', { name: /Resumen Administrativo/i }),
+    ).toBeVisible();
 
-    await page.goto('/403');
+    // Session persists on reload via silent HttpOnly refresh cookie
+    await page.reload();
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page.getByText('admin@crm.local').first()).toBeVisible();
+
+    // Navigate to real RBAC Roles & Permissions management page
+    await page.getByRole('link', { name: 'Roles y permisos' }).click();
+    await expect(page).toHaveURL(/\/admin\/roles$/);
+    await expect(page.getByRole('heading', { name: 'Roles y Permisos' })).toBeVisible();
+    await expect(page.getByText('Permisos de Administrador')).toBeVisible();
+
+    // Logout clears session and protects /admin again
+    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await page.goto('/admin');
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('EMPLOYEE is redirected to /employee and gets 403 on /admin', async ({ page }) => {
+    await page.goto('/login');
+    await page.getByLabel('Correo electrónico').fill('empleado@crm.local');
+    await page.getByLabel('Contraseña').fill('Empleado1234!');
+    await page.getByRole('button', { name: 'Entrar al sistema' }).click();
+
+    await expect(page).toHaveURL(/\/employee$/);
+    await expect(page.getByRole('heading', { name: /Panel de Empleado/i })).toBeVisible();
+
+    await page.goto('/admin');
+    await expect(page).toHaveURL(/\/403$/);
     await expect(
       page.getByRole('heading', { name: /No tienes permisos para ver esta sección/i }),
     ).toBeVisible();
   });
 
-  test('verifies reusable UI kit (DataTable, Loading, Empty, Modal, Toast) and role layouts', async ({
+  test('CLIENT is redirected to /client and gets 403 on /admin and /employee', async ({
     page,
   }) => {
-    await page.goto('/admin');
-    await expect(
-      page.getByRole('heading', { name: /Resumen Administrativo/i }),
-    ).toBeVisible();
+    await page.goto('/login');
+    await page.getByLabel('Correo electrónico').fill('cliente@crm.local');
+    await page.getByLabel('Contraseña').fill('Cliente1234!');
+    await page.getByRole('button', { name: 'Entrar al sistema' }).click();
 
-    // Filter DataTable to empty state and reset
-    const searchInput = page.getByRole('searchbox', { name: 'Buscar módulo o fase' });
-    await searchInput.fill('inexistente-xyz');
-    await expect(page.getByText('Sin módulos para ese filtro')).toBeVisible();
-    await page.getByRole('button', { name: 'Restablecer filtros' }).click();
-    await expect(page.getByText('Infraestructura y Salud API')).toBeVisible();
-
-    // Toggle loading state skeleton
-    await page.getByRole('button', { name: 'Probar estado carga' }).click();
-    await expect(page.getByRole('status', { name: 'Cargando tabla' })).toBeVisible();
-    await page.getByRole('button', { name: 'Ocultar carga' }).click();
-
-    // Open modal, verify dialog, close with Escape
-    await page.getByRole('button', { name: 'Probar modal y formulario' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toBeHidden();
-
-    // Trigger Toast notification
-    await page.getByRole('button', { name: 'Éxito' }).click();
-    await expect(page.getByText('Operación completada')).toBeVisible();
-
-    // Navigate to Employee and Client role layouts
-    await page.goto('/employee');
-    await expect(page.getByRole('heading', { name: /Panel de Empleado/i })).toBeVisible();
-
-    await page.goto('/client');
+    await expect(page).toHaveURL(/\/client$/);
     await expect(page.getByRole('heading', { name: /Portal de Cliente/i })).toBeVisible();
+
+    await page.goto('/admin');
+    await expect(page).toHaveURL(/\/403$/);
+
+    await page.goto('/employee');
+    await expect(page).toHaveURL(/\/403$/);
+  });
+
+  test('public self-registration creates a CLIENT account and redirects to /client', async ({
+    page,
+  }) => {
+    const uniqueEmail = `e2e.client.${Date.now()}@example.com`;
+
+    await page.goto('/register');
+    await page.getByLabel('Nombre').fill('Camila');
+    await page.getByLabel('Apellido').fill('Torres');
+    await page.getByLabel('Correo electrónico').fill(uniqueEmail);
+    await page.getByLabel(/^Contraseña/).fill('ClientPass123!');
+    await page.getByLabel('Confirmar contraseña').fill('ClientPass123!');
+    await page.getByRole('button', { name: 'Registrar cuenta' }).click();
+
+    await expect(page).toHaveURL(/\/client$/);
+    await expect(page.getByText(uniqueEmail).first()).toBeVisible();
   });
 });

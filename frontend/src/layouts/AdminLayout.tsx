@@ -36,8 +36,6 @@ export function AdminLayout() {
       roleBadgeVariant="info"
       portalTitle="Panel Administrativo"
       navItems={adminNavItems}
-      userDisplayName="Perfil Administrador"
-      userEmail="admin@crm.local (Fase 3)"
     />
   );
 }

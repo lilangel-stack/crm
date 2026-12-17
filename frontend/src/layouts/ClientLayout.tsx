@@ -45,8 +45,6 @@ export function ClientLayout() {
       roleBadgeVariant="neutral"
       portalTitle="Portal de Clientes"
       navItems={clientNavItems}
-      userDisplayName="Perfil Cliente"
-      userEmail="cliente@crm.local (Fase 3)"
     />
   );
 }

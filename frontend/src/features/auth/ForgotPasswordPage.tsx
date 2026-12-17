@@ -1,14 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useToast } from '../../components/feedback/useToast';
 import { Badge, Button, Card, Input } from '../../components/ui';
+import { authService } from '../../services/auth.service';
+import { ApiClientError } from '../../services/http-client';
 
 export function ForgotPasswordPage() {
-  const { notify } = useToast();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (!email.trim() || !email.includes('@')) {
       setError('Ingresa un correo electrónico válido.');
@@ -16,12 +18,19 @@ export function ForgotPasswordPage() {
     }
 
     setError(undefined);
-    notify({
-      title: 'Recuperación de contraseña (Fase 4)',
-      description:
-        'En Fase 4 se enviará un enlace temporal vía Mailpit/SMTP desde POST /api/v1/auth/forgot-password.',
-      variant: 'info',
-    });
+    setSubmitting(true);
+    try {
+      const result = await authService.forgotPassword(email.trim());
+      setConfirmationMessage(result.message);
+    } catch (err) {
+      setError(
+        err instanceof ApiClientError
+          ? err.message
+          : 'No se pudo procesar la solicitud. Intenta nuevamente.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -34,23 +43,32 @@ export function ForgotPasswordPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-        <Input
-          label="Correo electrónico"
-          type="email"
-          name="email"
-          autoComplete="email"
-          placeholder="usuario@empresa.com"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={error}
-        />
+      {confirmationMessage ? (
+        <div
+          role="status"
+          className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800"
+        >
+          {confirmationMessage}
+        </div>
+      ) : (
+        <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-6 space-y-4">
+          <Input
+            label="Correo electrónico"
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="usuario@empresa.com"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={error}
+          />
 
-        <Button type="submit" className="w-full" size="lg">
-          Enviar enlace de recuperación
-        </Button>
-      </form>
+          <Button type="submit" className="w-full" size="lg" loading={submitting}>
+            Enviar enlace de recuperación
+          </Button>
+        </form>
+      )}
 
       <p className="mt-6 text-center text-sm text-slate-600">
         <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700">

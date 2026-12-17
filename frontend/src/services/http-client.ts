@@ -15,11 +15,18 @@ export class ApiClientError extends Error {
 }
 
 type TokenProvider = () => string | null;
+type RefreshHandler = () => Promise<string | null>;
 
 let accessTokenProvider: TokenProvider = () => null;
+let unauthorizedRefreshHandler: RefreshHandler | null = null;
+let pendingRefreshPromise: Promise<string | null> | null = null;
 
 export function registerAccessTokenProvider(provider: TokenProvider): void {
   accessTokenProvider = provider;
+}
+
+export function registerUnauthorizedRefreshHandler(handler: RefreshHandler | null): void {
+  unauthorizedRefreshHandler = handler;
 }
 
 export interface RequestOptions {
@@ -27,6 +34,7 @@ export interface RequestOptions {
   body?: unknown;
   headers?: Record<string, string>;
   signal?: AbortSignal;
+  skipAuthRetry?: boolean;
 }
 
 function isApiErrorBody(value: unknown): value is ApiErrorResponse {
@@ -39,13 +47,11 @@ function isApiErrorBody(value: unknown): value is ApiErrorResponse {
   );
 }
 
-export async function apiRequest<T, M = undefined>(
-  path: string,
-  options: RequestOptions = {},
-): Promise<ApiSuccessResponse<T, M>> {
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  const url = `${env.apiBaseUrl}${normalizedPath}`;
-
+async function executeFetch(
+  url: string,
+  options: RequestOptions,
+  overrideToken?: string | null,
+): Promise<Response> {
   const headers: Record<string, string> = {
     Accept: 'application/json',
     ...options.headers,
@@ -55,18 +61,51 @@ export async function apiRequest<T, M = undefined>(
     headers['Content-Type'] = 'application/json';
   }
 
-  const token = accessTokenProvider();
+  const token = overrideToken !== undefined ? overrideToken : accessTokenProvider();
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(url, {
+  return fetch(url, {
     method: options.method ?? 'GET',
     headers,
     credentials: 'include',
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     signal: options.signal,
   });
+}
+
+async function runSingleFlightRefresh(): Promise<string | null> {
+  if (!unauthorizedRefreshHandler) {
+    return null;
+  }
+  if (!pendingRefreshPromise) {
+    pendingRefreshPromise = unauthorizedRefreshHandler().finally(() => {
+      pendingRefreshPromise = null;
+    });
+  }
+  return pendingRefreshPromise;
+}
+
+export async function apiRequest<T, M = undefined>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<ApiSuccessResponse<T, M>> {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const url = `${env.apiBaseUrl}${normalizedPath}`;
+
+  let response = await executeFetch(url, options);
+
+  if (response.status === 401 && !options.skipAuthRetry && unauthorizedRefreshHandler) {
+    const freshToken = await runSingleFlightRefresh();
+    if (freshToken) {
+      response = await executeFetch(url, { ...options, skipAuthRetry: true }, freshToken);
+    }
+  }
+
+  if (response.status === 204) {
+    return { data: undefined as T };
+  }
 
   const contentType = response.headers.get('content-type') ?? '';
   const payload: unknown = contentType.includes('application/json') ? await response.json() : null;

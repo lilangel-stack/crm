@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../app/providers/useAuth';
 import { useToast } from '../components/feedback/useToast';
 import { Badge, type BadgeVariant } from '../components/ui/Badge';
 import {
@@ -19,27 +20,37 @@ export interface DashboardShellProps {
   roleBadgeVariant: BadgeVariant;
   portalTitle: string;
   navItems: SidebarNavItem[];
-  userDisplayName: string;
-  userEmail: string;
 }
 
-const roleSwitchLinks: Array<{ role: UserRoleCode; label: string; to: string }> = [
-  { role: 'ADMIN', label: 'Admin', to: '/admin' },
-  { role: 'EMPLOYEE', label: 'Empleado', to: '/employee' },
-  { role: 'CLIENT', label: 'Cliente', to: '/client' },
-];
-
 export function DashboardShell({
-  role,
   roleLabel,
   roleBadgeVariant,
   portalTitle,
   navItems,
-  userDisplayName,
-  userEmail,
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const { user, logout } = useAuth();
   const { notify } = useToast();
+  const navigate = useNavigate();
+
+  const userDisplayName = user ? `${user.firstName} ${user.lastName}` : 'Usuario';
+  const userEmail = user?.email ?? '';
+
+  const handleLogout = async (): Promise<void> => {
+    setLoggingOut(true);
+    try {
+      await logout();
+      notify({
+        title: 'Sesión cerrada',
+        description: 'Tu sesión se cerró de forma segura.',
+        variant: 'info',
+      });
+      navigate('/login', { replace: true });
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   const renderNavLinks = (onNavigate?: () => void) => (
     <nav aria-label={`Navegación de ${portalTitle}`} className="flex-1 space-y-1 px-3 py-4">
@@ -91,25 +102,8 @@ export function DashboardShell({
         {renderNavLinks()}
 
         <div className="border-t border-slate-800/80 p-4">
-          <p className="mb-2 text-[11px] font-medium tracking-wider text-slate-500 uppercase">
-            Vista previa de layouts
-          </p>
-          <div className="grid grid-cols-3 gap-1.5">
-            {roleSwitchLinks.map((target) => (
-              <Link
-                key={target.role}
-                to={target.to}
-                className={cn(
-                  'rounded-md px-2 py-1.5 text-center text-xs font-medium transition-colors',
-                  target.role === role
-                    ? 'bg-slate-800 text-white'
-                    : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200',
-                )}
-              >
-                {target.label}
-              </Link>
-            ))}
-          </div>
+          <p className="truncate text-xs font-medium text-slate-200">{userDisplayName}</p>
+          <p className="truncate text-[11px] text-slate-400">{userEmail}</p>
         </div>
       </aside>
 
@@ -170,10 +164,6 @@ export function DashboardShell({
               className="relative cursor-pointer rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <BellIcon className="h-5 w-5" />
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-blue-600"
-              />
             </button>
 
             <div className="hidden items-center gap-2.5 border-l border-slate-200 pl-3 sm:flex">
@@ -184,22 +174,18 @@ export function DashboardShell({
               </div>
             </div>
 
-            <Link
-              to="/login"
-              aria-label="Ir a inicio de sesión"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+            <button
+              type="button"
+              disabled={loggingOut}
+              onClick={() => void handleLogout()}
+              aria-label="Cerrar sesión"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
             >
               <LogOutIcon className="h-4 w-4" />
-              <span className="hidden sm:inline">Salir</span>
-            </Link>
+              <span className="hidden sm:inline">{loggingOut ? 'Saliendo...' : 'Salir'}</span>
+            </button>
           </div>
         </header>
-
-        <div className="border-b border-amber-200 bg-amber-50/90 px-4 py-2 text-xs text-amber-900 sm:px-6">
-          <span className="font-semibold">Vista base de Fase 3:</span> layout y componentes
-          reutilizables listos. La autenticación real, los guards RBAC en backend y los datos en
-          vivo se conectarán progresivamente desde la Fase 4.
-        </div>
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />

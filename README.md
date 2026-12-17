@@ -442,10 +442,11 @@ Se implementarán diferentes niveles de pruebas:
    npm.cmd --prefix frontend install
    npm.cmd --prefix e2e install
    ```
-4. Generar cliente Prisma y ejecutar migraciones:
+4. Generar cliente Prisma, ejecutar migraciones y sembrar roles/permisos base:
    ```powershell
    npm.cmd --prefix backend run prisma:generate
    npm.cmd --prefix backend run prisma:migrate
+   npm.cmd --prefix backend run prisma:seed
    ```
 5. Iniciar backend (`http://localhost:3000/api/v1` · Swagger en `/api/docs`) y frontend (`http://localhost:5173`):
    ```powershell
@@ -481,8 +482,8 @@ No subir secretos ni archivos `.env` reales al repositorio.
 - [x] Configuración de React.
 - [x] Configuración de NestJS.
 - [x] Configuración de PostgreSQL y Prisma.
-- [ ] Implementación de autenticación.
-- [ ] Implementación de roles y permisos.
+- [x] Implementación de autenticación.
+- [x] Implementación de roles y permisos.
 - [ ] Desarrollo del dashboard administrativo.
 - [ ] Gestión de usuarios y empleados.
 - [ ] Gestión de clientes.
@@ -501,7 +502,7 @@ No subir secretos ni archivos `.env` reales al repositorio.
 
 ## Estado del proyecto
 
-**Estado:** Fase 3 completada (Base visual reutilizable, Landing pública, pantallas base de autenticación y layouts por rol). Siguiente fase: Fase 4 (Autenticación, sesiones, RBAC y Auditoría base).
+**Estado:** Fase 4 completada (Autenticación, Sesiones rotatorias HttpOnly, RBAC granular, Auditoría base y protección de rutas). Siguiente fase: Fase 5 (Gestión de Usuarios, Empleados y Configuración General).
 
 Este proyecto busca aplicar buenas prácticas de ingeniería de software, arquitectura modular, seguridad, separación de responsabilidades y desarrollo orientado al dominio.
 

@@ -1,10 +1,13 @@
 import { ToastProvider } from '../components/feedback/ToastProvider';
 import { AppRouter } from '../routes/AppRouter';
+import { AuthProvider } from './providers/AuthProvider';
 
 export function App() {
   return (
     <ToastProvider>
-      <AppRouter />
+      <AuthProvider>
+        <AppRouter />
+      </AuthProvider>
     </ToastProvider>
   );
 }

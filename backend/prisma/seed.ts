@@ -1,8 +1,12 @@
 import {
+  ActivityType,
   CustomerStatus,
   CustomerType,
   EmployeeStatus,
+  OpportunityStage,
   PrismaClient,
+  TaskPriority,
+  TaskStatus,
   UserStatus,
 } from '@prisma/client';
 import * as argon2 from 'argon2';
@@ -274,6 +278,82 @@ export async function seedDatabase(client: PrismaClient = prisma): Promise<void>
               assignedById: adminUserId,
             },
           });
+        }
+
+        // Seed demo Opportunity, Task and Activities for Andes Tech
+        const employeeUserId = userIdByEmail.get('empleado@crm.local');
+        const existingOpp = await client.opportunity.findFirst({
+          where: { customerId: customer1.id, title: 'Renovación Licencia Enterprise 2026' },
+        });
+        const oppId = existingOpp
+          ? existingOpp.id
+          : (
+              await client.opportunity.create({
+                data: {
+                  customerId: customer1.id,
+                  ownerEmployeeId: seededEmployeeId,
+                  title: 'Renovación Licencia Enterprise 2026',
+                  description: 'Expansión anual de 50 usuarios corporativos.',
+                  stage: OpportunityStage.PROPOSAL,
+                  amount: 18500,
+                  currency: 'USD',
+                  probability: 65,
+                },
+              })
+            ).id;
+
+        if (employeeUserId) {
+          const existingTask = await client.task.findFirst({
+            where: { customerId: customer1.id, title: 'Enviar propuesta final firmada' },
+          });
+          if (!existingTask) {
+            await client.task.create({
+              data: {
+                title: 'Enviar propuesta final firmada',
+                description: 'Confirmar alcance técnico y condiciones de pago.',
+                status: TaskStatus.IN_PROGRESS,
+                priority: TaskPriority.HIGH,
+                assignedToUserId: employeeUserId,
+                createdByUserId: adminUserId,
+                customerId: customer1.id,
+                opportunityId: oppId,
+              },
+            });
+          }
+
+          const existingPublicActivity = await client.activity.findFirst({
+            where: { customerId: customer1.id, subject: 'Reunión inicial de onboarding' },
+          });
+          if (!existingPublicActivity) {
+            await client.activity.create({
+              data: {
+                type: ActivityType.MEETING,
+                subject: 'Reunión inicial de onboarding',
+                description: 'Se revisó el cronograma de implementación con el cliente.',
+                customerId: customer1.id,
+                opportunityId: oppId,
+                performedByUserId: employeeUserId,
+                isVisibleToClient: true,
+              },
+            });
+          }
+
+          const existingInternalNote = await client.activity.findFirst({
+            where: { customerId: customer1.id, subject: 'Nota interna de negociación' },
+          });
+          if (!existingInternalNote) {
+            await client.activity.create({
+              data: {
+                type: ActivityType.NOTE,
+                subject: 'Nota interna de negociación',
+                description: 'Descuento máximo autorizado por dirección: 12%.',
+                customerId: customer1.id,
+                opportunityId: oppId,
+                performedByUserId: employeeUserId,
+                isVisibleToClient: false,
+              },
+            });
+          }
         }
       }
     }

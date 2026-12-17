@@ -32,6 +32,9 @@ describe('Users, Employees and Settings (PostgreSQL Integration)', () => {
     await prisma.auditLog.deleteMany();
     await prisma.passwordResetToken.deleteMany();
     await prisma.refreshToken.deleteMany();
+    await prisma.activity.deleteMany();
+    await prisma.task.deleteMany();
+    await prisma.opportunity.deleteMany();
     await prisma.customerAssignment.deleteMany();
     await prisma.customer.deleteMany();
     await prisma.employee.deleteMany();

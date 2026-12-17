@@ -456,8 +456,27 @@ Se implementarán diferentes niveles de pruebas:
 
 Documentación complementaria:
 - Arquitectura y diagramas: `docs/architecture/overview.md`
-- Decisiones arquitectónicas (ADR): `docs/decisions/ADR-001-modular-monolith-and-foundation.md`
+- Base visual Frontend: `docs/architecture/frontend-ui-foundation.md`
+- Decisiones arquitectónicas (ADR):
+  - `docs/decisions/ADR-001-modular-monolith-and-foundation.md`
+  - `docs/decisions/ADR-002-auth-sessions-rbac-audit.md`
+  - `docs/decisions/ADR-003-production-packaging-and-hardening.md`
+- Contratos de API REST:
+  - `docs/api/auth-rbac-api.md`
+  - `docs/api/users-employees-settings-api.md`
+  - `docs/api/customers-api.md`
+  - `docs/api/sales-tasks-activities-api.md`
+  - `docs/api/notifications-reports-api.md`
 - Estrategia y comandos de pruebas: `docs/testing/testing-strategy.md`
+
+### Despliegue productivo con Docker Compose
+
+```powershell
+# Definir variables de entorno requeridas (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, FRONTEND_URL, JWT_ACCESS_SECRET)
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+El contenedor `frontend` (Nginx unprivileged en puerto `8080`) sirve la SPA compilada y redirige `/api/` internamente hacia el monolito modular `backend:3000`.
 
 Ejemplo de variables de entorno (`backend/.env.example`):
 
@@ -484,25 +503,25 @@ No subir secretos ni archivos `.env` reales al repositorio.
 - [x] Configuración de PostgreSQL y Prisma.
 - [x] Implementación de autenticación.
 - [x] Implementación de roles y permisos.
-- [ ] Desarrollo del dashboard administrativo.
+- [x] Desarrollo del dashboard administrativo.
 - [x] Gestión de usuarios y empleados.
 - [x] Gestión de clientes.
-- [ ] Desarrollo del dashboard del cliente.
+- [x] Desarrollo del dashboard del cliente.
 - [x] Gestión de ventas.
 - [x] Gestión de tareas y actividades.
-- [ ] Reportes y estadísticas.
-- [ ] Auditoría.
-- [ ] Pruebas unitarias.
-- [ ] Pruebas de integración.
-- [ ] Pruebas E2E.
-- [ ] Docker y CI/CD.
-- [ ] Despliegue.
+- [x] Reportes y estadísticas.
+- [x] Auditoría.
+- [x] Pruebas unitarias.
+- [x] Pruebas de integración.
+- [x] Pruebas E2E.
+- [x] Docker y CI/CD.
+- [x] Empaquetado listo para despliegue productivo (`docker-compose.prod.yml`).
 
 ---
 
 ## Estado del proyecto
 
-**Estado:** Fase 7 completada (Gestión de Ventas/Oportunidades, Tareas y Actividades con control estricto de visibilidad para clientes). Siguiente fase: Fase 8 (Notificaciones, Reportes, Auditoría UI y Dashboards completos por rol).
+**Estado:** MVP completado (Fases 1 a 9 finalizadas y verificadas). El CRM Monolito Modular cuenta con los 14 módulos/áreas clave operativos de punta a punta, seguridad backend-first (Argon2id, JWT + Refresh Token rotativo en cookie `HttpOnly`, RBAC granular, anti-IDOR, auditoría append-only), dashboards en vivo por rol, pruebas unitarias/integración/E2E automatizadas, empaquetado Docker productivo y CI en GitHub Actions.
 
 Este proyecto busca aplicar buenas prácticas de ingeniería de software, arquitectura modular, seguridad, separación de responsabilidades y desarrollo orientado al dominio.
 

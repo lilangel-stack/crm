@@ -1,0 +1,17 @@
+{
+  "name": "crm-e2e",
+  "version": "0.1.0",
+  "description": "End-to-End Playwright test suite for CRM System",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.2"
+  }
+}

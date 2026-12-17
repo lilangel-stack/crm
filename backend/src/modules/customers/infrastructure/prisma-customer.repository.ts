@@ -79,6 +79,14 @@ export class PrismaCustomerRepository implements CustomerRepository {
     return employee?.id ?? null;
   }
 
+  async findUserIdByEmployeeId(employeeId: string): Promise<string | null> {
+    const employee = await this.prisma.employee.findUnique({
+      where: { id: employeeId },
+      select: { userId: true },
+    });
+    return employee?.userId ?? null;
+  }
+
   async employeeExists(employeeId: string): Promise<boolean> {
     const count = await this.prisma.employee.count({ where: { id: employeeId } });
     return count > 0;

@@ -9,6 +9,7 @@ export const CUSTOMER_REPOSITORY = Symbol('CUSTOMER_REPOSITORY');
 
 export interface CustomerRepository {
   findEmployeeIdByUserId(userId: string): Promise<string | null>;
+  findUserIdByEmployeeId(employeeId: string): Promise<string | null>;
   employeeExists(employeeId: string): Promise<boolean>;
   userExists(userId: string): Promise<boolean>;
   findPaginated(filter: ListCustomersFilter): Promise<{ items: CustomerEntity[]; total: number }>;

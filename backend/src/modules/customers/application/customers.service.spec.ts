@@ -3,6 +3,7 @@ import { PERMISSIONS } from '../../../common/constants/permissions.constant';
 import { ForbiddenResourceException } from '../../../common/exceptions/domain.exception';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
 import type { AuditService } from '../../audit/application/audit.service';
+import type { NotificationsService } from '../../notifications/application/notifications.service';
 import type { CustomerEntity } from '../domain/customer.entity';
 import type { CustomerRepository } from '../domain/customer.repository';
 import { CustomersService } from './customers.service';
@@ -46,6 +47,7 @@ describe('CustomersService', () => {
   } => {
     const repo: jest.Mocked<CustomerRepository> = {
       findEmployeeIdByUserId: jest.fn().mockResolvedValue(null),
+      findUserIdByEmployeeId: jest.fn().mockResolvedValue(null),
       employeeExists: jest.fn(),
       userExists: jest.fn(),
       findPaginated: jest.fn(),
@@ -62,8 +64,11 @@ describe('CustomersService', () => {
       record: jest.fn().mockResolvedValue(undefined),
       list: jest.fn(),
     } as unknown as jest.Mocked<AuditService>;
+    const notifications = {
+      send: jest.fn().mockResolvedValue(undefined),
+    } as unknown as jest.Mocked<NotificationsService>;
 
-    return { service: new CustomersService(repo, audit), repo, audit };
+    return { service: new CustomersService(repo, audit, notifications), repo, audit };
   };
 
   it('rejects CLIENT from listing all customers', async () => {

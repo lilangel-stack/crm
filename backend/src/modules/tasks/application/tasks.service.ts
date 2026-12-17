@@ -9,6 +9,7 @@ import {
 } from '../../../common/exceptions/domain.exception';
 import type { ApiSuccessResponse, PaginationMeta } from '../../../common/types/api-response.type';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
+import { NotificationsService } from '../../notifications/application/notifications.service';
 import type { TaskEntity } from '../domain/task.entity';
 import { TASK_REPOSITORY, type TaskRepository } from '../domain/task.repository';
 
@@ -17,6 +18,7 @@ export class TasksService {
   constructor(
     @Inject(TASK_REPOSITORY)
     private readonly taskRepository: TaskRepository,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async list(
@@ -105,7 +107,7 @@ export class TasksService {
     }
 
     const status = input.status ?? TaskStatus.PENDING;
-    return this.taskRepository.create({
+    const created = await this.taskRepository.create({
       title: input.title.trim(),
       description: input.description?.trim() || null,
       status,
@@ -117,6 +119,19 @@ export class TasksService {
       customerId: input.customerId ?? null,
       opportunityId: input.opportunityId ?? null,
     });
+
+    if (assignedToUserId !== actor.id) {
+      await this.notificationsService.send({
+        recipientUserId: assignedToUserId,
+        type: 'TASK_ASSIGNED',
+        title: `Nueva tarea asignada: ${created.title}`,
+        message: `${actor.firstName} ${actor.lastName} te asignó una tarea con prioridad ${created.priority}.`,
+        entityType: 'Task',
+        entityId: created.id,
+      });
+    }
+
+    return created;
   }
 
   async update(

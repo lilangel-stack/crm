@@ -9,6 +9,7 @@ import {
 import type { ApiSuccessResponse, PaginationMeta } from '../../../common/types/api-response.type';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
 import { AuditService } from '../../audit/application/audit.service';
+import { NotificationsService } from '../../notifications/application/notifications.service';
 import { CustomerAccessPolicy } from '../domain/customer-access.policy';
 import type { ClientPortalProfile, CustomerEntity } from '../domain/customer.entity';
 import { CUSTOMER_REPOSITORY, type CustomerRepository } from '../domain/customer.repository';
@@ -24,6 +25,7 @@ export class CustomersService {
     @Inject(CUSTOMER_REPOSITORY)
     private readonly customerRepository: CustomerRepository,
     private readonly auditService: AuditService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async list(
@@ -291,6 +293,19 @@ export class CustomersService {
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
     });
+
+    const employeeUserId = await this.customerRepository.findUserIdByEmployeeId(input.employeeId);
+    if (employeeUserId) {
+      const displayName = existing.companyName ?? `${existing.firstName} ${existing.lastName}`;
+      await this.notificationsService.send({
+        recipientUserId: employeeUserId,
+        type: 'CUSTOMER_ASSIGNED',
+        title: `Cliente asignado: ${displayName}`,
+        message: `Se te ha asignado la gestión comercial de ${displayName}.`,
+        entityType: 'Customer',
+        entityId: customerId,
+      });
+    }
 
     return updated;
   }

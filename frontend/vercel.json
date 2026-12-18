@@ -23,7 +23,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR_BACKEND_DOMAIN_HERE/api/:path*"
+      "destination": "https://crm-ventas-backend-wmd5.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/).*)",

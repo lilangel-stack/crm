@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
+import { InteractiveAsciiBackground } from '../components/ui/InteractiveAsciiBackground';
 
 function GeometricBrandMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
@@ -142,8 +143,9 @@ function DottedPillarsArtwork() {
 
 export function AuthLayout() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#08080a] p-4 text-zinc-100 sm:p-6 lg:p-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0e10] shadow-[0_24px_80px_rgba(0,0,0,0.75)] lg:min-h-[620px] lg:grid-cols-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#08080a] p-4 text-zinc-100 sm:p-6 lg:p-8">
+      <InteractiveAsciiBackground />
+      <div className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-2xl border border-white/[0.10] bg-[#0e0e10]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-md lg:min-h-[620px] lg:grid-cols-12">
         <div className="flex flex-col justify-between px-6 py-8 sm:px-10 lg:col-span-6 lg:px-12">
           <div className="flex items-center justify-between">
             <Link

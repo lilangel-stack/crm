@@ -188,9 +188,9 @@ export function HomePage() {
               <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
                 // ACCESO MULTI-ROL
               </p>
-              <h3 className="mt-1.5 font-serif text-3xl leading-tight font-medium text-white">
+              <h3 className="mt-1.5 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                 Múltiples roles.
-                <span className="block italic text-zinc-300">Una experiencia fluida.</span>
+                <span className="block text-zinc-400">Una experiencia fluida.</span>
               </h3>
             </div>
           </div>
@@ -225,9 +225,9 @@ export function HomePage() {
               <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
                 // VISIBILIDAD COMERCIAL
               </p>
-              <h3 className="mt-1.5 font-serif text-3xl leading-tight font-medium text-white">
+              <h3 className="mt-1.5 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                 Adelántate a cada
-                <span className="block italic text-zinc-300">movimiento de tu pipeline.</span>
+                <span className="block text-zinc-400">movimiento de tu pipeline.</span>
               </h3>
             </div>
           </div>
@@ -241,9 +241,9 @@ export function HomePage() {
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
               // Acceso y Onboarding
             </p>
-            <h2 className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-white sm:text-5xl">
+            <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Convertimos la complejidad comercial en{' '}
-              <span className="italic text-zinc-400">conectividad fluida</span>
+              <span className="text-zinc-400">conectividad fluida</span>
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
               Inicia sesión con tu cuenta o regístrate como cliente para ingresar de inmediato a tu
@@ -336,7 +336,7 @@ export function HomePage() {
               <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
                 // Capacidades del Monolito Modular
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Cuatro pilares diseñados para escalar
               </h2>
             </div>
@@ -354,7 +354,7 @@ export function HomePage() {
               >
                 <div>
                   <span className="font-mono text-xs text-zinc-500">{item.number}</span>
-                  <h3 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                     {item.title}
                   </h3>
                 </div>
@@ -395,7 +395,7 @@ export function HomePage() {
               <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
                 // CRM en Números y Portales por Rol
               </p>
-              <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Impulsando ventas trazables, clientes protegidos y operación centralizada en una
                 sola arquitectura.
               </h2>
@@ -404,7 +404,7 @@ export function HomePage() {
             {/* Oversized editorial metrics (exact homage to 5M+ / 600K+ at 0:21) */}
             <div className="grid grid-cols-1 gap-6 border-y border-white/[0.08] py-7 sm:grid-cols-3">
               <div>
-                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                <p className="font-display text-4xl font-semibold tracking-tight text-white tabular-nums sm:text-5xl">
                   14+
                 </p>
                 <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
@@ -412,7 +412,7 @@ export function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                <p className="font-display text-4xl font-semibold tracking-tight text-white tabular-nums sm:text-5xl">
                   3
                 </p>
                 <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
@@ -420,7 +420,7 @@ export function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-serif text-5xl font-medium tracking-tight text-white tabular-nums sm:text-6xl">
+                <p className="font-display text-4xl font-semibold tracking-tight text-white tabular-nums sm:text-5xl">
                   100%
                 </p>
                 <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
@@ -453,7 +453,7 @@ export function HomePage() {
 
               <div className="mt-5 space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-2xl font-medium text-white">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-white">
                     Portal de {selectedPortal.label}
                   </h3>
                   <Badge variant={selectedPortal.badgeVariant}>{selectedPortal.label}</Badge>
@@ -500,7 +500,7 @@ export function HomePage() {
               <p className="font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
                 // GARANTÍA ARQUITECTÓNICA
               </p>
-              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-white">
+              <h2 className="mt-2 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                 Confianza construida para equipos que avanzan.
               </h2>
             </div>
@@ -510,14 +510,14 @@ export function HomePage() {
           <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0e0e11] p-8 sm:p-10 lg:col-span-8">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-serif text-6xl leading-none text-zinc-600 select-none">
+                <span className="font-display text-5xl leading-none font-bold text-zinc-600 select-none">
                   “
                 </span>
                 <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-amber-200 uppercase">
                   {currentQuote.tag}
                 </span>
               </div>
-              <blockquote className="mt-2 font-serif text-2xl leading-snug font-normal text-white sm:text-3xl">
+              <blockquote className="mt-3 font-display text-xl leading-snug font-medium tracking-[-0.01em] text-white sm:text-2xl">
                 {currentQuote.quote}
               </blockquote>
             </div>
@@ -561,9 +561,11 @@ export function HomePage() {
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
               // Comenzar Ahora
             </p>
-            <h2 className="font-serif text-4xl leading-[1.04] font-medium tracking-tight text-white sm:text-6xl">
+            <h2 className="font-display text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               Construyamos una base más sólida para{' '}
-              <span className="italic text-zinc-300">tu futuro comercial</span>
+              <span className="bg-gradient-to-r from-zinc-200 via-amber-100/90 to-zinc-400 bg-clip-text text-transparent">
+                tu futuro comercial
+              </span>
             </h2>
             <p className="max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
               Ingresa a tu cuenta o registra un nuevo perfil de cliente y comienza a operar con

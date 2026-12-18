@@ -190,7 +190,7 @@ export function PublicLayout() {
                 </span>
                 <span className="text-sm font-semibold tracking-tight text-white">CRM Ventas</span>
               </Link>
-              <p className="max-w-xs font-serif text-3xl leading-tight font-medium text-white">
+              <p className="max-w-xs font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-white">
                 Una experiencia comercial más inteligente.
               </p>
               <div>

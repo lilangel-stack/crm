@@ -96,7 +96,7 @@ function GoldCoinSvg({ size, tilt }: { size: number; tilt: number }) {
         textAnchor="middle"
         fill="#fef9c3"
         fillOpacity="0.92"
-        fontFamily="Cormorant Garamond, Georgia, serif"
+        fontFamily="Space Grotesk, Plus Jakarta Sans, sans-serif"
         fontWeight="700"
         fontSize="31"
         style={{ filter: 'drop-shadow(0px 1px 1px rgba(68,42,6,0.8))' }}
@@ -351,9 +351,9 @@ export function AureonHeroSection({
               )}
             </div>
 
-            <h1 className="font-serif text-4xl leading-[1.04] font-medium tracking-tight text-white sm:text-6xl lg:text-[68px]">
+            <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[62px]">
               Gestiona tus clientes, ventas y operaciones.
-              <span className="mt-1 block italic text-zinc-300">
+              <span className="mt-1.5 block bg-gradient-to-r from-zinc-200 via-amber-100/90 to-zinc-400 bg-clip-text text-transparent">
                 El futuro comercial comienza aquí.
               </span>
             </h1>
@@ -428,9 +428,9 @@ export function AureonHeroSection({
               <p className="font-mono text-[11px] tracking-[0.18em] text-zinc-500 uppercase">
                 // Plataforma Unificada
               </p>
-              <h2 className="mt-2 font-serif text-3xl leading-[1.08] font-medium tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-2 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Una nueva perspectiva de cómo trabaja{' '}
-                <span className="italic text-zinc-400">tu operación comercial</span>
+                <span className="text-zinc-400">tu operación comercial</span>
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-zinc-400 lg:col-span-5">

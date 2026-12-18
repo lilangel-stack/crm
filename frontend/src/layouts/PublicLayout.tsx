@@ -1,10 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { getDefaultRouteForRoles } from '../app/providers/auth.context';
 import { useAuth } from '../app/providers/useAuth';
-import { Badge } from '../components/ui/Badge';
 import { CloseIcon, MenuIcon } from '../components/ui/Icons';
-import { useHealthStatus } from '../hooks/useHealthStatus';
 
 function PublicBrandMark() {
   return (
@@ -22,14 +20,29 @@ function PublicBrandMark() {
 
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { data: health, loading } = useHealthStatus();
+  const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated } = useAuth();
+
+  useEffect(() => {
+    const onScroll = (): void => {
+      setScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#08080a] text-zinc-100">
-      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#08080a]/90 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+          scrolled
+            ? 'border-transparent bg-[#0a0a0d]/55 shadow-[0_10px_30px_rgba(0,0,0,0.28)] backdrop-blur-xl'
+            : 'border-white/[0.08] bg-[#08080a]/95 backdrop-blur-md'
+        }`}
+      >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04]">
@@ -73,11 +86,6 @@ export function PublicLayout() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            {!loading && health?.status === 'ok' && (
-              <Badge variant="success" dot>
-                API activa
-              </Badge>
-            )}
             {isAuthenticated ? (
               <Link
                 to={dashboardPath}

@@ -184,7 +184,7 @@ export function AuthLayout() {
 
           <div className="relative z-10 flex items-center justify-end p-6">
             <span className="rounded-full border border-white/[0.09] bg-[#0e0e10]/80 px-3 py-1 text-[11px] font-medium text-zinc-300 backdrop-blur-sm">
-              Monolito Modular · RBAC
+              CRM Ventas · Acceso Seguro
             </span>
           </div>
 

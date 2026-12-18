@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../../components/ui/Badge';
 import type { HealthStatus } from '../../types/api.types';
+import { LiveProductionShowcase } from './LiveProductionShowcase';
 
 export interface AureonHeroSectionProps {
   health: HealthStatus | null;
@@ -402,6 +403,9 @@ export function AureonHeroSection({
           <div className="h-6" aria-hidden="true" />
         </div>
       </section>
+
+      {/* Dual-Device Live Production Showcase right below Hero */}
+      <LiveProductionShowcase isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />
 
       {/* Framed Dashboard Perspective Band (inspired by 0:07-0:09 in the video) */}
       <section className="border-b border-white/[0.07] bg-[#0a0a0c]">

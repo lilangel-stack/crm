@@ -53,7 +53,7 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113]',
+        'overflow-hidden rounded-3xl border border-white/[0.08] bg-[#101014]',
         className,
       )}
     >
@@ -91,7 +91,7 @@ export function DataTable<T>({
             </thead>
             <tbody className="divide-y divide-white/[0.05] bg-transparent">
               {data.map((row) => (
-                <tr key={rowKey(row)} className="transition-colors hover:bg-white/[0.03]">
+                <tr key={rowKey(row)} className="transition-colors hover:bg-[#d9b2c9]/[0.04]">
                   {columns.map((column) => (
                     <td
                       key={column.key}

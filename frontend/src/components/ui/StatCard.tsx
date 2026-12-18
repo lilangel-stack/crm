@@ -16,7 +16,7 @@ export interface StatCardProps {
 
 export function StatCard({ label, value, helperText, trend, icon, className }: StatCardProps) {
   return (
-    <Card className={cn('p-5 transition-colors hover:border-white/[0.14]', className)}>
+    <Card className={cn('p-5 transition-colors hover:border-[#d9b2c9]/30', className)}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-medium tracking-wide text-zinc-400">{label}</p>
@@ -25,7 +25,7 @@ export function StatCard({ label, value, helperText, trend, icon, className }: S
           </p>
         </div>
         {icon && (
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-300">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#d9b2c9]/20 bg-[#d9b2c9]/10 text-[#e7c7da]">
             {icon}
           </div>
         )}

@@ -37,7 +37,7 @@ function FieldWrapper({ id, label, hint, error, required, children }: FieldWrapp
 }
 
 const baseFieldClass =
-  'block w-full rounded-lg border bg-[#161619] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:bg-zinc-900/60 disabled:text-zinc-500';
+  'block w-full rounded-xl border bg-[#15141b] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:bg-zinc-900/60 disabled:text-zinc-500';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -59,7 +59,7 @@ export function Input({ id, label, hint, error, required, className, ...props }:
           baseFieldClass,
           error
             ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
-            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
+            : 'border-white/[0.10] focus:border-[#d9b2c9]/45 focus:ring-[#d9b2c9]/15',
           className,
         )}
         {...props}
@@ -105,7 +105,7 @@ export function Select({
           baseFieldClass,
           error
             ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
-            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
+            : 'border-white/[0.10] focus:border-[#d9b2c9]/45 focus:ring-[#d9b2c9]/15',
           className,
         )}
         {...props}
@@ -155,7 +155,7 @@ export function Textarea({
           baseFieldClass,
           error
             ? 'border-rose-500/60 focus:border-rose-400 focus:ring-rose-500/20'
-            : 'border-white/[0.10] focus:border-white/30 focus:ring-white/10',
+            : 'border-white/[0.10] focus:border-[#d9b2c9]/45 focus:ring-[#d9b2c9]/15',
           className,
         )}
         {...props}

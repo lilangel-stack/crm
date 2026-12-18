@@ -13,18 +13,18 @@ export interface AureonHeroSectionProps {
 
 const MATRIX_TOKENS = [
   'PIPELINE_SYNC',
-  'RBAC:VERIFIED',
+  'ACCESS:OK',
   'USD_48,200',
   'STAGE:WON',
-  'AUTH_JWT_OK',
+  'SESSION_OK',
   'CLIENT_SCOPE',
-  'AUDIT_HASH:9A3F',
+  'AUDIT_LOG:9A3F',
   'CONV_RATE:34.8%',
-  'PRISMA_TX',
-  'SESSION_ROTATE',
+  'DEAL_SYNC',
+  'TASK_DONE',
   'LEAD_SCORE:92',
-  'CRM_API_V1',
-  'OWNER_POLICY',
+  'CRM_LIVE',
+  'ACCOUNT_OK',
   'DEAL_CLOSE',
   'LATENCY:11ms',
   'OPPORTUNITY_ID',
@@ -37,8 +37,6 @@ const ARC_COINS = [
   { id: 4, x: '63%', y: '19%', size: 62, tilt: 16, delay: '1.7s', label: 'Cierre' },
   { id: 5, x: '74%', y: '35%', size: 54, tilt: 28, delay: '2.2s', label: 'Ingreso' },
 ];
-
-const POWERED_BY = ['NestJS', 'React 19', 'PostgreSQL', 'Prisma ORM', 'Argon2id', 'RBAC', 'Docker'];
 
 function GoldCoinSvg({ size, tilt }: { size: number; tilt: number }) {
   return (
@@ -339,14 +337,14 @@ export function AureonHeroSection({
                 // Infraestructura Comercial Moderna
               </span>
               {loadingHealth ? (
-                <Badge variant="neutral">Verificando API...</Badge>
+                <Badge variant="neutral">Verificando servicio...</Badge>
               ) : health?.status === 'ok' ? (
                 <Badge variant="success" dot>
-                  Backend y PostgreSQL operativos
+                  Plataforma operativa
                 </Badge>
               ) : (
                 <Badge variant="warning" dot>
-                  {healthError ? 'API sin conexión' : 'Base de datos degradada'}
+                  {healthError ? 'Servicio sin conexión' : 'Servicio en mantenimiento'}
                 </Badge>
               )}
             </div>
@@ -359,8 +357,8 @@ export function AureonHeroSection({
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Centraliza clientes, oportunidades, tareas y auditoría en una plataforma monolito
-              modular con seguridad RBAC validada en servidor y portales dedicados por rol.
+              Centraliza clientes, oportunidades, tareas y auditoría en una plataforma empresarial
+              segura con control de acceso por perfil y portales dedicados.
             </p>
 
             {/* Aureon-style pill CTAs */}
@@ -401,22 +399,7 @@ export function AureonHeroSection({
             </div>
           </div>
 
-          {/* Bottom Trust / Stack Strip (like "POWERED BY" in the video) */}
-          <div className="mt-14 border-t border-white/[0.07] pt-7">
-            <p className="text-center font-mono text-[10px] tracking-[0.26em] text-zinc-500 uppercase">
-              Impulsado por
-            </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-9 gap-y-3">
-              {POWERED_BY.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs font-semibold tracking-wider text-zinc-500 uppercase transition-colors hover:text-zinc-200 sm:text-sm"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
+          <div className="h-6" aria-hidden="true" />
         </div>
       </section>
 
@@ -434,8 +417,8 @@ export function AureonHeroSection({
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-zinc-400 lg:col-span-5">
-              Un solo monolito modular para administrar clientes, pipeline de ventas, tareas y
-              reportes ejecutivos en tiempo real con trazabilidad completa en PostgreSQL.
+              Una sola plataforma para administrar clientes, pipeline de ventas, tareas y reportes
+              ejecutivos en tiempo real con trazabilidad completa.
             </p>
           </div>
 
@@ -447,14 +430,14 @@ export function AureonHeroSection({
                 <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
                 <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
                 <span className="ml-3 font-mono text-[11px] text-zinc-500">
-                  crm.local / dashboard · api/v1
+                  crmventas / panel-ejecutivo
                 </span>
               </div>
               <Badge variant={health?.status === 'ok' ? 'success' : 'warning'} dot>
                 {loadingHealth
                   ? 'Conectando...'
                   : health?.status === 'ok'
-                    ? `PostgreSQL ${health.database === 'up' ? 'conectada' : 'degradada'} · ${health.environment}`
+                    ? 'Sistema en línea'
                     : 'Servicio sin conexión'}
               </Badge>
             </div>
@@ -520,16 +503,16 @@ export function AureonHeroSection({
 
               <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
                 <div className="rounded-xl border border-white/[0.07] bg-[#151518] p-4">
-                  <p className="text-xs text-zinc-500">Servicio Backend</p>
+                  <p className="text-xs text-zinc-500">Estado del servicio</p>
                   <p className="mt-2 text-base font-semibold text-white">
-                    {loadingHealth ? '...' : (health?.service ?? 'crm-backend')}
+                    {loadingHealth ? '...' : health?.status === 'ok' ? 'Operativo' : 'Pendiente'}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-emerald-400">4 Capas · NestJS</p>
+                  <p className="mt-1 font-mono text-[11px] text-emerald-400">Alta disponibilidad</p>
                 </div>
                 <div className="rounded-xl border border-white/[0.07] bg-[#151518] p-4">
-                  <p className="text-xs text-zinc-500">Seguridad RBAC</p>
-                  <p className="mt-2 text-base font-semibold text-white">Anti-IDOR</p>
-                  <p className="mt-1 font-mono text-[11px] text-zinc-400">JWT + HttpOnly</p>
+                  <p className="text-xs text-zinc-500">Protección de datos</p>
+                  <p className="mt-2 text-base font-semibold text-white">Aislada por cuenta</p>
+                  <p className="mt-1 font-mono text-[11px] text-zinc-400">Sesiones cifradas</p>
                 </div>
                 <div className="rounded-xl border border-white/[0.07] bg-[#151518] p-4">
                   <p className="text-xs text-zinc-500">Portales activos</p>

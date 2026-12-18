@@ -39,7 +39,9 @@ export function PublicLayout() {
               <span className="block text-sm font-semibold tracking-tight text-white">
                 CRM Ventas
               </span>
-              <span className="block text-[11px] font-medium text-zinc-500">Monolito Modular</span>
+              <span className="block text-[11px] font-medium text-zinc-500">
+                Plataforma Comercial
+              </span>
             </div>
           </Link>
 
@@ -227,7 +229,7 @@ export function PublicLayout() {
                   </li>
                   <li>
                     <a href="/#seguridad" className="transition-colors hover:text-white">
-                      Seguridad RBAC
+                      Seguridad y Privacidad
                     </a>
                   </li>
                 </ul>
@@ -281,20 +283,8 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-8 sm:grid-cols-5">
-            {['NESTJS API', 'REACT 19', 'POSTGRESQL', 'PRISMA ORM', 'RBAC + AUDIT'].map((item) => (
-              <span
-                key={item}
-                className="flex items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2.5 font-mono text-[10px] tracking-[0.16em] text-zinc-400 uppercase"
-              >
-                <span className="h-1 w-1 rounded-full bg-zinc-500" aria-hidden="true" />
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-8 text-center font-mono text-[11px] text-zinc-600">
-            © {new Date().getFullYear()} CRM Ventas · Arquitectura Monolito Modular.
+          <p className="mt-12 border-t border-white/[0.07] pt-8 text-center font-mono text-[11px] text-zinc-600">
+            © {new Date().getFullYear()} CRM Ventas · Plataforma de Gestión Comercial.
           </p>
         </div>
       </footer>

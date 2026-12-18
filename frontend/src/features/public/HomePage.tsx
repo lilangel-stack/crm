@@ -21,9 +21,9 @@ const sculpturalCapabilities = [
   {
     number: '02',
     title: 'Roles y Permisos',
-    eyebrow: 'MÍNIMO PRIVILEGIO EN SERVIDOR',
+    eyebrow: 'MÍNIMO PRIVILEGIO',
     description:
-      'Control de acceso granular RBAC verificado en cada endpoint NestJS con separación estricta entre administradores, empleados y clientes.',
+      'Control de acceso granular verificado en cada operación con separación estricta entre administradores, empleados y clientes.',
     image: '/hero/sculpt-key.jpg',
     alt: 'Escultura en oro y mármol de llave clásica',
   },
@@ -32,7 +32,7 @@ const sculpturalCapabilities = [
     title: 'Auditoría Inmutable',
     eyebrow: 'TRAZABILIDAD EN TIEMPO REAL',
     description:
-      'Cada inicio de sesión, cambio de permisos, asignación o ajuste global queda registrado en un libro mayor append-only en PostgreSQL.',
+      'Cada inicio de sesión, cambio de permisos, asignación o ajuste global queda registrado de forma permanente para control y cumplimiento.',
     image: '/hero/sculpt-quill.jpg',
     alt: 'Escultura en oro y mármol de pluma editorial',
   },
@@ -55,7 +55,7 @@ const rolePortals = [
     summary:
       'Control global sobre usuarios, empleados, clientes, matriz de roles y permisos, reportes ejecutivos, auditoría y configuración del sistema.',
     highlights: [
-      'Gestión integral de usuarios, roles personalizados y matriz RBAC',
+      'Gestión integral de usuarios, roles personalizados y matriz de permisos',
       'Supervisión de cartera global, oportunidades y analítica consolidada',
       'Consulta de auditoría inmutable y parámetros globales del sistema',
     ],
@@ -92,32 +92,32 @@ const rolePortals = [
 const securityQuotes = [
   {
     quote:
-      'La autorización nunca depende solo de la interfaz: cada solicitud valida sesión JWT, permisos granulares RBAC y propiedad del recurso en PostgreSQL.',
-    author: 'Arquitectura RBAC + Anti-IDOR',
-    role: 'Módulos Auth, Roles y Customers · NestJS',
+      'La autorización nunca depende solo de la pantalla: cada solicitud valida sesión, permisos granulares y propiedad real de cada cuenta.',
+    author: 'Control de Acceso y Privacidad',
+    role: 'Separación estricta entre empresas, empleados y clientes',
     tag: 'MÍNIMO PRIVILEGIO',
   },
   {
     quote:
-      'Sesiones protegidas con Argon2id, tokens de acceso de corta duración en memoria y refresh tokens rotatorios en cookies HttpOnly con detección de reutilización.',
+      'Sesiones protegidas con cifrado de contraseñas de última generación y renovación segura automática para evitar accesos no autorizados.',
     author: 'Motor de Sesiones Seguras',
-    role: 'Rotación de familia de tokens · Cookie HttpOnly',
-    tag: 'SESIONES ROTATORIAS',
+    role: 'Renovación automática y revocación inmediata',
+    tag: 'SESIONES SEGURAS',
   },
   {
     quote:
       'Cada operación sensible —desde cambios de rol hasta actualizaciones de configuración— se registra de forma inmutable para cumplimiento y trazabilidad.',
-    author: 'Auditoría Append-Only',
-    role: 'Registro inmutable en PostgreSQL + Prisma ORM',
+    author: 'Auditoría Permanente',
+    role: 'Historial inmutable de operaciones críticas',
     tag: 'CUMPLIMIENTO Y TRAZABILIDAD',
   },
 ];
 
 const roleWidgetRows = [
-  { code: 'ADMIN', name: 'Panel Ejecutivo Global', status: '27 permisos' },
-  { code: 'EMP', name: 'Cartera Comercial Asignada', status: 'Scope aislado' },
-  { code: 'CLI', name: 'Portal Autoservicio Cliente', status: 'Anti-IDOR' },
-  { code: 'AUD', name: 'Libro Mayor Append-Only', status: 'Inmutable' },
+  { code: 'ADMIN', name: 'Panel Ejecutivo Global', status: 'Control total' },
+  { code: 'EMP', name: 'Cartera Comercial Asignada', status: 'Acceso aislado' },
+  { code: 'CLI', name: 'Portal Autoservicio Cliente', status: 'Privado' },
+  { code: 'AUD', name: 'Historial de Auditoría', status: 'Inmutable' },
 ];
 
 export function HomePage() {
@@ -162,7 +162,7 @@ export function HomePage() {
             <div className="relative z-10 mx-auto my-auto w-full max-w-sm rounded-xl border border-white/[0.10] bg-[#0b0b0d]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
               <div className="mb-3 flex items-center justify-between border-b border-white/[0.07] pb-2.5">
                 <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
-                  MATRIZ DE ACCESO RBAC
+                  MATRIZ DE ACCESO POR ROL
                 </span>
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
               </div>
@@ -334,15 +334,15 @@ export function HomePage() {
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
-                // Capacidades del Monolito Modular
+                // Capacidades del CRM
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Cuatro pilares diseñados para escalar
               </h2>
             </div>
             <p className="max-w-md text-sm text-zinc-400">
-              Separación estricta en 4 capas por dominio: presentación, aplicación, dominio e
-              infraestructura.
+              Cada módulo está diseñado para operar con claridad, velocidad y total control sobre tu
+              información comercial.
             </p>
           </div>
 
@@ -424,7 +424,7 @@ export function HomePage() {
                   100%
                 </p>
                 <p className="mt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
-                  RBAC verificado en backend
+                  Control de permisos por rol
                 </p>
               </div>
             </div>

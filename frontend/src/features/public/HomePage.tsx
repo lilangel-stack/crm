@@ -230,8 +230,8 @@ export function HomePage() {
         )
           .fromTo(
             '[data-gsap="context-character-stage"]',
-            { y: 30, scale: 0.93 },
-            { y: 0, scale: 1.03, duration: 0.85, ease: 'power2.out' },
+            { y: 24, scale: 0.93, transformOrigin: 'bottom center' },
+            { y: 0, scale: 1, duration: 0.85, ease: 'power2.out' },
             0,
           )
           .fromTo(
@@ -275,7 +275,7 @@ export function HomePage() {
       mm.add('(min-width: 1024px)', () => {
         buildContextTimeline({
           trigger: '[data-gsap="context-band"]',
-          start: 'top top',
+          start: 'top 72px',
           end: '+=950',
           pin: true,
           scrub: 0.85,
@@ -676,7 +676,7 @@ export function HomePage() {
       <section
         id="contexto"
         data-gsap="context-band"
-        className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] pt-16 pb-0 text-white lg:pt-20"
+        className="relative flex flex-col overflow-hidden bg-[#050507] pt-14 pb-0 text-white lg:h-[calc(100vh-72px)] lg:min-h-[620px] lg:pt-8 xl:pt-12"
       >
         {/* Dynamic Ambient Spotlight behind character (pure white studio glow) */}
         <div
@@ -685,19 +685,20 @@ export function HomePage() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_52%_at_50%_70%,rgba(255,255,255,0.16),rgba(255,255,255,0.05)_44%,transparent_74%)]"
         />
 
-        <div className="relative mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-10">
-          <div data-gsap="reveal-up" className="relative z-20 mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-4xl leading-[1.06] font-medium tracking-[-0.03em] text-white sm:text-6xl">
+        <div className="relative mx-auto flex h-full min-h-0 w-full max-w-[1480px] flex-1 flex-col px-4 sm:px-6 lg:px-10">
+          {/* Header Block (fixed height, never overlapped by character stage) */}
+          <div data-gsap="reveal-up" className="relative z-20 mx-auto max-w-2xl shrink-0 text-center">
+            <h2 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl xl:text-6xl">
               Trabaja en contexto
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
               CRM Ventas centraliza tus datos comerciales, tareas y auditoría para que cada equipo
               tome decisiones con confianza y precisión.
             </p>
-            <div className="mt-6">
+            <div className="mt-5">
               <Link
                 to={ctaDestination}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-[#111318] transition-all hover:scale-[1.02] hover:bg-zinc-200"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-[#111318] transition-all hover:scale-[1.02] hover:bg-zinc-200 xl:h-11 xl:px-7"
               >
                 {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
                 <span aria-hidden="true">→</span>
@@ -705,18 +706,18 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 3-Column Interactive Scroll Stage: Large Left Cards | Large Center 3D Agent | Large Right Cards */}
-          <div className="mt-6 grid flex-1 items-end gap-6 lg:mt-8 lg:grid-cols-[minmax(320px,390px)_1fr_minmax(320px,390px)] lg:gap-4">
+          {/* 3-Column Interactive Scroll Stage bounded strictly below CTA */}
+          <div className="mt-5 grid min-h-0 flex-1 items-end gap-5 lg:mt-6 lg:grid-cols-[minmax(280px,350px)_minmax(0,1fr)_minmax(280px,350px)] lg:gap-6 xl:grid-cols-[minmax(320px,380px)_minmax(0,1fr)_minmax(320px,380px)]">
             {/* Left Floating Cards Column */}
-            <div className="space-y-5 pb-8 lg:self-center lg:pb-6">
+            <div className="space-y-4 pb-8 lg:self-center lg:pb-4 xl:space-y-5">
               <div
                 data-gsap="context-card-tl"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-6"
               >
                 <p className="text-center text-sm font-semibold text-zinc-100">
                   Módulos integrados
                 </p>
-                <div className="mt-5 flex items-center justify-center gap-3">
+                <div className="mt-4 flex items-center justify-center gap-2.5 xl:mt-5 xl:gap-3">
                   {[
                     { label: 'CLI', bg: 'bg-[#00D2D2] text-[#111318]' },
                     { label: 'VTA', bg: 'bg-[#0073EA] text-white' },
@@ -725,20 +726,20 @@ export function HomePage() {
                   ].map((badge) => (
                     <span
                       key={badge.label}
-                      className={`flex h-12 w-12 items-center justify-center rounded-full text-xs font-bold shadow-lg ${badge.bg}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold shadow-lg xl:h-12 xl:w-12 ${badge.bg}`}
                     >
                       {badge.label}
                     </span>
                   ))}
                 </div>
-                <p className="mt-4 text-center text-xs text-zinc-400">
+                <p className="mt-3.5 text-center text-xs text-zinc-400">
                   Clientes, Ventas, Tareas y Auditoría
                 </p>
               </div>
 
               <div
                 data-gsap="context-card-bl"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-6"
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-zinc-200">
                   <span>Flujo en tiempo real</span>
@@ -747,7 +748,7 @@ export function HomePage() {
                     Activo
                   </span>
                 </div>
-                <div className="mt-4 space-y-2.5 text-xs">
+                <div className="mt-3.5 space-y-2 text-xs">
                   {[
                     { label: 'Lead calificado automáticamente', dot: 'bg-[#00D2D2]' },
                     { label: 'Cartera asignada por rol', dot: 'bg-[#0073EA]' },
@@ -755,7 +756,7 @@ export function HomePage() {
                   ].map((step) => (
                     <div
                       key={step.label}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3.5 py-2.5 text-zinc-200"
+                      className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-zinc-200"
                     >
                       <span className={`h-2 w-2 shrink-0 rounded-full ${step.dot}`} />
                       <span className="truncate">{step.label}</span>
@@ -765,11 +766,11 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Center Large Transparent 3D Character: White-Glowing Silhouette Base + Full-Color Scroll Reveal */}
-            <div className="flex items-end justify-center self-end overflow-visible">
+            {/* Center Transparent 3D Character: strictly contained within remaining height below CTA */}
+            <div className="flex h-full min-h-0 items-end justify-center overflow-hidden">
               <div
                 data-gsap="context-character-stage"
-                className="relative w-full max-w-[540px] select-none [mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] lg:-mx-12 lg:w-[122%] lg:max-w-[680px] xl:max-w-[740px]"
+                className="relative flex h-full max-h-full w-full items-end justify-center select-none [mask-image:linear-gradient(to_bottom,black_0%,black_74%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_74%,transparent_98%)]"
               >
                 {/* Layer 1: Pure White-Rimmed Dark Silhouette (visible from the start) */}
                 <img
@@ -777,35 +778,35 @@ export function HomePage() {
                   alt=""
                   aria-hidden="true"
                   data-gsap="context-silhouette"
-                  className="block max-h-[58vh] w-full object-contain object-bottom lg:max-h-[62vh] xl:max-h-[66vh] [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
+                  className="block h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
                 />
                 {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
                 <img
                   src="/landing/context-agent.png"
                   alt="Especialista CRM operando en contexto"
                   data-gsap="context-reveal-img"
-                  className="absolute inset-0 h-full w-full object-contain object-bottom [filter:drop-shadow(0_24px_45px_rgba(0,0,0,0.75))]"
+                  className="pointer-events-none absolute inset-0 mx-auto h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:drop-shadow(0_24px_45px_rgba(0,0,0,0.75))]"
                 />
               </div>
             </div>
 
             {/* Right Floating Cards Column */}
-            <div className="space-y-5 pb-8 lg:self-center lg:pb-6">
+            <div className="space-y-4 pb-8 lg:self-center lg:pb-4 xl:space-y-5">
               <div
                 data-gsap="context-card-tr"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                className="rounded-3xl border border-white/14 bg-white/[0.06] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-5"
               >
                 <p className="text-center text-xs font-semibold text-zinc-300">
                   Rendimiento comercial
                 </p>
-                <div className="mt-3.5 rounded-2xl bg-white p-5 text-[#111318]">
+                <div className="mt-3 rounded-2xl bg-white p-4 text-[#111318] xl:p-5">
                   <p className="text-xs font-medium text-zinc-500">Tasa de conversión</p>
-                  <div className="mt-2 flex items-end justify-between gap-3">
+                  <div className="mt-1.5 flex items-end justify-between gap-3">
                     <div>
                       <p className="font-display text-3xl font-bold tabular-nums">35%</p>
                       <p className="mt-0.5 text-xs text-zinc-400">563 cuentas</p>
                     </div>
-                    <svg viewBox="0 0 110 48" className="h-12 w-28" aria-hidden="true">
+                    <svg viewBox="0 0 110 48" className="h-11 w-24 xl:h-12 xl:w-28" aria-hidden="true">
                       <defs>
                         <linearGradient id="dark-band-curve" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#0073EA" stopOpacity="0.35" />
@@ -830,13 +831,13 @@ export function HomePage() {
 
               <div
                 data-gsap="context-card-br"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                className="rounded-3xl border border-white/14 bg-white/[0.06] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-5"
               >
                 <p className="text-center text-xs font-semibold text-zinc-300">
                   Reportes ejecutivos
                 </p>
-                <div className="mt-3.5 rounded-2xl bg-white p-5 text-[#111318]">
-                  <div className="grid grid-cols-2 gap-4">
+                <div className="mt-3 rounded-2xl bg-white p-4 text-[#111318] xl:p-5">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <p className="font-display text-2xl font-bold tabular-nums">$54K</p>
                       <p className="text-xs text-zinc-500">Ganado</p>
@@ -846,7 +847,7 @@ export function HomePage() {
                       <p className="text-xs text-zinc-500">Meta Q1</p>
                     </div>
                   </div>
-                  <div className="mt-4 h-2 overflow-hidden rounded-full bg-zinc-200">
+                  <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-zinc-200">
                     <div className="h-full w-3/4 rounded-full bg-[#0073EA]" />
                   </div>
                 </div>

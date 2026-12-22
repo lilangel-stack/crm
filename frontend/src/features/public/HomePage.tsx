@@ -361,6 +361,12 @@ export function HomePage() {
       {/* 1. Light/Dark Editorial Hero + Interactive Use-Case Grid + Trust Strip */}
       <LandingHeroSection isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />
 
+      {/* Soft ambient divider between Hero and Benefits */}
+      <div
+        aria-hidden="true"
+        className="h-14 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
+      />
+
       {/* 2. "Menos administración. Más ingresos." — Vibrant Stacked Color Banners */}
       <section
         id="beneficios"
@@ -571,6 +577,12 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Soft ambient divider between Benefits and Portals */}
+      <div
+        aria-hidden="true"
+        className="h-14 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
+      />
+
       {/* 3. Role Portals Showcase ("Conoce los portales por rol") — 3D Character Cards */}
       <section
         id="portales"
@@ -658,6 +670,12 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Smooth fade transition from Portals into pure-black Context section */}
+      <div
+        aria-hidden="true"
+        className="h-28 bg-gradient-to-b from-white via-[#050507]/35 to-[#050507] transition-colors duration-300 sm:h-36 landing-dark:from-[#090A0F] landing-dark:via-[#07080C] landing-dark:to-[#050507]"
+      />
 
       {/* 4. Dramatic Dark Contrast Band — "Trabaja en contexto" Silhouette-to-Reveal Choreography */}
       <section
@@ -848,6 +866,12 @@ export function HomePage() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent"
         />
       </section>
+
+      {/* Smooth fade transition from pure-black Context section back into Workflow */}
+      <div
+        aria-hidden="true"
+        className="h-28 bg-gradient-to-b from-[#050507] via-[#050507]/35 to-white transition-colors duration-300 sm:h-36 landing-dark:from-[#050507] landing-dark:via-[#07080C] landing-dark:to-[#090A0F]"
+      />
 
       {/* 5, 6, 7, 8: Workflow Tabs, Testimonials Carousel, Pricing & FAQ */}
       <LandingWorkflowAndPricing isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />

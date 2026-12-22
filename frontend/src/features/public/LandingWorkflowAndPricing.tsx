@@ -234,7 +234,7 @@ interface AnimatedPriceValueProps {
 
 function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
   const spanRef = useRef<HTMLSpanElement | null>(null);
-  const isVisibleRef = useRef(false);
+  const hasTriggeredRef = useRef(false);
   const currentValRef = useRef(0);
   const activeTweenRef = useRef<gsap.core.Tween | null>(null);
 
@@ -244,20 +244,26 @@ function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
+      hasTriggeredRef.current = true;
       currentValRef.current = value;
       el.textContent = `$${value}`;
       return;
     }
 
-    const runCount = (fromVal: number, toVal: number, animDelay: number): void => {
+    const runCount = (
+      fromVal: number,
+      toVal: number,
+      animDelay: number,
+      duration: number,
+    ): void => {
       activeTweenRef.current?.kill();
       const counter = { val: fromVal };
       el.textContent = `$${Math.round(fromVal)}`;
       activeTweenRef.current = gsap.to(counter, {
         val: toVal,
-        duration: 1.2,
+        duration,
         delay: animDelay,
-        ease: 'power3.out',
+        ease: 'power2.out',
         onUpdate: () => {
           const rounded = Math.round(counter.val);
           currentValRef.current = rounded;
@@ -266,32 +272,27 @@ function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
       });
     };
 
-    // If already visible on screen (e.g. toggling Anual <-> Mensual), animate smoothly to new price
-    if (isVisibleRef.current) {
-      runCount(currentValRef.current, value, 0);
-    } else {
-      el.textContent = '$0';
-      currentValRef.current = 0;
+    // Once initial scroll reveal has happened, smoothly transition on Anual <-> Mensual toggle only
+    if (hasTriggeredRef.current) {
+      runCount(currentValRef.current, value, 0, 0.9);
+      return () => {
+        activeTweenRef.current?.kill();
+      };
     }
+
+    el.textContent = '$0';
+    currentValRef.current = 0;
 
     const target = el.closest('[data-gsap="pricing-grid"]') ?? el;
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (!entry) return;
-        if (entry.isIntersecting) {
-          if (!isVisibleRef.current) {
-            isVisibleRef.current = true;
-            runCount(0, value, delay);
-          }
-        } else if (isVisibleRef.current) {
-          isVisibleRef.current = false;
-          activeTweenRef.current?.kill();
-          currentValRef.current = 0;
-          el.textContent = '$0';
-        }
+        if (!entry || !entry.isIntersecting || hasTriggeredRef.current) return;
+        hasTriggeredRef.current = true;
+        observer.disconnect();
+        runCount(0, value, 0.45 + delay, 2.6);
       },
-      { threshold: 0.2 },
+      { threshold: 0.3 },
     );
 
     observer.observe(target);
@@ -692,6 +693,12 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
+      {/* Soft ambient divider between Workflow and Testimonials */}
+      <div
+        aria-hidden="true"
+        className="h-14 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
+      />
+
       {/* 6. Colorful Metrics & Testimonials Carousel */}
       <section
         id="testimonios"
@@ -799,6 +806,12 @@ export function LandingWorkflowAndPricing({
           </div>
         </div>
       </section>
+
+      {/* Smooth fade transition from Testimonials into full-bleed Obsidian Pricing */}
+      <div
+        aria-hidden="true"
+        className="h-28 bg-gradient-to-b from-white via-[#08080a]/35 to-[#08080a] transition-colors duration-300 sm:h-36 landing-dark:from-[#090A0F] landing-dark:via-[#08090C] landing-dark:to-[#08080a]"
+      />
 
       {/* 7. Pricing / Planes Section — Full-bleed Obsidian with Live Mouse-Interactive ASCII Background */}
       <section
@@ -951,7 +964,7 @@ export function LandingWorkflowAndPricing({
                               ${tier.monthly}
                             </span>
                           )}
-                          <AnimatedPriceValue value={price} delay={idx * 0.1} />
+                          <AnimatedPriceValue value={price} delay={idx * 0.2} />
                           <span className="font-mono text-[10.5px] leading-tight text-zinc-500 uppercase">
                             usr /<br />
                             mes
@@ -1024,11 +1037,17 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
+      {/* Smooth fade transition from Obsidian Pricing into FAQ */}
+      <div
+        aria-hidden="true"
+        className="h-28 bg-gradient-to-b from-[#08080a] via-[#08080a]/35 to-white transition-colors duration-300 sm:h-36 landing-dark:from-[#08080a] landing-dark:via-[#08090C] landing-dark:to-[#090A0F]"
+      />
+
       {/* 8. Frequently Asked Questions Accordion */}
       <section
         id="faq"
         data-gsap="reveal-up"
-        className="border-t border-zinc-100 bg-white py-20 transition-colors duration-300 sm:py-24 landing-dark:border-white/10 landing-dark:bg-[#090A0F]"
+        className="bg-white py-20 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
       >
         <div className="mx-auto grid max-w-[1220px] gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">

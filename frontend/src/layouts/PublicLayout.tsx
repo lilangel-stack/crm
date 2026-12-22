@@ -111,10 +111,10 @@ export function PublicLayout() {
       className="flex min-h-screen flex-col bg-white text-[#111318] transition-colors duration-300 selection:bg-[#00D2D2]/20 selection:text-[#111318] landing-dark:bg-[#090A0F] landing-dark:text-zinc-100 landing-dark:selection:bg-[#00D2D2]/30 landing-dark:selection:text-white"
     >
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-200 ${
+        className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-zinc-200/90 bg-white/95 shadow-[0_6px_24px_rgba(17,19,24,0.05)] backdrop-blur-md landing-dark:border-white/10 landing-dark:bg-[#0B0D14]/90 landing-dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
-            : 'border-zinc-100 bg-white landing-dark:border-white/[0.06] landing-dark:bg-[#090A0F]'
+            ? 'bg-white/85 shadow-[0_8px_32px_rgba(17,19,24,0.04)] backdrop-blur-xl landing-dark:bg-[#090A0F]/80 landing-dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+            : 'bg-white/95 backdrop-blur-md landing-dark:bg-[#090A0F]/95'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -415,6 +415,19 @@ export function PublicLayout() {
             </nav>
           </div>
         )}
+        {/* Diffused tapered bottom hairline + soft downward fade */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/65 to-transparent transition-opacity duration-300 landing-dark:via-white/15 ${
+            scrolled ? 'opacity-100' : 'opacity-45'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-full h-5 bg-gradient-to-b from-white/80 via-white/25 to-transparent transition-opacity duration-300 landing-dark:from-[#090A0F]/80 landing-dark:via-[#090A0F]/25 ${
+            scrolled ? 'opacity-100' : 'opacity-50'
+          }`}
+        />
       </header>
 
       <main className="flex-1">

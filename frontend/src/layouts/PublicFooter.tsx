@@ -148,40 +148,42 @@ export function PublicFooter() {
             ))}
           </div>
 
-          {/* Centerpiece: Giant Full-Width Mouse-Illuminated Wordmark (borderless, brighter) */}
-          <div
-            ref={wordmarkRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative my-auto flex w-full cursor-default items-center justify-center overflow-hidden py-10 select-none sm:py-14"
-          >
-            <p
-              aria-label="CRM Ventas"
-              className="w-full text-center font-display text-[clamp(3.25rem,13.5vw,14rem)] leading-[0.88] font-semibold tracking-[-0.045em] whitespace-nowrap text-transparent uppercase"
-              style={{
-                backgroundImage: spotlight.active
-                  ? `radial-gradient(300px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0.16) 76%)`
-                  : 'linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.10) 100%)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-              }}
+          {/* Bottom Group: Giant Full-Width Wordmark anchored right above the bottom micro-strip */}
+          <div className="mt-auto pt-12">
+            <div
+              ref={wordmarkRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              className="relative mb-2 flex w-full cursor-default items-end justify-center overflow-hidden pt-4 pb-1 select-none sm:mb-3"
             >
-              CRMVENTAS
-            </p>
-          </div>
+              <p
+                aria-label="CRM Ventas"
+                className="w-full origin-center scale-x-[1.07] text-center font-display text-[clamp(3.3rem,14.8vw,16rem)] leading-[0.82] font-bold tracking-[-0.015em] whitespace-nowrap text-transparent uppercase"
+                style={{
+                  backgroundImage: spotlight.active
+                    ? `radial-gradient(320px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0.16) 76%)`
+                    : 'linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.10) 100%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                }}
+              >
+                CRMVENTAS
+              </p>
+            </div>
 
-          {/* Bottom 4-Slot Micro Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-[10.5px] tracking-[0.18em] text-zinc-400 uppercase">
-            <a href="/#beneficios" className="transition-colors hover:text-white">
-              Plataforma
-            </a>
-            <a href="/#portales" className="transition-colors hover:text-white">
-              Portales RBAC
-            </a>
-            <a href="/#planes" className="transition-colors hover:text-white">
-              Arquitectura
-            </a>
-            <span className="text-zinc-500">© {new Date().getFullYear()} CRM Ventas</span>
+            {/* Bottom 4-Slot Micro Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-[10.5px] tracking-[0.18em] text-zinc-400 uppercase">
+              <a href="/#beneficios" className="transition-colors hover:text-white">
+                Plataforma
+              </a>
+              <a href="/#portales" className="transition-colors hover:text-white">
+                Portales RBAC
+              </a>
+              <a href="/#planes" className="transition-colors hover:text-white">
+                Arquitectura
+              </a>
+              <span className="text-zinc-500">© {new Date().getFullYear()} CRM Ventas</span>
+            </div>
           </div>
         </div>
       </footer>

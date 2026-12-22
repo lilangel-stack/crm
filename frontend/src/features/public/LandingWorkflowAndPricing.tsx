@@ -399,6 +399,16 @@ export function LandingWorkflowAndPricing({
       const dwellProgress = [0.03, 0.38, 0.71, 0.99][index] ?? 0;
       const targetScrollY = st.start + (st.end - st.start) * dwellProgress;
       window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+      return;
+    }
+
+    const track = workflowTrackRef.current;
+    if (track) {
+      gsap.to(track, {
+        xPercent: -index * 25,
+        duration: 0.48,
+        ease: 'power3.out',
+      });
     }
   };
 
@@ -523,14 +533,14 @@ export function LandingWorkflowAndPricing({
       <section
         id="flujos"
         ref={workflowSectionRef}
-        className="relative z-20 flex flex-col justify-center bg-white py-16 transition-colors duration-300 sm:py-20 lg:min-h-[calc(100vh-72px)] lg:py-12 landing-dark:bg-[#090A0F]"
+        className="relative z-20 flex flex-col justify-center overflow-x-clip bg-white py-16 transition-colors duration-300 sm:py-20 lg:min-h-[calc(100vh-72px)] lg:py-12 landing-dark:bg-[#090A0F]"
       >
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
-          {/* Desktop 4-Column Pill Tab Switcher with GSAP Sliding Highlight */}
+        <div className="mx-auto w-full max-w-[1220px] px-4 sm:px-6 lg:px-8">
+          {/* Responsive 2x2 Mobile / 4-Column Desktop Pill Tab Switcher */}
           <div
             role="tablist"
             aria-label="Etapas del ciclo comercial"
-            className="relative mx-auto grid grid-cols-2 gap-2 rounded-3xl bg-[#F0F2F5] p-2 lg:grid-cols-4 lg:gap-0 lg:rounded-full landing-dark:border landing-dark:border-white/10 landing-dark:bg-[#111521]"
+            className="relative mx-auto grid w-full grid-cols-2 gap-1.5 rounded-2xl bg-[#F0F2F5] p-1.5 sm:gap-2 sm:rounded-3xl sm:p-2 lg:grid-cols-4 lg:gap-0 lg:rounded-full landing-dark:border landing-dark:border-white/10 landing-dark:bg-[#111521]"
           >
             {/* Sliding sky-blue active pill on desktop */}
             <div
@@ -548,7 +558,7 @@ export function LandingWorkflowAndPricing({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectWorkflowTab(idx)}
-                  className={`relative z-10 cursor-pointer rounded-full px-4 py-3 text-center font-card text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors ${
+                  className={`relative z-10 cursor-pointer rounded-xl px-2.5 py-2.5 text-center font-card text-[12.5px] leading-tight font-semibold tracking-[-0.01em] transition-colors sm:rounded-full sm:px-4 sm:py-3 sm:text-[14px] lg:whitespace-nowrap ${
                     active
                       ? 'bg-[#8CD8FF] text-[#111318] lg:bg-transparent landing-dark:bg-[#00C2D1] landing-dark:text-[#071018] landing-dark:lg:bg-transparent'
                       : 'text-zinc-600 hover:text-[#111318] landing-dark:text-zinc-400 landing-dark:hover:text-white'
@@ -561,103 +571,94 @@ export function LandingWorkflowAndPricing({
           </div>
 
           {/* Horizontal Sliding Workflow Viewport */}
-          <div className="mt-6 overflow-hidden rounded-[28px] border border-zinc-200/70 bg-[#EFF2F6] transition-colors duration-300 landing-dark:border-white/10 landing-dark:bg-[#111521]">
-            <div
-              ref={workflowTrackRef}
-              className="flex w-[400%] transition-transform duration-500 ease-out lg:transition-none"
-              style={{
-                transform:
-                  typeof window !== 'undefined' && window.innerWidth < 1024
-                    ? `translateX(-${activeTabIndex * 25}%)`
-                    : undefined,
-              }}
-            >
+          <div className="mt-5 w-full overflow-hidden rounded-[24px] border border-zinc-200/70 bg-[#EFF2F6] transition-colors duration-300 sm:mt-6 sm:rounded-[28px] landing-dark:border-white/10 landing-dark:bg-[#111521]">
+            <div ref={workflowTrackRef} className="flex w-[400%] will-change-transform">
               {WORKFLOW_TABS.map((tab, idx) => (
                 <div
                   key={tab.id}
-                  className="grid w-1/4 shrink-0 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:p-12"
+                  className="grid w-1/4 min-w-0 shrink-0 items-center gap-7 p-4 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:p-12"
                 >
                   {/* Left Visual Flowchart Card — upgraded typography & UX */}
-                  <div className="font-card rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-[0_14px_40px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6 landing-dark:border-white/10 landing-dark:bg-[#0B0E17] landing-dark:shadow-[0_18px_48px_rgba(0,0,0,0.5)]">
+                  <div className="font-card min-w-0 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-[0_14px_40px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6 landing-dark:border-white/10 landing-dark:bg-[#0B0E17] landing-dark:shadow-[0_18px_48px_rgba(0,0,0,0.5)]">
                     <div className="flex flex-col items-center">
                       {/* Trigger Node */}
-                      <div className="relative flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-3 shadow-xs landing-dark:border-white/12 landing-dark:bg-[#131826]">
+                      <div className="relative flex w-full max-w-[320px] items-center gap-3 rounded-xl border border-zinc-200/90 bg-white px-3.5 py-2.5 shadow-xs sm:gap-3.5 sm:px-4 sm:py-3 landing-dark:border-white/12 landing-dark:bg-[#131826]">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00D2D2] text-xs font-bold text-[#071018]">
                           ⚡
                         </span>
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-zinc-400 uppercase landing-dark:text-zinc-500">
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-mono text-[9px] font-semibold tracking-[0.12em] text-zinc-400 uppercase sm:text-[9.5px] landing-dark:text-zinc-500">
                             Disparador
                           </span>
-                          <span className="block truncate text-[13.5px] font-semibold tracking-[-0.015em] text-[#111318] landing-dark:text-white">
+                          <span className="block truncate text-[12.5px] font-semibold tracking-[-0.015em] text-[#111318] sm:text-[13.5px] landing-dark:text-white">
                             {tab.nodes.trigger}
                           </span>
                         </div>
                       </div>
 
                       <div
-                        className="h-5 w-px bg-zinc-300 landing-dark:bg-white/15"
+                        className="h-4 w-px bg-zinc-300 sm:h-5 landing-dark:bg-white/15"
                         aria-hidden="true"
                       />
 
                       {/* Step 1 Node */}
-                      <div className="flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-3 shadow-xs landing-dark:border-white/12 landing-dark:bg-[#131826]">
+                      <div className="flex w-full max-w-[320px] items-center gap-3 rounded-xl border border-zinc-200/90 bg-white px-3.5 py-2.5 shadow-xs sm:gap-3.5 sm:px-4 sm:py-3 landing-dark:border-white/12 landing-dark:bg-[#131826]">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700 landing-dark:bg-sky-500/20 landing-dark:text-sky-300">
                           ✓
                         </span>
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-zinc-400 uppercase landing-dark:text-zinc-500">
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-mono text-[9px] font-semibold tracking-[0.12em] text-zinc-400 uppercase sm:text-[9.5px] landing-dark:text-zinc-500">
                             Acción automática
                           </span>
-                          <span className="block truncate text-[13px] font-medium tracking-[-0.01em] text-zinc-700 landing-dark:text-zinc-200">
+                          <span className="block truncate text-[12px] font-medium tracking-[-0.01em] text-zinc-700 sm:text-[13px] landing-dark:text-zinc-200">
                             {tab.nodes.step1}
                           </span>
                         </div>
                       </div>
 
                       <div
-                        className="h-5 w-px bg-zinc-300 landing-dark:bg-white/15"
+                        className="h-4 w-px bg-zinc-300 sm:h-5 landing-dark:bg-white/15"
                         aria-hidden="true"
                       />
 
                       {/* Decision Node */}
-                      <div className="flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-sky-200 bg-[#F2F9FF] px-4 py-3 shadow-xs landing-dark:border-sky-400/30 landing-dark:bg-[#0E2036]">
+                      <div className="flex w-full max-w-[320px] items-center gap-3 rounded-xl border border-sky-200 bg-[#F2F9FF] px-3.5 py-2.5 shadow-xs sm:gap-3.5 sm:px-4 sm:py-3 landing-dark:border-sky-400/30 landing-dark:bg-[#0E2036]">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0066FF] text-xs font-bold text-white">
                           ◆
                         </span>
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-sky-600 uppercase landing-dark:text-sky-300">
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-mono text-[9px] font-semibold tracking-[0.12em] text-sky-600 uppercase sm:text-[9.5px] landing-dark:text-sky-300">
                             Condición
                           </span>
-                          <span className="block truncate text-[13.5px] font-semibold tracking-[-0.015em] text-[#111318] landing-dark:text-white">
+                          <span className="block truncate text-[12.5px] font-semibold tracking-[-0.015em] text-[#111318] sm:text-[13.5px] landing-dark:text-white">
                             {tab.nodes.condition}
                           </span>
                         </div>
                       </div>
 
                       {/* Branch Split */}
-                      <div className="mt-4 grid w-full grid-cols-2 gap-3.5">
-                        <div className="flex flex-col items-center">
+                      <div className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:gap-3.5">
+                        <div className="flex min-w-0 flex-col items-center">
                           <span className="mb-2 rounded-full bg-emerald-100/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-800 uppercase landing-dark:bg-emerald-500/20 landing-dark:text-emerald-300">
                             Sí
                           </span>
-                          <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-3 py-2.5 text-center text-[12.5px] leading-snug font-semibold tracking-[-0.01em] text-[#111318] landing-dark:border-cyan-400/35 landing-dark:bg-[#0D2538] landing-dark:text-cyan-100">
+                          <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-2.5 py-2 text-center text-[11.5px] leading-snug font-semibold tracking-[-0.01em] break-words text-[#111318] sm:px-3 sm:py-2.5 sm:text-[12.5px] landing-dark:border-cyan-400/35 landing-dark:bg-[#0D2538] landing-dark:text-cyan-100">
                             {tab.nodes.yesBranch}
                           </div>
                           <div
-                            className="h-4 w-px bg-zinc-300 landing-dark:bg-white/15"
+                            className="h-3.5 w-px bg-zinc-300 sm:h-4 landing-dark:bg-white/15"
                             aria-hidden="true"
                           />
-                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[12px] leading-snug font-medium text-zinc-700 landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-200">
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-center text-[11px] leading-snug font-medium break-words text-zinc-700 sm:px-3 sm:py-2.5 sm:text-[12px] landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-200">
                             {tab.nodes.yesFollowUp}
                           </div>
                         </div>
 
-                        <div className="flex flex-col items-center">
+                        <div className="flex min-w-0 flex-col items-center">
                           <span className="mb-2 rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-zinc-600 uppercase landing-dark:bg-white/10 landing-dark:text-zinc-300">
                             No
                           </span>
-                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[12px] leading-snug font-medium text-zinc-700 landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-300">
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-center text-[11px] leading-snug font-medium break-words text-zinc-700 sm:px-3 sm:py-2.5 sm:text-[12px] landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-300">
                             {tab.nodes.noBranch}
                           </div>
                         </div>
@@ -666,18 +667,18 @@ export function LandingWorkflowAndPricing({
                   </div>
 
                   {/* Right Editorial Description — refined typographic hierarchy */}
-                  <div className="font-card space-y-5 lg:col-span-6 lg:pl-6">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-zinc-600 uppercase shadow-2xs landing-dark:border-white/12 landing-dark:bg-white/[0.06] landing-dark:text-zinc-300">
+                  <div className="font-card min-w-0 space-y-4 sm:space-y-5 lg:col-span-6 lg:pl-6">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white px-3 py-1 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-zinc-600 uppercase shadow-2xs sm:px-3.5 sm:text-[11px] landing-dark:border-white/12 landing-dark:bg-white/[0.06] landing-dark:text-zinc-300">
                       <span className="text-[#0073EA] landing-dark:text-[#00D2D2]">0{idx + 1}</span>
                       <span>/ 0{WORKFLOW_TABS.length} · {tab.label}</span>
                     </span>
-                    <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-[46px] landing-dark:text-white">
+                    <h2 className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.03em] text-[#111318] sm:text-4xl lg:text-[46px] landing-dark:text-white">
                       {tab.title}
                     </h2>
-                    <p className="max-w-lg text-[16px] leading-[1.7] font-normal text-zinc-600 landing-dark:text-zinc-300">
+                    <p className="max-w-lg text-[14.5px] leading-[1.65] font-normal text-zinc-600 sm:text-[16px] sm:leading-[1.7] landing-dark:text-zinc-300">
                       {tab.description}
                     </p>
-                    <div className="pt-2">
+                    <div className="pt-1 sm:pt-2">
                       <Link
                         to={ctaDestination}
                         className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-[13.5px] font-semibold text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-[#0073EA] landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-[#00D2D2]"

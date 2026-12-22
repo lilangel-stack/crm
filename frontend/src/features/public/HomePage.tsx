@@ -686,7 +686,7 @@ export function HomePage() {
         />
 
         <div className="relative mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-10">
-          <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
+          <div data-gsap="reveal-up" className="relative z-20 mx-auto max-w-2xl text-center">
             <h2 className="font-display text-4xl leading-[1.06] font-medium tracking-[-0.03em] text-white sm:text-6xl">
               Trabaja en contexto
             </h2>
@@ -706,7 +706,7 @@ export function HomePage() {
           </div>
 
           {/* 3-Column Interactive Scroll Stage: Large Left Cards | Large Center 3D Agent | Large Right Cards */}
-          <div className="mt-2 grid flex-1 items-end gap-6 lg:-mt-4 lg:grid-cols-[minmax(320px,390px)_1fr_minmax(320px,390px)] lg:gap-4">
+          <div className="mt-6 grid flex-1 items-end gap-6 lg:mt-8 lg:grid-cols-[minmax(320px,390px)_1fr_minmax(320px,390px)] lg:gap-4">
             {/* Left Floating Cards Column */}
             <div className="space-y-5 pb-8 lg:self-center lg:pb-6">
               <div
@@ -769,7 +769,7 @@ export function HomePage() {
             <div className="flex items-end justify-center self-end overflow-visible">
               <div
                 data-gsap="context-character-stage"
-                className="relative w-full max-w-[600px] select-none [mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] lg:-mx-16 lg:-mt-14 lg:w-[132%] lg:max-w-[780px] xl:max-w-[840px]"
+                className="relative w-full max-w-[540px] select-none [mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] lg:-mx-12 lg:w-[122%] lg:max-w-[680px] xl:max-w-[740px]"
               >
                 {/* Layer 1: Pure White-Rimmed Dark Silhouette (visible from the start) */}
                 <img
@@ -777,7 +777,7 @@ export function HomePage() {
                   alt=""
                   aria-hidden="true"
                   data-gsap="context-silhouette"
-                  className="block max-h-[82vh] w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
+                  className="block max-h-[58vh] w-full object-contain object-bottom lg:max-h-[62vh] xl:max-h-[66vh] [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
                 />
                 {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
                 <img

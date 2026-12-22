@@ -17,7 +17,7 @@ const USE_CASES = [
 ] as const;
 
 function UseCaseIcon({ type }: { type: (typeof USE_CASES)[number]['icon'] }) {
-  const cls = 'h-6 w-6 text-zinc-700';
+  const cls = 'h-6 w-6 text-zinc-700 landing-dark:text-zinc-200';
   switch (type) {
     case 'search':
       return (
@@ -90,8 +90,13 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
   return (
     <section
       data-gsap="hero-section"
-      className="relative overflow-hidden bg-white pt-10 pb-16 sm:pt-14 sm:pb-20"
+      className="relative overflow-hidden bg-white pt-10 pb-16 transition-colors duration-300 sm:pt-14 sm:pb-20 landing-dark:bg-[#090A0F]"
     >
+      {/* Subtle ambient glow visible in dark mode */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 landing-dark:opacity-100 bg-[radial-gradient(ellipse_60%_45%_at_50%_12%,rgba(0,184,217,0.14),transparent_70%)]"
+      />
       <div className="relative mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
         {/* Floating 3D Character Avatars with cursor pointers (parallax + float via GSAP) */}
         <div
@@ -103,7 +108,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
             <img
               src="/landing/portal-admin.jpg"
               alt=""
-              className="h-18 w-18 rounded-2xl object-cover shadow-[0_16px_34px_rgba(0,184,217,0.28)] ring-2 ring-white"
+              className="h-18 w-18 rounded-2xl object-cover shadow-[0_16px_34px_rgba(0,184,217,0.28)] ring-2 ring-white landing-dark:ring-white/20"
             />
             <svg
               viewBox="0 0 24 24"
@@ -124,7 +129,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
             <img
               src="/landing/portal-employee.jpg"
               alt=""
-              className="h-18 w-18 rounded-2xl object-cover shadow-[0_16px_34px_rgba(56,189,248,0.26)] ring-2 ring-white"
+              className="h-18 w-18 rounded-2xl object-cover shadow-[0_16px_34px_rgba(56,189,248,0.26)] ring-2 ring-white landing-dark:ring-white/20"
             />
             <svg
               viewBox="0 0 24 24"
@@ -160,14 +165,14 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
         {/* Centered Editorial Hero Copy */}
         <div className="mx-auto max-w-4xl text-center">
           <div data-gsap="hero-stagger" className="inline-flex items-center justify-center">
-            <span className="inline-flex items-center rounded-full bg-[#F3F4F6] px-4 py-1.5 text-xs font-medium text-zinc-700">
+            <span className="inline-flex items-center rounded-full bg-[#F3F4F6] px-4 py-1.5 text-xs font-medium text-zinc-700 landing-dark:border landing-dark:border-white/10 landing-dark:bg-white/[0.06] landing-dark:text-zinc-200">
               El CRM comercial operativo en minutos
             </span>
           </div>
 
           <h1
             data-gsap="hero-stagger"
-            className="mt-6 font-display text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-[#111318] sm:text-6xl lg:text-[68px]"
+            className="mt-6 font-display text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-[#111318] sm:text-6xl lg:text-[68px] landing-dark:text-white"
           >
             Gestiona tus clientes,{' '}
             <span className="bg-gradient-to-r from-[#0085FF] via-[#00B8D9] to-[#00D2D2] bg-clip-text text-transparent">
@@ -177,7 +182,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
 
           <p
             data-gsap="hero-stagger"
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-[18px]"
+            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-[18px] landing-dark:text-zinc-400"
           >
             Acelera el crecimiento de tus ingresos con una plataforma CRM que reúne clientes,
             oportunidades, tareas, auditoría y portales por rol sin fricción.
@@ -188,7 +193,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
         <div className="mx-auto mt-10 max-w-5xl">
           <p
             data-gsap="hero-stagger"
-            className="text-center text-xs font-semibold tracking-tight text-zinc-800"
+            className="text-center text-xs font-semibold tracking-tight text-zinc-800 landing-dark:text-zinc-200"
           >
             ¿Qué quieres hacer con tu CRM?
           </p>
@@ -205,15 +210,15 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                   aria-pressed={checked}
                   className={`group relative flex min-h-[118px] cursor-pointer flex-col items-center justify-center rounded-xl border p-3.5 text-center transition-all duration-150 hover:-translate-y-0.5 ${
                     checked
-                      ? 'border-[#0099FF] bg-[#F2FAFF] shadow-[0_6px_20px_rgba(0,153,255,0.12)]'
-                      : 'border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/70'
+                      ? 'border-[#0099FF] bg-[#F2FAFF] shadow-[0_6px_20px_rgba(0,153,255,0.12)] landing-dark:border-[#00C8FF]/70 landing-dark:bg-[#0E2438] landing-dark:shadow-[0_8px_24px_rgba(0,184,217,0.18)]'
+                      : 'border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/70 landing-dark:border-white/10 landing-dark:bg-[#11141E] landing-dark:hover:border-white/20 landing-dark:hover:bg-[#161B28]'
                   }`}
                 >
                   <span
                     className={`absolute top-2.5 left-2.5 flex h-4 w-4 items-center justify-center rounded-[4px] border transition-colors ${
                       checked
                         ? 'border-[#0099FF] bg-[#0099FF] text-white'
-                        : 'border-zinc-300 bg-white'
+                        : 'border-zinc-300 bg-white landing-dark:border-white/20 landing-dark:bg-white/[0.04]'
                     }`}
                   >
                     {checked && (
@@ -231,7 +236,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                   <div className="mt-2">
                     <UseCaseIcon type={item.icon} />
                   </div>
-                  <span className="mt-2.5 text-[12px] leading-tight font-medium text-zinc-700">
+                  <span className="mt-2.5 text-[12px] leading-snug font-medium text-zinc-700 landing-dark:text-zinc-200">
                     {item.label}
                   </span>
                 </button>
@@ -239,12 +244,12 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
             })}
           </div>
 
-          {/* Primary Black Pill CTA */}
+          {/* Primary Pill CTA */}
           <div data-gsap="hero-stagger" className="mt-8 flex flex-col items-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 to={isAuthenticated ? dashboardPath : '/register'}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111318] px-8 text-sm font-medium text-white shadow-[0_10px_25px_rgba(17,19,24,0.18)] transition-all hover:scale-[1.02] hover:bg-zinc-800"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111318] px-8 text-sm font-medium text-white shadow-[0_10px_25px_rgba(17,19,24,0.18)] transition-all hover:scale-[1.02] hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:shadow-[0_10px_30px_rgba(255,255,255,0.12)] landing-dark:hover:bg-zinc-200"
               >
                 {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
                 <span aria-hidden="true">→</span>
@@ -252,31 +257,33 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
               {!isAuthenticated && (
                 <Link
                   to="/login"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-zinc-300 bg-white px-7 text-sm font-medium text-[#111318] transition-colors hover:border-zinc-900 hover:bg-zinc-50"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-zinc-300 bg-white px-7 text-sm font-medium text-[#111318] transition-colors hover:border-zinc-900 hover:bg-zinc-50 landing-dark:border-white/20 landing-dark:bg-white/[0.04] landing-dark:text-white landing-dark:hover:border-white/40 landing-dark:hover:bg-white/10"
                 >
                   Iniciar sesión
                 </Link>
               )}
             </div>
-            <p className="mt-3 text-xs text-zinc-500">
+            <p className="mt-3 text-xs text-zinc-500 landing-dark:text-zinc-400">
               Acceso completo por rol. Sin tarjeta de crédito requerida.
             </p>
           </div>
         </div>
 
-        {/* Floating Lead Agent / Live CRM Preview Card (scrubbed parallax on scroll) */}
+        {/* Floating Lead Agent / Live CRM Preview Card */}
         <div data-gsap="hero-preview" className="mx-auto mt-12 max-w-4xl">
-          <div className="overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-[0_24px_70px_rgba(17,19,24,0.08)] sm:p-7">
+          <div className="overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-[0_24px_70px_rgba(17,19,24,0.08)] sm:p-7 landing-dark:border-white/10 landing-dark:bg-[#11141E] landing-dark:shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
             <div className="grid items-center gap-6 md:grid-cols-12">
-              <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-br from-[#E6F7FF] to-[#F5FBFF] p-5 md:col-span-5">
+              <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-br from-[#E6F7FF] to-[#F5FBFF] p-5 md:col-span-5 landing-dark:border landing-dark:border-cyan-400/15 landing-dark:from-[#0E2436] landing-dark:to-[#101827]">
                 <img
                   src="/landing/portal-admin.jpg"
                   alt="Asistente de Pipeline CRM"
                   className="h-18 w-18 shrink-0 rounded-2xl object-cover shadow-md"
                 />
                 <div>
-                  <p className="text-base font-semibold text-[#111318]">Asistente de Pipeline</p>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-600">
+                  <p className="font-display text-base font-semibold tracking-[-0.015em] text-[#111318] landing-dark:text-white">
+                    Asistente de Pipeline
+                  </p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-zinc-600 landing-dark:text-zinc-300">
                     Detectamos 20 oportunidades activas y $128,450 proyectados este trimestre. ¿Listo
                     para cerrar?
                   </p>
@@ -284,9 +291,9 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
               </div>
 
               <div className="space-y-2.5 md:col-span-7">
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
-                  <span>OPORTUNIDADES RECIENTES</span>
-                  <span className="text-[#0085FF]">Tiempo real</span>
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.06em] text-zinc-500 uppercase landing-dark:text-zinc-400">
+                  <span>Oportunidades recientes</span>
+                  <span className="text-[#0085FF] landing-dark:text-[#00D2D2]">Tiempo real</span>
                 </div>
                 {[
                   {
@@ -294,30 +301,34 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                     owner: 'Sofía Comercial',
                     stage: 'Ganada',
                     amount: '$54,000',
-                    pill: 'bg-emerald-100 text-emerald-800',
+                    pill: 'bg-emerald-100 text-emerald-800 landing-dark:bg-emerald-500/20 landing-dark:text-emerald-300',
                   },
                   {
                     company: 'Meridiano Cloud S.A.S.',
                     owner: 'Marcos Ramírez',
                     stage: 'Negociación',
                     amount: '$42,000',
-                    pill: 'bg-sky-100 text-sky-800',
+                    pill: 'bg-sky-100 text-sky-800 landing-dark:bg-sky-500/20 landing-dark:text-sky-300',
                   },
                   {
                     company: 'Andes Tech S.A.S.',
                     owner: 'Sofía Comercial',
                     stage: 'Propuesta',
                     amount: '$32,450',
-                    pill: 'bg-amber-100 text-amber-800',
+                    pill: 'bg-amber-100 text-amber-800 landing-dark:bg-amber-500/20 landing-dark:text-amber-300',
                   },
                 ].map((deal) => (
                   <div
                     key={deal.company}
-                    className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/80 px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/80 px-4 py-2.5 text-[13px] landing-dark:border-white/[0.07] landing-dark:bg-white/[0.03]"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#111318]">{deal.company}</p>
-                      <p className="text-[11px] text-zinc-500">{deal.owner}</p>
+                      <p className="truncate font-semibold tracking-[-0.01em] text-[#111318] landing-dark:text-zinc-100">
+                        {deal.company}
+                      </p>
+                      <p className="text-[11px] text-zinc-500 landing-dark:text-zinc-400">
+                        {deal.owner}
+                      </p>
                     </div>
                     <div className="flex items-center gap-3">
                       <span
@@ -325,7 +336,9 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                       >
                         {deal.stage}
                       </span>
-                      <span className="font-semibold text-[#111318] tabular-nums">{deal.amount}</span>
+                      <span className="font-semibold text-[#111318] tabular-nums landing-dark:text-white">
+                        {deal.amount}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -336,11 +349,11 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
 
         {/* Social Proof / Infinite Hover-Pausing Brand Carousel */}
         <div data-gsap="reveal-up" className="mx-auto mt-14 max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 landing-dark:text-zinc-400">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF492C] text-[10px] font-bold text-white">
               G
             </span>
-            <span className="font-semibold text-[#111318]">4.8</span>
+            <span className="font-semibold text-[#111318] landing-dark:text-white">4.8</span>
             <span className="tracking-tight text-[#FFB800]" aria-hidden="true">
               ★★★★★
             </span>
@@ -354,11 +367,11 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
             {/* Soft left & right edge fade masks */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white via-white/85 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white via-white/85 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/85"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white via-white/85 to-transparent"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white via-white/85 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/85"
             />
 
             <div className="animate-logo-marquee items-center">
@@ -369,18 +382,42 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                   className="flex shrink-0 items-center gap-12 pr-12"
                 >
                   {[
-                    { name: 'AURUM FINTECH', cls: 'font-display text-sm font-bold tracking-[0.06em] text-zinc-800' },
-                    { name: 'Meridiano', cls: 'font-serif text-lg font-semibold italic text-zinc-700' },
-                    { name: 'ANDES TECH', cls: 'text-sm font-bold tracking-[0.18em] text-zinc-800' },
-                    { name: 'Solstice', cls: 'font-display text-base font-semibold tracking-tight text-zinc-700' },
-                    { name: 'VÉRTICE', cls: 'text-sm font-bold tracking-[0.2em] text-zinc-800' },
-                    { name: 'NOVA ENERGÍA', cls: 'font-mono text-xs font-semibold tracking-[0.14em] text-zinc-700' },
-                    { name: 'PACÍFICO B2B', cls: 'font-display text-sm font-bold tracking-[0.08em] text-zinc-800' },
-                    { name: 'ATLAS CLOUD', cls: 'text-sm font-semibold tracking-[0.16em] text-zinc-700' },
+                    {
+                      name: 'AURUM FINTECH',
+                      cls: 'font-display text-sm font-bold tracking-[0.06em] text-zinc-800 landing-dark:text-zinc-200',
+                    },
+                    {
+                      name: 'Meridiano',
+                      cls: 'font-serif text-lg font-semibold italic text-zinc-700 landing-dark:text-zinc-300',
+                    },
+                    {
+                      name: 'ANDES TECH',
+                      cls: 'text-sm font-bold tracking-[0.18em] text-zinc-800 landing-dark:text-zinc-200',
+                    },
+                    {
+                      name: 'Solstice',
+                      cls: 'font-display text-base font-semibold tracking-tight text-zinc-700 landing-dark:text-zinc-300',
+                    },
+                    {
+                      name: 'VÉRTICE',
+                      cls: 'text-sm font-bold tracking-[0.2em] text-zinc-800 landing-dark:text-zinc-200',
+                    },
+                    {
+                      name: 'NOVA ENERGÍA',
+                      cls: 'font-mono text-xs font-semibold tracking-[0.14em] text-zinc-700 landing-dark:text-zinc-300',
+                    },
+                    {
+                      name: 'PACÍFICO B2B',
+                      cls: 'font-display text-sm font-bold tracking-[0.08em] text-zinc-800 landing-dark:text-zinc-200',
+                    },
+                    {
+                      name: 'ATLAS CLOUD',
+                      cls: 'text-sm font-semibold tracking-[0.16em] text-zinc-700 landing-dark:text-zinc-300',
+                    },
                   ].map((brand) => (
                     <span
                       key={`${trackIdx}-${brand.name}`}
-                      className={`inline-flex cursor-default items-center rounded-full border border-transparent px-4 py-1.5 whitespace-nowrap opacity-80 transition-all duration-200 hover:border-zinc-200 hover:bg-zinc-50 hover:opacity-100 ${brand.cls}`}
+                      className={`inline-flex cursor-default items-center rounded-full border border-transparent px-4 py-1.5 whitespace-nowrap opacity-80 transition-all duration-200 hover:border-zinc-200 hover:bg-zinc-50 hover:opacity-100 landing-dark:hover:border-white/15 landing-dark:hover:bg-white/[0.05] ${brand.cls}`}
                     >
                       {brand.name}
                     </span>

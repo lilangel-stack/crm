@@ -309,24 +309,24 @@ export function LandingWorkflowAndPricing({
 
   return (
     <>
-      {/* 5. Interactive Scroll-Driven 4-Tab Lifecycle Workflow Showcase (Frame 14) */}
+      {/* 5. Interactive Scroll-Driven 4-Tab Lifecycle Workflow Showcase */}
       <section
         id="flujos"
         ref={workflowSectionRef}
-        className="bg-white py-16 sm:py-20 lg:py-16"
+        className="bg-white py-16 transition-colors duration-300 sm:py-20 lg:py-16 landing-dark:bg-[#090A0F]"
       >
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
           {/* Desktop 4-Column Pill Tab Switcher with GSAP Sliding Highlight */}
           <div
             role="tablist"
             aria-label="Etapas del ciclo comercial"
-            className="relative mx-auto grid grid-cols-2 gap-2 rounded-3xl bg-[#F0F2F5] p-2 lg:grid-cols-4 lg:gap-0 lg:rounded-full"
+            className="relative mx-auto grid grid-cols-2 gap-2 rounded-3xl bg-[#F0F2F5] p-2 lg:grid-cols-4 lg:gap-0 lg:rounded-full landing-dark:border landing-dark:border-white/10 landing-dark:bg-[#111521]"
           >
             {/* Sliding sky-blue active pill on desktop */}
             <div
               ref={workflowPillRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-2 bottom-2 left-2 hidden w-[calc(25%-4px)] rounded-full bg-[#8CD8FF] shadow-xs lg:block"
+              className="pointer-events-none absolute top-2 bottom-2 left-2 hidden w-[calc(25%-4px)] rounded-full bg-[#8CD8FF] shadow-xs lg:block landing-dark:bg-[#00C2D1]"
             />
 
             {WORKFLOW_TABS.map((tab, idx) => {
@@ -338,10 +338,10 @@ export function LandingWorkflowAndPricing({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectWorkflowTab(idx)}
-                  className={`relative z-10 cursor-pointer rounded-full px-4 py-3 text-center text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`relative z-10 cursor-pointer rounded-full px-4 py-3 text-center font-card text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-[#8CD8FF] text-[#111318] lg:bg-transparent'
-                      : 'text-zinc-600 hover:text-[#111318]'
+                      ? 'bg-[#8CD8FF] text-[#111318] lg:bg-transparent landing-dark:bg-[#00C2D1] landing-dark:text-[#071018] landing-dark:lg:bg-transparent'
+                      : 'text-zinc-600 hover:text-[#111318] landing-dark:text-zinc-400 landing-dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -351,7 +351,7 @@ export function LandingWorkflowAndPricing({
           </div>
 
           {/* Horizontal Sliding Workflow Viewport */}
-          <div className="mt-6 overflow-hidden rounded-[28px] bg-[#ECEEF2]">
+          <div className="mt-6 overflow-hidden rounded-[28px] border border-zinc-200/70 bg-[#EFF2F6] transition-colors duration-300 landing-dark:border-white/10 landing-dark:bg-[#111521]">
             <div
               ref={workflowTrackRef}
               className="flex w-[400%] transition-transform duration-500 ease-out lg:transition-none"
@@ -367,63 +367,87 @@ export function LandingWorkflowAndPricing({
                   key={tab.id}
                   className="grid w-1/4 shrink-0 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:p-12"
                 >
-                  {/* Left Visual Flowchart Card */}
-                  <div className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6">
+                  {/* Left Visual Flowchart Card — upgraded typography & UX */}
+                  <div className="font-card rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-[0_14px_40px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6 landing-dark:border-white/10 landing-dark:bg-[#0B0E17] landing-dark:shadow-[0_18px_48px_rgba(0,0,0,0.5)]">
                     <div className="flex flex-col items-center">
                       {/* Trigger Node */}
-                      <div className="relative flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00D2D2] text-xs font-bold text-white">
+                      <div className="relative flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-3 shadow-xs landing-dark:border-white/12 landing-dark:bg-[#131826]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00D2D2] text-xs font-bold text-[#071018]">
                           ⚡
                         </span>
-                        <span className="text-xs font-semibold text-[#111318]">
-                          {tab.nodes.trigger}
-                        </span>
+                        <div className="min-w-0">
+                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-zinc-400 uppercase landing-dark:text-zinc-500">
+                            Disparador
+                          </span>
+                          <span className="block truncate text-[13.5px] font-semibold tracking-[-0.015em] text-[#111318] landing-dark:text-white">
+                            {tab.nodes.trigger}
+                          </span>
+                        </div>
                       </div>
 
-                      <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
+                      <div
+                        className="h-5 w-px bg-zinc-300 landing-dark:bg-white/15"
+                        aria-hidden="true"
+                      />
 
                       {/* Step 1 Node */}
-                      <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">
+                      <div className="flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-3 shadow-xs landing-dark:border-white/12 landing-dark:bg-[#131826]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700 landing-dark:bg-sky-500/20 landing-dark:text-sky-300">
                           ✓
                         </span>
-                        <span className="text-xs font-medium text-zinc-700">
-                          {tab.nodes.step1}
-                        </span>
+                        <div className="min-w-0">
+                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-zinc-400 uppercase landing-dark:text-zinc-500">
+                            Acción automática
+                          </span>
+                          <span className="block truncate text-[13px] font-medium tracking-[-0.01em] text-zinc-700 landing-dark:text-zinc-200">
+                            {tab.nodes.step1}
+                          </span>
+                        </div>
                       </div>
 
-                      <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
+                      <div
+                        className="h-5 w-px bg-zinc-300 landing-dark:bg-white/15"
+                        aria-hidden="true"
+                      />
 
                       {/* Decision Node */}
-                      <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-sky-200 bg-[#F4FAFF] px-4 py-3 shadow-xs">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0066FF] text-xs font-bold text-white">
+                      <div className="flex w-full max-w-[320px] items-center gap-3.5 rounded-xl border border-sky-200 bg-[#F2F9FF] px-4 py-3 shadow-xs landing-dark:border-sky-400/30 landing-dark:bg-[#0E2036]">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0066FF] text-xs font-bold text-white">
                           ◆
                         </span>
-                        <span className="text-xs font-semibold text-[#111318]">
-                          {tab.nodes.condition}
-                        </span>
+                        <div className="min-w-0">
+                          <span className="block font-mono text-[9.5px] font-semibold tracking-[0.12em] text-sky-600 uppercase landing-dark:text-sky-300">
+                            Condición
+                          </span>
+                          <span className="block truncate text-[13.5px] font-semibold tracking-[-0.015em] text-[#111318] landing-dark:text-white">
+                            {tab.nodes.condition}
+                          </span>
+                        </div>
                       </div>
 
                       {/* Branch Split */}
-                      <div className="mt-4 grid w-full grid-cols-2 gap-3">
+                      <div className="mt-4 grid w-full grid-cols-2 gap-3.5">
                         <div className="flex flex-col items-center">
-                          <span className="mb-2 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                          <span className="mb-2 rounded-full bg-emerald-100/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-800 uppercase landing-dark:bg-emerald-500/20 landing-dark:text-emerald-300">
                             Sí
                           </span>
-                          <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-3 py-2.5 text-center text-[11px] font-semibold text-[#111318]">
+                          <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-3 py-2.5 text-center text-[12.5px] leading-snug font-semibold tracking-[-0.01em] text-[#111318] landing-dark:border-cyan-400/35 landing-dark:bg-[#0D2538] landing-dark:text-cyan-100">
                             {tab.nodes.yesBranch}
                           </div>
-                          <div className="h-4 w-px bg-zinc-300" aria-hidden="true" />
-                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
+                          <div
+                            className="h-4 w-px bg-zinc-300 landing-dark:bg-white/15"
+                            aria-hidden="true"
+                          />
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[12px] leading-snug font-medium text-zinc-700 landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-200">
                             {tab.nodes.yesFollowUp}
                           </div>
                         </div>
 
                         <div className="flex flex-col items-center">
-                          <span className="mb-2 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-semibold text-zinc-600">
+                          <span className="mb-2 rounded-full bg-zinc-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-zinc-600 uppercase landing-dark:bg-white/10 landing-dark:text-zinc-300">
                             No
                           </span>
-                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[12px] leading-snug font-medium text-zinc-700 landing-dark:border-white/12 landing-dark:bg-[#131826] landing-dark:text-zinc-300">
                             {tab.nodes.noBranch}
                           </div>
                         </div>
@@ -431,22 +455,22 @@ export function LandingWorkflowAndPricing({
                     </div>
                   </div>
 
-                  {/* Right Editorial Description */}
-                  <div className="space-y-5 lg:col-span-6 lg:pl-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-zinc-600">
-                      <span className="text-[#0073EA]">0{idx + 1}</span>
+                  {/* Right Editorial Description — refined typographic hierarchy */}
+                  <div className="font-card space-y-5 lg:col-span-6 lg:pl-6">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-zinc-600 uppercase shadow-2xs landing-dark:border-white/12 landing-dark:bg-white/[0.06] landing-dark:text-zinc-300">
+                      <span className="text-[#0073EA] landing-dark:text-[#00D2D2]">0{idx + 1}</span>
                       <span>/ 0{WORKFLOW_TABS.length} · {tab.label}</span>
                     </span>
-                    <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
+                    <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-[46px] landing-dark:text-white">
                       {tab.title}
                     </h2>
-                    <p className="max-w-lg text-base leading-relaxed text-zinc-600">
+                    <p className="max-w-lg text-[16px] leading-[1.7] font-normal text-zinc-600 landing-dark:text-zinc-300">
                       {tab.description}
                     </p>
                     <div className="pt-2">
                       <Link
                         to={ctaDestination}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#111318] transition-colors hover:text-[#0066FF]"
+                        className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-[13.5px] font-semibold text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-[#0073EA] landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-[#00D2D2]"
                       >
                         {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
                         <span aria-hidden="true">→</span>
@@ -460,12 +484,15 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* 6. Colorful Metrics & Testimonials Carousel (Frames 15 & 16) */}
-      <section id="testimonios" className="bg-white py-16 sm:py-24">
+      {/* 6. Colorful Metrics & Testimonials Carousel */}
+      <section
+        id="testimonios"
+        className="bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
+      >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <h2
             data-gsap="reveal-up"
-            className="mx-auto max-w-2xl text-center font-display text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl"
+            className="mx-auto max-w-2xl text-center font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white"
           >
             Por qué los equipos comerciales eligen CRM Ventas
           </h2>
@@ -478,7 +505,7 @@ export function LandingWorkflowAndPricing({
               <article
                 key={`${card.brand}-${index}`}
                 data-gsap="testimonial-card"
-                className={`flex min-h-[290px] flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 ${card.bg}`}
+                className={`font-card flex min-h-[296px] flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 ${card.bg}`}
               >
                 {card.type === 'quote' ? (
                   <>
@@ -486,13 +513,13 @@ export function LandingWorkflowAndPricing({
                       <span className="block font-display text-5xl leading-none font-bold text-[#00D2D2]">
                         “
                       </span>
-                      <p className="mt-3 text-base leading-snug font-medium text-white">
+                      <p className="mt-3 text-[15.5px] leading-[1.55] font-medium tracking-[-0.01em] text-white">
                         {card.quote}
                       </p>
                     </div>
                     <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
-                      <span className="text-xs text-zinc-300">{card.author}</span>
-                      <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold tracking-wider">
+                      <span className="text-xs font-medium text-zinc-300">{card.author}</span>
+                      <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider">
                         {card.brand}
                       </span>
                     </div>
@@ -500,18 +527,18 @@ export function LandingWorkflowAndPricing({
                 ) : (
                   <>
                     <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-black/10 px-2.5 py-1 text-[11px] font-medium">
+                      <span className="rounded-md bg-black/10 px-2.5 py-1 text-[11px] font-semibold">
                         {card.tag}
                       </span>
-                      <span className="text-[11px] font-bold tracking-wider opacity-75">
+                      <span className="font-mono text-[10.5px] font-bold tracking-wider opacity-80">
                         {card.brand}
                       </span>
                     </div>
                     <div className="mt-10">
-                      <p className="font-display text-5xl font-semibold tracking-tight tabular-nums">
+                      <p className="font-display text-5xl font-bold tracking-tight tabular-nums">
                         {card.metric}
                       </p>
-                      <p className="mt-2 text-sm leading-snug font-medium opacity-90">
+                      <p className="mt-2 text-[14.5px] leading-snug font-medium opacity-90">
                         {card.subtitle}
                       </p>
                     </div>
@@ -527,7 +554,7 @@ export function LandingWorkflowAndPricing({
               type="button"
               onClick={handlePrevCarousel}
               aria-label="Anterior caso de éxito"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318]"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318] landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-white/40 landing-dark:hover:text-white"
             >
               ←
             </button>
@@ -535,7 +562,7 @@ export function LandingWorkflowAndPricing({
               type="button"
               onClick={handleNextCarousel}
               aria-label="Siguiente caso de éxito"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318]"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318] landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-white/40 landing-dark:hover:text-white"
             >
               →
             </button>
@@ -543,36 +570,43 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* 7. Pricing / Planes Section (Frame 05) */}
-      <section id="planes" className="border-t border-zinc-100 bg-white py-20 sm:py-24">
+      {/* 7. Pricing / Planes Section */}
+      <section
+        id="planes"
+        className="border-t border-zinc-100 bg-white py-20 transition-colors duration-300 sm:py-24 landing-dark:border-white/10 landing-dark:bg-[#090A0F]"
+      >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
+              <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white">
                 Planes diseñados para crecer contigo
               </h2>
-              <p className="mt-2 text-sm text-zinc-600">
+              <p className="mt-2.5 text-sm text-zinc-600 landing-dark:text-zinc-400">
                 Escala tu operación comercial con transparencia y control por usuario.
               </p>
             </div>
 
-            {/* Yearly / Monthly Toggle matching Frame 05 */}
+            {/* Yearly / Monthly Toggle */}
             <div className="inline-flex items-center gap-3 text-sm">
               <button
                 type="button"
                 onClick={() => setBilling('yearly')}
                 className={`cursor-pointer font-semibold transition-colors ${
-                  billing === 'yearly' ? 'text-[#0066FF]' : 'text-zinc-500 hover:text-zinc-800'
+                  billing === 'yearly'
+                    ? 'text-[#0066FF] landing-dark:text-[#00D2D2]'
+                    : 'text-zinc-500 hover:text-zinc-800 landing-dark:text-zinc-400 landing-dark:hover:text-white'
                 }`}
               >
-                Anual <span className="text-xs font-bold">AHORRA 33%</span>
+                Anual <span className="font-mono text-xs font-bold">AHORRA 33%</span>
               </button>
-              <span className="text-zinc-300">|</span>
+              <span className="text-zinc-300 landing-dark:text-zinc-600">|</span>
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
                 className={`cursor-pointer font-medium transition-colors ${
-                  billing === 'monthly' ? 'text-[#111318] font-semibold' : 'text-zinc-500 hover:text-zinc-800'
+                  billing === 'monthly'
+                    ? 'font-semibold text-[#111318] landing-dark:text-white'
+                    : 'text-zinc-500 hover:text-zinc-800 landing-dark:text-zinc-400 landing-dark:hover:text-white'
                 }`}
               >
                 Mensual
@@ -590,21 +624,23 @@ export function LandingWorkflowAndPricing({
                 <div
                   key={tier.name}
                   data-gsap="pricing-card"
-                  className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 ${
+                  className={`font-card relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 transition-colors landing-dark:bg-[#111521] ${
                     tier.popular
-                      ? 'border-[#0066FF] shadow-[0_18px_45px_rgba(0,102,255,0.12)]'
-                      : 'border-zinc-200'
+                      ? 'border-[#0066FF] shadow-[0_18px_45px_rgba(0,102,255,0.12)] landing-dark:border-[#00C2D1] landing-dark:shadow-[0_20px_55px_rgba(0,194,209,0.14)]'
+                      : 'border-zinc-200 landing-dark:border-white/10'
                   }`}
                 >
                   {tier.popular && (
-                    <div className="-mx-6 -mt-6 mb-5 bg-[#101828] py-2 text-center text-xs font-semibold text-white">
+                    <div className="-mx-6 -mt-6 mb-5 bg-[#101828] py-2 text-center font-mono text-[11px] font-semibold tracking-[0.08em] text-white uppercase landing-dark:bg-[#00C2D1] landing-dark:text-[#071018]">
                       Más Popular
                     </div>
                   )}
 
                   <div>
-                    <h3 className="text-xl font-semibold text-[#111318]">{tier.name}</h3>
-                    <p className="mt-2 min-h-[42px] text-xs leading-relaxed text-zinc-500">
+                    <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111318] landing-dark:text-white">
+                      {tier.name}
+                    </h3>
+                    <p className="mt-2 min-h-[44px] text-[13px] leading-[1.55] text-zinc-500 landing-dark:text-zinc-400">
                       {tier.description}
                     </p>
 
@@ -612,20 +648,20 @@ export function LandingWorkflowAndPricing({
                       {price !== null ? (
                         <>
                           {billing === 'yearly' && tier.monthly && (
-                            <span className="text-xl font-medium text-zinc-400 line-through tabular-nums">
+                            <span className="text-xl font-medium text-zinc-400 line-through tabular-nums landing-dark:text-zinc-500">
                               ${tier.monthly}
                             </span>
                           )}
-                          <span className="font-display text-4xl font-semibold tracking-tight text-[#111318] tabular-nums">
+                          <span className="font-display text-4xl font-bold tracking-tight text-[#111318] tabular-nums landing-dark:text-white">
                             ${price}
                           </span>
-                          <span className="text-xs leading-tight text-zinc-500">
+                          <span className="text-xs leading-tight text-zinc-500 landing-dark:text-zinc-400">
                             usuario /<br />
                             mes
                           </span>
                         </>
                       ) : (
-                        <p className="py-1.5 text-sm font-medium text-zinc-700">
+                        <p className="py-1.5 text-sm font-medium text-zinc-700 landing-dark:text-zinc-200">
                           Precio a medida para tu organización
                         </p>
                       )}
@@ -633,19 +669,22 @@ export function LandingWorkflowAndPricing({
 
                     <Link
                       to={ctaDestination}
-                      className={`mt-6 inline-flex h-11 w-full items-center justify-center rounded-full text-sm font-medium transition-colors ${
+                      className={`mt-6 inline-flex h-11 w-full items-center justify-center rounded-full text-sm font-semibold transition-colors ${
                         tier.popular
-                          ? 'bg-[#0073EA] text-white hover:bg-[#0060C7]'
-                          : 'border border-[#0073EA] bg-white text-[#0073EA] hover:bg-[#F0F7FF]'
+                          ? 'bg-[#0073EA] text-white hover:bg-[#0060C7] landing-dark:bg-[#00C2D1] landing-dark:text-[#071018] landing-dark:hover:bg-[#2CE0EE]'
+                          : 'border border-[#0073EA] bg-white text-[#0073EA] hover:bg-[#F0F7FF] landing-dark:border-white/20 landing-dark:bg-white/[0.04] landing-dark:text-white landing-dark:hover:border-white/40 landing-dark:hover:bg-white/10'
                       }`}
                     >
                       {tier.cta}
                     </Link>
 
-                    <ul className="mt-6 space-y-2.5 border-t border-zinc-100 pt-5 text-xs text-zinc-600">
+                    <ul className="mt-6 space-y-2.5 border-t border-zinc-100 pt-5 text-[13px] leading-snug text-zinc-600 landing-dark:border-white/10 landing-dark:text-zinc-300">
                       {tier.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <span className="mt-0.5 text-[#0073EA]" aria-hidden="true">
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <span
+                            className="mt-0.5 font-bold text-[#0073EA] landing-dark:text-[#00D2D2]"
+                            aria-hidden="true"
+                          >
                             ✓
                           </span>
                           <span>{feat}</span>
@@ -660,18 +699,22 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* 8. Frequently Asked Questions Accordion (Frames 04, 17, 18) */}
-      <section id="faq" data-gsap="reveal-up" className="border-t border-zinc-100 bg-white py-20 sm:py-24">
+      {/* 8. Frequently Asked Questions Accordion */}
+      <section
+        id="faq"
+        data-gsap="reveal-up"
+        className="border-t border-zinc-100 bg-white py-20 transition-colors duration-300 sm:py-24 landing-dark:border-white/10 landing-dark:bg-[#090A0F]"
+      >
         <div className="mx-auto grid max-w-[1220px] gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-4xl leading-[1.08] font-normal tracking-[-0.03em] text-[#111318] sm:text-5xl">
+            <h2 className="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white">
               Preguntas
               <br />
               frecuentes
             </h2>
           </div>
 
-          <div className="divide-y divide-zinc-200 border-y border-zinc-200 lg:col-span-7">
+          <div className="divide-y divide-zinc-200 border-y border-zinc-200 lg:col-span-7 landing-dark:divide-white/10 landing-dark:border-white/10">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -680,12 +723,12 @@ export function LandingWorkflowAndPricing({
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-base font-medium text-[#111318] transition-colors hover:text-[#0066FF]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left font-card text-base font-semibold tracking-[-0.01em] text-[#111318] transition-colors hover:text-[#0066FF] landing-dark:text-zinc-100 landing-dark:hover:text-[#00D2D2]"
                   >
                     <span>{item.question}</span>
                     <span
                       aria-hidden="true"
-                      className={`text-lg text-zinc-500 transition-transform duration-200 ${
+                      className={`text-lg text-zinc-500 transition-transform duration-200 landing-dark:text-zinc-400 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
@@ -693,7 +736,9 @@ export function LandingWorkflowAndPricing({
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="pb-5 text-sm leading-relaxed text-zinc-600">{item.answer}</p>
+                    <p className="pb-5 font-card text-[14.5px] leading-[1.7] text-zinc-600 landing-dark:text-zinc-400">
+                      {item.answer}
+                    </p>
                   )}
                 </div>
               );

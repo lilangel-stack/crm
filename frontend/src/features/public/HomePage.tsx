@@ -355,23 +355,29 @@ export function HomePage() {
   }, []);
 
   return (
-    <div ref={pageRef} className="relative bg-white text-[#111318]">
-      {/* 1. Light Editorial Hero + Interactive Use-Case Grid + Trust Strip */}
+    <div
+      ref={pageRef}
+      className="relative bg-white text-[#111318] transition-colors duration-300 landing-dark:bg-[#090A0F] landing-dark:text-zinc-100"
+    >
+      {/* 1. Light/Dark Editorial Hero + Interactive Use-Case Grid + Trust Strip */}
       <LandingHeroSection isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />
 
       {/* 2. "Menos administración. Más ingresos." — Vibrant Stacked Color Banners */}
-      <section id="beneficios" className="bg-white py-16 sm:py-24">
+      <section
+        id="beneficios"
+        className="bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
+      >
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
           <div
             data-gsap="reveal-up"
             className="flex flex-wrap items-center justify-between gap-4"
           >
-            <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
+            <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white">
               Menos administración. Más ingresos.
             </h2>
             <Link
               to={ctaDestination}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-zinc-200"
             >
               {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
               <span aria-hidden="true">→</span>
@@ -567,24 +573,27 @@ export function HomePage() {
       </section>
 
       {/* 3. Role Portals Showcase ("Conoce los portales por rol") — 3D Character Cards */}
-      <section id="portales" className="bg-white py-16 sm:py-24">
+      <section
+        id="portales"
+        className="bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
+      >
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
           <div
             data-gsap="reveal-up"
             className="flex flex-wrap items-end justify-between gap-6"
           >
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
+              <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white">
                 Conoce los portales, el motor de tu operación
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base landing-dark:text-zinc-400">
                 Integrados desde el primer día en CRM Ventas. Cada perfil accede únicamente a lo que
                 necesita, con separación estricta validada en el backend.
               </p>
             </div>
             <Link
               to={ctaDestination}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111318] px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-zinc-200"
             >
               {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
               <span aria-hidden="true">→</span>
@@ -599,33 +608,46 @@ export function HomePage() {
               <article
                 key={portal.id}
                 data-gsap="portal-card"
-                className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_55px_rgba(17,19,24,0.1)]"
+                tabIndex={0}
+                className="group relative h-[430px] cursor-pointer overflow-hidden rounded-[28px] bg-gradient-to-b from-[#85DBFF] to-[#D4F4FF] shadow-[0_14px_40px_rgba(17,19,24,0.08)] transition-all duration-500 ease-out outline-none hover:-translate-y-1.5 hover:shadow-[0_28px_65px_rgba(17,19,24,0.16)] focus-visible:ring-2 focus-visible:ring-[#0073EA] landing-dark:ring-1 landing-dark:ring-white/10 landing-dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
               >
-                <div className="relative h-64 overflow-hidden bg-gradient-to-b from-[#85DBFF] to-[#D4F4FF]">
-                  <img
-                    src={portal.image}
-                    alt={`Especialista del portal ${portal.role}`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <span
-                    className={`absolute top-4 left-4 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${portal.badgeColor}`}
-                  >
-                    {portal.id}
-                  </span>
-                </div>
+                {/* Full-bleed 3D character photo only at rest */}
+                <img
+                  src={portal.image}
+                  alt={`Especialista del portal ${portal.role}`}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-focus-within:scale-105 group-hover:scale-105"
+                />
 
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <h3 className="text-xl font-semibold text-[#111318]">{portal.role}</h3>
-                    <p className="mt-1 text-xs font-medium text-[#0073EA]">{portal.subtitle}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                      {portal.description}
-                    </p>
+                {/* Subtle bottom dark gradient scrim on hover/focus for depth */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091526]/80 via-[#091526]/25 to-transparent opacity-0 transition-opacity duration-400 group-focus-within:opacity-100 group-hover:opacity-100"
+                />
+
+                {/* Hover-reveal sliding glass information card with upgraded typography UX */}
+                <div className="font-card absolute inset-x-3 bottom-3 translate-y-[calc(100%+16px)] rounded-2xl border border-white/70 bg-white/95 p-5 opacity-0 shadow-[0_18px_45px_rgba(17,19,24,0.22)] backdrop-blur-md transition-all duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 landing-dark:border-white/15 landing-dark:bg-[#0E121D]/95">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.08em] uppercase ${portal.badgeColor}`}
+                    >
+                      {portal.id}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium tracking-tight text-[#0073EA] landing-dark:text-[#38BDF8]">
+                      {portal.subtitle}
+                    </span>
                   </div>
-                  <div className="mt-6 border-t border-zinc-100 pt-4">
+
+                  <h3 className="mt-3 font-display text-[22px] leading-tight font-semibold tracking-[-0.025em] text-[#111318] landing-dark:text-white">
+                    {portal.role}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] leading-[1.6] font-normal text-zinc-600 landing-dark:text-zinc-300">
+                    {portal.description}
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between border-t border-zinc-200/80 pt-3.5 landing-dark:border-white/10">
                     <Link
                       to={portal.to}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] transition-colors hover:text-[#0073EA]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0073EA] landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-[#00D2D2]"
                     >
                       Explorar {portal.role}
                       <span aria-hidden="true">→</span>
@@ -827,8 +849,8 @@ export function HomePage() {
 
       {/* Subtle live status indicator only when backend health is confirmed OK */}
       {health?.status === 'ok' && (
-        <div className="border-t border-zinc-100 bg-white py-3 text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+        <div className="border-t border-zinc-100 bg-white py-3 text-center transition-colors duration-300 landing-dark:border-white/10 landing-dark:bg-[#090A0F]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 landing-dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
             Sistema en línea
           </span>

@@ -651,7 +651,7 @@ export function HomePage() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_54%_at_50%_70%,rgba(0,210,210,0.24),rgba(0,115,234,0.10)_45%,transparent_74%)]"
         />
 
-        <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-10">
+        <div className="relative mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-10">
           <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-4xl leading-[1.06] font-medium tracking-[-0.03em] text-white sm:text-6xl">
               Trabaja en contexto
@@ -672,7 +672,7 @@ export function HomePage() {
           </div>
 
           {/* 3-Column Interactive Scroll Stage: Large Left Cards | Large Center 3D Agent | Large Right Cards */}
-          <div className="mt-2 grid flex-1 items-end gap-6 lg:-mt-2 lg:grid-cols-[minmax(320px,390px)_1fr_minmax(320px,390px)] lg:gap-8">
+          <div className="mt-2 grid flex-1 items-end gap-6 lg:-mt-4 lg:grid-cols-[minmax(320px,390px)_1fr_minmax(320px,390px)] lg:gap-4">
             {/* Left Floating Cards Column */}
             <div className="space-y-5 pb-8 lg:self-center lg:pb-6">
               <div
@@ -732,10 +732,10 @@ export function HomePage() {
             </div>
 
             {/* Center Large Transparent 3D Character: Glowing Silhouette Base + Full-Color Scroll Reveal */}
-            <div className="flex items-end justify-center self-end">
+            <div className="flex items-end justify-center self-end overflow-visible">
               <div
                 data-gsap="context-character-stage"
-                className="relative w-full max-w-[580px] select-none lg:-mt-10 lg:max-w-[740px] xl:max-w-[820px]"
+                className="relative w-full max-w-[600px] select-none lg:-mx-16 lg:-mt-14 lg:w-[132%] lg:max-w-[780px] xl:max-w-[840px]"
               >
                 {/* Layer 1: Pure Glowing Cyan-Rimmed Dark Silhouette (visible from the start) */}
                 <img
@@ -743,7 +743,7 @@ export function HomePage() {
                   alt=""
                   aria-hidden="true"
                   data-gsap="context-silhouette"
-                  className="block max-h-[78vh] w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(0,210,210,0.9))_drop-shadow(0_0_24px_rgba(0,210,210,0.38))]"
+                  className="block max-h-[82vh] w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(0,210,210,0.9))_drop-shadow(0_0_24px_rgba(0,210,210,0.38))]"
                 />
                 {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
                 <img

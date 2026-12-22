@@ -280,6 +280,7 @@ export function HomePage() {
           pin: true,
           scrub: 0.85,
           anticipatePin: 1,
+          refreshPriority: 2,
         });
       });
 

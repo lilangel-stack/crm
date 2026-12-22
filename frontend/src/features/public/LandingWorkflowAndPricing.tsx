@@ -349,11 +349,12 @@ export function LandingWorkflowAndPricing({
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: 'top 84px',
+            start: 'top 72px',
             end: '+=1900',
             pin: true,
             scrub: 0.45,
             anticipatePin: 1,
+            refreshPriority: 1,
             onUpdate: (self) => {
               const p = self.progress;
               const nextIndex = p < 0.22 ? 0 : p < 0.56 ? 1 : p < 0.87 ? 2 : 3;
@@ -522,7 +523,7 @@ export function LandingWorkflowAndPricing({
       <section
         id="flujos"
         ref={workflowSectionRef}
-        className="bg-white py-16 transition-colors duration-300 sm:py-20 lg:py-16 landing-dark:bg-[#090A0F]"
+        className="relative z-20 flex flex-col justify-center bg-white py-16 transition-colors duration-300 sm:py-20 lg:min-h-[calc(100vh-72px)] lg:py-12 landing-dark:bg-[#090A0F]"
       >
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
           {/* Desktop 4-Column Pill Tab Switcher with GSAP Sliding Highlight */}
@@ -810,7 +811,7 @@ export function LandingWorkflowAndPricing({
       {/* Smooth compact fade transition from Testimonials into full-bleed Obsidian Pricing */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#08080a] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#08080a]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#08080a] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#090A0F]"
       />
 
       {/* 7. Pricing / Planes Section — Full-bleed Obsidian with Live Mouse-Interactive ASCII Background */}
@@ -821,10 +822,20 @@ export function LandingWorkflowAndPricing({
         {/* Interactive mouse-reactive ASCII matrix background (same engine as Login / Register) */}
         <InteractiveAsciiBackground contained />
 
+        {/* Soft top & bottom edge fades so ASCII dots and radial glow never form a sharp horizontal border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-[#08080a] via-[#08080a]/75 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/75"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#08080a] via-[#08080a]/75 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/75"
+        />
+
         {/* Subtle ambient monochrome glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_0%,rgba(255,255,255,0.08),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_18%,rgba(255,255,255,0.06),transparent_70%)]"
         />
 
         {/* Subtle decorative halftone fluted column on the right edge (AuthLayout homage) */}
@@ -1040,7 +1051,7 @@ export function LandingWorkflowAndPricing({
       {/* Smooth compact fade transition from Obsidian Pricing into FAQ */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#08080a] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#08080a] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#08080a] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#090A0F]"
       />
 
       {/* 8. Frequently Asked Questions Accordion */}

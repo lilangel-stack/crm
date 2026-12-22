@@ -92,10 +92,10 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
       data-gsap="hero-section"
       className="relative overflow-hidden bg-white pt-10 pb-16 transition-colors duration-300 sm:pt-14 sm:pb-20 landing-dark:bg-[#090A0F]"
     >
-      {/* Subtle ambient glow visible in dark mode */}
+      {/* Subtle ambient glow visible in dark mode (faded cleanly at top so it blends seamlessly with the header) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 landing-dark:opacity-100 bg-[radial-gradient(ellipse_60%_45%_at_50%_12%,rgba(0,184,217,0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_42%_at_50%_30%,rgba(0,184,217,0.12),transparent_72%)] opacity-0 transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_100%)] landing-dark:opacity-100"
       />
       <div className="relative mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
         {/* Floating 3D Character Avatars with cursor pointers (parallax + float via GSAP) */}

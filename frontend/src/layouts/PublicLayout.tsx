@@ -124,8 +124,8 @@ export function PublicLayout() {
               ? 'bg-[#090A0F]/80 backdrop-blur-xl'
               : 'bg-white/85 backdrop-blur-xl'
             : isDark
-              ? 'bg-[#090A0F]/95 backdrop-blur-md'
-              : 'bg-white/95 backdrop-blur-md'
+              ? 'bg-[#090A0F]'
+              : 'bg-white'
         }`}
       >
         <div className="flex h-[72px] w-full items-center justify-between px-5 sm:px-8 lg:px-10">

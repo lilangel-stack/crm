@@ -389,20 +389,20 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 space-y-6">
-            {/* Banner 1: Deep Cobalt Blue (#0044B8) */}
-            <div
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Bento Card 1 (Full Width Top Row): Deep Cobalt Blue (#0044B8) */}
+            <article
               data-gsap="feature-banner"
-              className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#0044B8] p-7 text-white sm:p-10 lg:grid-cols-12 lg:p-14"
+              className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#0044B8] p-7 text-white sm:p-10 lg:col-span-12 lg:grid-cols-12 lg:p-12"
             >
-              <div className="space-y-5 lg:col-span-5">
-                <span className="inline-flex rounded-lg bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+              <div className="space-y-4 lg:col-span-5">
+                <span className="inline-flex rounded-full bg-white/15 px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-white uppercase backdrop-blur-xs">
                   Más oportunidades
                 </span>
-                <h3 className="font-display text-3xl leading-[1.06] font-medium tracking-[-0.03em] sm:text-5xl">
+                <h3 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl">
                   Un pipeline que avanza sin fricción
                 </h3>
-                <p className="text-sm leading-relaxed text-blue-100 sm:text-base">
+                <p className="font-card text-sm leading-relaxed text-blue-100 sm:text-base">
                   Califica prospectos, asigna ejecutivos y mueve oportunidades desde el primer
                   contacto hasta el cierre con visibilidad total en cada etapa.
                 </p>
@@ -412,7 +412,7 @@ export function HomePage() {
                 data-gsap="banner-visual"
                 className="rounded-2xl bg-white/12 p-4 backdrop-blur-md sm:p-6 lg:col-span-7"
               >
-                <div className="rounded-2xl bg-white p-5 text-[#111318] shadow-xl">
+                <div className="font-card rounded-2xl bg-white p-5 text-[#111318] shadow-xl">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
                     <div className="flex items-center gap-2">
                       <span className="h-3 w-3 rounded-sm bg-[#00D2D2]" />
@@ -456,34 +456,31 @@ export function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
 
-            {/* Banner 2: Vibrant Sky Blue (#1685FF) */}
-            <div
+            {/* Bento Card 2 (Bottom Left): Vibrant Sky Blue (#1685FF) */}
+            <article
               data-gsap="feature-banner"
-              className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#1685FF] p-7 text-white sm:p-10 lg:grid-cols-12 lg:p-14"
+              className="flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-[#1685FF] p-7 text-white sm:p-9 lg:col-span-6"
             >
-              <div className="space-y-5 lg:col-span-5">
-                <span className="inline-flex rounded-lg bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+              <div className="space-y-4">
+                <span className="inline-flex rounded-full bg-white/20 px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-white uppercase backdrop-blur-xs">
                   Sin fricción
                 </span>
-                <h3 className="font-display text-3xl leading-[1.06] font-medium tracking-[-0.03em] sm:text-5xl">
+                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-4xl">
                   Datos del CRM siempre confiables
                 </h3>
-                <p className="text-sm leading-relaxed text-sky-50 sm:text-base">
+                <p className="font-card text-sm leading-relaxed text-sky-50 sm:text-[15px]">
                   Cada cliente, tarea, nota y cambio de permiso queda sincronizado en servidor con
                   aislamiento por perfil y reportes ejecutivos en tiempo real.
                 </p>
               </div>
 
-              <div
-                data-gsap="banner-visual"
-                className="rounded-2xl bg-white/15 p-4 backdrop-blur-md sm:p-6 lg:col-span-7"
-              >
-                <div className="grid gap-4 rounded-2xl bg-white p-5 text-[#111318] shadow-xl sm:grid-cols-2">
+              <div className="rounded-2xl bg-white/15 p-4 backdrop-blur-md">
+                <div className="font-card grid gap-3.5 rounded-2xl bg-white p-5 text-[#111318] shadow-xl sm:grid-cols-2">
                   <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-4">
                     <p className="text-[11px] font-medium text-zinc-500">Ingresos Q1 a la fecha</p>
-                    <p className="mt-1 font-display text-3xl font-semibold tracking-tight tabular-nums">
+                    <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums">
                       $128,450
                     </p>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-200">
@@ -496,36 +493,33 @@ export function HomePage() {
                     <p className="mt-1 text-lg font-semibold text-[#111318]">RBAC + Auditoría</p>
                     <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
                       <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                      Control de acceso verificado
+                      Acceso verificado
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
 
-            {/* Banner 3: Vivid Canary Yellow (#FFD100) */}
-            <div
+            {/* Bento Card 3 (Bottom Right): Vivid Canary Yellow (#FFD100) */}
+            <article
               data-gsap="feature-banner"
-              className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#FFD100] p-7 text-[#111318] sm:p-10 lg:grid-cols-12 lg:p-14"
+              className="flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-[#FFD100] p-7 text-[#111318] sm:p-9 lg:col-span-6"
             >
-              <div className="space-y-5 lg:col-span-5">
-                <span className="inline-flex rounded-lg bg-black/10 px-3 py-1 text-xs font-semibold text-[#111318]">
+              <div className="space-y-4">
+                <span className="inline-flex rounded-full bg-black/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-[#111318] uppercase">
                   Pronóstico claro
                 </span>
-                <h3 className="font-display text-3xl leading-[1.06] font-medium tracking-[-0.03em] sm:text-5xl">
+                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-4xl">
                   Distribución del pipeline en un vistazo
                 </h3>
-                <p className="text-sm leading-relaxed text-zinc-800 sm:text-base">
+                <p className="font-card text-sm leading-relaxed text-zinc-800 sm:text-[15px]">
                   Identifica cuellos de botella por etapa comercial y proyecta ingresos mensuales con
                   métricas transparentes para todo el equipo.
                 </p>
               </div>
 
-              <div
-                data-gsap="banner-visual"
-                className="rounded-2xl bg-black/5 p-4 sm:p-6 lg:col-span-7"
-              >
-                <div className="rounded-2xl bg-white p-6 shadow-lg">
+              <div className="rounded-2xl bg-black/6 p-4">
+                <div className="font-card rounded-2xl bg-white p-5 shadow-lg">
                   <p className="text-sm font-semibold text-[#111318]">Distribución del pipeline</p>
                   <div
                     data-gsap="pipeline-bar"
@@ -552,7 +546,7 @@ export function HomePage() {
                       title="Cierre 23%"
                     />
                   </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-600">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-600">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#64748B]" />
                       Descubrimiento 11%
@@ -572,7 +566,7 @@ export function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>

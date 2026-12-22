@@ -60,14 +60,14 @@ const FOOTER_COLUMNS = [
 
 export function PublicFooter() {
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
-  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
+  const [spotlight, setSpotlight] = useState({ x: 600, y: 85, active: false });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>): void => {
     const rect = wordmarkRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    if (!rect || rect.width === 0 || rect.height === 0) return;
     setSpotlight({
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
+      x: ((event.clientX - rect.left) / rect.width) * 1200,
+      y: ((event.clientY - rect.top) / rect.height) * 175,
       active: true,
     });
   };
@@ -154,21 +154,47 @@ export function PublicFooter() {
               ref={wordmarkRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="relative mb-2 flex w-full cursor-default items-end justify-center overflow-hidden pt-4 pb-1 select-none sm:mb-3"
+              className="relative mb-2 w-full cursor-default pt-4 pb-1 select-none sm:mb-3"
             >
-              <p
+              <svg
+                viewBox="0 0 1200 175"
+                role="img"
                 aria-label="CRM Ventas"
-                className="w-full origin-center scale-x-[1.07] text-center font-display text-[clamp(3.3rem,14.8vw,16rem)] leading-[0.82] font-bold tracking-[-0.015em] whitespace-nowrap text-transparent uppercase"
-                style={{
-                  backgroundImage: spotlight.active
-                    ? `radial-gradient(320px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0.16) 76%)`
-                    : 'linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.10) 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                }}
+                className="block h-auto w-full overflow-visible"
               >
-                CRMVENTAS
-              </p>
+                <defs>
+                  <linearGradient id="footer-wordmark-base" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.10" />
+                  </linearGradient>
+                  <radialGradient
+                    id="footer-wordmark-spot"
+                    gradientUnits="userSpaceOnUse"
+                    cx={spotlight.x}
+                    cy={spotlight.y}
+                    r="230"
+                  >
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+                    <stop offset="45%" stopColor="#ffffff" stopOpacity="0.38" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.15" />
+                  </radialGradient>
+                </defs>
+                <text
+                  x="600"
+                  y="150"
+                  textAnchor="middle"
+                  textLength="1184"
+                  lengthAdjust="spacingAndGlyphs"
+                  fill={
+                    spotlight.active ? 'url(#footer-wordmark-spot)' : 'url(#footer-wordmark-base)'
+                  }
+                  fontFamily="Outfit, Plus Jakarta Sans, sans-serif"
+                  fontWeight="700"
+                  fontSize="168"
+                >
+                  CRMVENTAS
+                </text>
+              </svg>
             </div>
 
             {/* Bottom 4-Slot Micro Strip */}

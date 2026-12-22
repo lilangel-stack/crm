@@ -8,7 +8,7 @@ test.describe('CRM Phase 4 Authentication, Sessions & RBAC E2E', () => {
     await expect(
       page.getByRole('heading', { name: /Gestiona tus clientes, ventas y operaciones/i }),
     ).toBeVisible();
-    await expect(page.getByText('Plataforma operativa')).toBeVisible();
+    await expect(page.getByText('Sistema en línea')).toBeVisible();
 
     // Unauthenticated navigation to /admin redirects to /login
     await page.goto('/admin');

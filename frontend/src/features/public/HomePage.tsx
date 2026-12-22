@@ -121,7 +121,7 @@ const roleWidgetRows = [
 ];
 
 export function HomePage() {
-  const { data: health, loading, error } = useHealthStatus();
+  const { data: health, loading } = useHealthStatus();
   const { user, isAuthenticated, logout } = useAuth();
   const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
 
@@ -145,7 +145,6 @@ export function HomePage() {
       <AureonHeroSection
         health={health}
         loadingHealth={loading}
-        healthError={error}
         isAuthenticated={isAuthenticated}
         dashboardPath={dashboardPath}
       />

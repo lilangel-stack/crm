@@ -7,7 +7,6 @@ import { LiveProductionShowcase } from './LiveProductionShowcase';
 export interface AureonHeroSectionProps {
   health: HealthStatus | null;
   loadingHealth: boolean;
-  healthError: string | null;
   isAuthenticated: boolean;
   dashboardPath: string;
 }
@@ -209,7 +208,6 @@ function TelemetryMatrixCanvas({
 export function AureonHeroSection({
   health,
   loadingHealth,
-  healthError,
   isAuthenticated,
   dashboardPath,
 }: AureonHeroSectionProps) {
@@ -333,23 +331,6 @@ export function AureonHeroSection({
 
           {/* Editorial Headline & Pill CTAs */}
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5">
-              <span className="font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase">
-                // Infraestructura Comercial Moderna
-              </span>
-              {loadingHealth ? (
-                <Badge variant="neutral">Verificando servicio...</Badge>
-              ) : health?.status === 'ok' ? (
-                <Badge variant="success" dot>
-                  Plataforma operativa
-                </Badge>
-              ) : (
-                <Badge variant="warning" dot>
-                  {healthError ? 'Servicio sin conexión' : 'Servicio en mantenimiento'}
-                </Badge>
-              )}
-            </div>
-
             <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[62px]">
               Gestiona tus clientes, ventas y operaciones.
               <span className="mt-1.5 block bg-gradient-to-r from-zinc-200 via-amber-100/90 to-zinc-400 bg-clip-text text-transparent">

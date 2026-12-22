@@ -84,17 +84,17 @@ export function PublicFooter() {
         className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#050507] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#050507]"
       />
 
-      <footer className="relative overflow-hidden bg-[#050507] text-zinc-400">
-        <div className="mx-auto w-full max-w-[1440px] px-6 pt-16 pb-8 sm:px-10 lg:px-14 lg:pt-20">
+      <footer className="relative flex min-h-[calc(100vh-72px)] flex-col justify-between overflow-hidden bg-[#050507] text-zinc-300">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-20 pb-10 sm:px-10 lg:px-14 lg:pt-28 lg:pb-12">
           {/* Top 5-Column Directory Grid (matching reference video) */}
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-12 lg:gap-8">
             {/* Column 1: Category label + Trust Badge */}
             <div className="col-span-2 flex flex-col justify-between gap-8 sm:col-span-3 lg:col-span-4">
               <div>
-                <p className="font-mono text-[11px] font-medium tracking-[0.18em] text-zinc-300 uppercase">
+                <p className="font-mono text-[11px] font-medium tracking-[0.18em] text-zinc-200 uppercase">
                   Tecnología
                 </p>
-                <p className="mt-3 max-w-xs text-xs leading-relaxed text-zinc-500">
+                <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-zinc-400">
                   Plataforma comercial diseñada para equipos modernos con control de acceso por rol
                   y trazabilidad en tiempo real.
                 </p>
@@ -103,12 +103,12 @@ export function PublicFooter() {
               <div>
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-2.5 rounded-lg border border-white/[0.10] bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2.5 rounded-lg bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-zinc-100 transition-colors hover:bg-white/[0.12]"
                 >
                   <FooterBrandBadgeIcon />
                   <span>
                     <strong className="font-semibold text-white">crm</strong>{' '}
-                    <span className="text-zinc-400">Ventas · RBAC</span>
+                    <span className="text-zinc-300">Ventas · RBAC</span>
                   </span>
                 </Link>
               </div>
@@ -117,13 +117,13 @@ export function PublicFooter() {
             {/* Columns 2..5: Clean Editorial Link Lists with ↗ arrows */}
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="lg:col-span-2">
-                <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-300">
+                <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-zinc-100">
                   <span>{col.title}</span>
-                  <span className="text-[11px] text-zinc-600" aria-hidden="true">
+                  <span className="text-[11px] text-zinc-500" aria-hidden="true">
                     ↗
                   </span>
                 </p>
-                <ul className="mt-4 space-y-2.5 text-[13px] text-zinc-500">
+                <ul className="mt-4 space-y-3 text-[13.5px] text-zinc-400">
                   {col.links.map((item) => (
                     <li key={item.label}>
                       {item.isRoute ? (
@@ -148,32 +148,30 @@ export function PublicFooter() {
             ))}
           </div>
 
-          {/* Centerpiece: Giant Full-Width Mouse-Illuminated Wordmark (LESSE-style) */}
+          {/* Centerpiece: Giant Full-Width Mouse-Illuminated Wordmark (borderless, brighter) */}
           <div
             ref={wordmarkRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="relative mt-14 mb-8 flex w-full cursor-default items-center justify-center overflow-hidden py-3 select-none sm:mt-20 sm:mb-10"
+            className="relative my-auto flex w-full cursor-default items-center justify-center overflow-hidden py-10 select-none sm:py-14"
           >
-            {/* Base subtle embossed dark wordmark */}
             <p
               aria-label="CRM Ventas"
-              className="w-full text-center font-display text-[clamp(3.25rem,13vw,13.5rem)] leading-[0.86] font-semibold tracking-[-0.045em] whitespace-nowrap text-transparent uppercase transition-all duration-300"
+              className="w-full text-center font-display text-[clamp(3.25rem,13.5vw,14rem)] leading-[0.88] font-semibold tracking-[-0.045em] whitespace-nowrap text-transparent uppercase"
               style={{
                 backgroundImage: spotlight.active
-                  ? `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.22) 42%, rgba(255,255,255,0.065) 74%)`
-                  : 'linear-gradient(180deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.035) 100%)',
+                  ? `radial-gradient(300px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.38) 44%, rgba(255,255,255,0.16) 76%)`
+                  : 'linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.10) 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
-                WebkitTextStroke: '1px rgba(255,255,255,0.045)',
               }}
             >
               CRMVENTAS
             </p>
           </div>
 
-          {/* Bottom 4-Slot Micro Strip (matching video's INSTAGRAM / LINKEDIN / DRIBBBLE / MAIL row) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+          {/* Bottom 4-Slot Micro Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-[10.5px] tracking-[0.18em] text-zinc-400 uppercase">
             <a href="/#beneficios" className="transition-colors hover:text-white">
               Plataforma
             </a>
@@ -183,7 +181,7 @@ export function PublicFooter() {
             <a href="/#planes" className="transition-colors hover:text-white">
               Arquitectura
             </a>
-            <span className="text-zinc-600">© {new Date().getFullYear()} CRM Ventas</span>
+            <span className="text-zinc-500">© {new Date().getFullYear()} CRM Ventas</span>
           </div>
         </div>
       </footer>

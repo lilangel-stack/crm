@@ -1,5 +1,9 @@
-import { useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export interface LandingWorkflowAndPricingProps {
   isAuthenticated: boolean;
@@ -210,13 +214,85 @@ export function LandingWorkflowAndPricing({
   isAuthenticated,
   dashboardPath,
 }: LandingWorkflowAndPricingProps) {
-  const [activeTabId, setActiveTabId] = useState<string>('nurture');
+  const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
   const [billing, setBilling] = useState<'yearly' | 'monthly'>('yearly');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [carouselOffset, setCarouselOffset] = useState(0);
 
-  const activeTab = WORKFLOW_TABS.find((t) => t.id === activeTabId) ?? WORKFLOW_TABS[1];
+  const workflowSectionRef = useRef<HTMLElement | null>(null);
+  const workflowTrackRef = useRef<HTMLDivElement | null>(null);
+  const workflowPillRef = useRef<HTMLDivElement | null>(null);
+  const workflowTriggerRef = useRef<ScrollTrigger | null>(null);
+
   const ctaDestination = isAuthenticated ? dashboardPath : '/register';
+
+  useLayoutEffect(() => {
+    const section = workflowSectionRef.current;
+    const track = workflowTrackRef.current;
+    const pill = workflowPillRef.current;
+    if (!section || !track || !pill) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 1024px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84px',
+            end: '+=1900',
+            pin: true,
+            scrub: 0.45,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const nextIndex = p < 0.22 ? 0 : p < 0.56 ? 1 : p < 0.87 ? 2 : 3;
+              setActiveTabIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+            },
+          },
+        });
+
+        workflowTriggerRef.current = tl.scrollTrigger ?? null;
+
+        // Smooth stepped timeline with natural dwell plateaus at each of the 4 stages
+        tl.set(track, { xPercent: 0 }, 0)
+          .set(pill, { xPercent: 0 }, 0)
+          // Option 1 -> Option 2
+          .to(track, { xPercent: -25, ease: 'power2.inOut', duration: 0.22 }, 0.1)
+          .to(pill, { xPercent: 100, ease: 'power2.inOut', duration: 0.22 }, 0.1)
+          // Option 2 -> Option 3
+          .to(track, { xPercent: -50, ease: 'power2.inOut', duration: 0.22 }, 0.44)
+          .to(pill, { xPercent: 200, ease: 'power2.inOut', duration: 0.22 }, 0.44)
+          // Option 3 -> Option 4
+          .to(track, { xPercent: -75, ease: 'power2.inOut', duration: 0.22 }, 0.76)
+          .to(pill, { xPercent: 300, ease: 'power2.inOut', duration: 0.22 }, 0.76)
+          // Brief final dwell on Option 4
+          .to({}, { duration: 0.04 }, 0.98);
+
+        return () => {
+          workflowTriggerRef.current = null;
+        };
+      });
+    }, section);
+
+    return () => {
+      workflowTriggerRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
+  const handleSelectWorkflowTab = (index: number): void => {
+    setActiveTabIndex(index);
+    const st = workflowTriggerRef.current;
+    if (st) {
+      const dwellProgress = [0.03, 0.38, 0.71, 0.99][index] ?? 0;
+      const targetScrollY = st.start + (st.end - st.start) * dwellProgress;
+      window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+    }
+  };
 
   const handlePrevCarousel = (): void => {
     setCarouselOffset((prev) => (prev === 0 ? TESTIMONIAL_CARDS.length - 1 : prev - 1));
@@ -233,21 +309,38 @@ export function LandingWorkflowAndPricing({
 
   return (
     <>
-      {/* 5. Interactive 4-Tab Lifecycle Workflow Showcase (Frame 14) */}
-      <section id="flujos" data-gsap="reveal-up" className="bg-white py-20 sm:py-24">
+      {/* 5. Interactive Scroll-Driven 4-Tab Lifecycle Workflow Showcase (Frame 14) */}
+      <section
+        id="flujos"
+        ref={workflowSectionRef}
+        className="bg-white py-16 sm:py-20 lg:py-16"
+      >
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
-          {/* Pill Tab Switcher */}
-          <div className="mx-auto flex flex-wrap items-center justify-between gap-2 rounded-full bg-[#F0F2F5] p-2">
-            {WORKFLOW_TABS.map((tab) => {
-              const active = tab.id === activeTabId;
+          {/* Desktop 4-Column Pill Tab Switcher with GSAP Sliding Highlight */}
+          <div
+            role="tablist"
+            aria-label="Etapas del ciclo comercial"
+            className="relative mx-auto grid grid-cols-2 gap-2 rounded-3xl bg-[#F0F2F5] p-2 lg:grid-cols-4 lg:gap-0 lg:rounded-full"
+          >
+            {/* Sliding sky-blue active pill on desktop */}
+            <div
+              ref={workflowPillRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2 bottom-2 left-2 hidden w-[calc(25%-4px)] rounded-full bg-[#8CD8FF] shadow-xs lg:block"
+            />
+
+            {WORKFLOW_TABS.map((tab, idx) => {
+              const active = idx === activeTabIndex;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTabId(tab.id)}
-                  className={`flex-1 cursor-pointer rounded-full px-5 py-3 text-sm font-medium whitespace-nowrap transition-all ${
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleSelectWorkflowTab(idx)}
+                  className={`relative z-10 cursor-pointer rounded-full px-4 py-3 text-center text-sm font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-[#8CD8FF] text-[#111318] shadow-xs'
+                      ? 'bg-[#8CD8FF] text-[#111318] lg:bg-transparent'
                       : 'text-zinc-600 hover:text-[#111318]'
                   }`}
                 >
@@ -257,87 +350,111 @@ export function LandingWorkflowAndPricing({
             })}
           </div>
 
-          {/* Light Gray Container with Flowchart + Editorial Copy */}
-          <div className="mt-6 grid items-center gap-10 rounded-[28px] bg-[#ECEEF2] p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
-            {/* Left Visual Flowchart Card */}
-            <div className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6">
-              <div className="flex flex-col items-center">
-                {/* Trigger Node */}
-                <div className="relative flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00D2D2] text-xs font-bold text-white">
-                    ⚡
-                  </span>
-                  <span className="text-xs font-semibold text-[#111318]">
-                    {activeTab.nodes.trigger}
-                  </span>
-                </div>
-
-                <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
-
-                {/* Step 1 Node */}
-                <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">
-                    ✓
-                  </span>
-                  <span className="text-xs font-medium text-zinc-700">{activeTab.nodes.step1}</span>
-                </div>
-
-                <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
-
-                {/* Decision Node */}
-                <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-sky-200 bg-[#F4FAFF] px-4 py-3 shadow-xs">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0066FF] text-xs font-bold text-white">
-                    ◆
-                  </span>
-                  <span className="text-xs font-semibold text-[#111318]">
-                    {activeTab.nodes.condition}
-                  </span>
-                </div>
-
-                {/* Branch Split */}
-                <div className="mt-4 grid w-full grid-cols-2 gap-3">
-                  <div className="flex flex-col items-center">
-                    <span className="mb-2 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                      Sí
-                    </span>
-                    <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-3 py-2.5 text-center text-[11px] font-semibold text-[#111318]">
-                      {activeTab.nodes.yesBranch}
-                    </div>
-                    <div className="h-4 w-px bg-zinc-300" aria-hidden="true" />
-                    <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
-                      {activeTab.nodes.yesFollowUp}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-center">
-                    <span className="mb-2 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-semibold text-zinc-600">
-                      No
-                    </span>
-                    <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
-                      {activeTab.nodes.noBranch}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Editorial Description */}
-            <div className="space-y-5 lg:col-span-6 lg:pl-4">
-              <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
-                {activeTab.title}
-              </h2>
-              <p className="max-w-lg text-base leading-relaxed text-zinc-600">
-                {activeTab.description}
-              </p>
-              <div className="pt-2">
-                <Link
-                  to={ctaDestination}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#111318] transition-colors hover:text-[#0066FF]"
+          {/* Horizontal Sliding Workflow Viewport */}
+          <div className="mt-6 overflow-hidden rounded-[28px] bg-[#ECEEF2]">
+            <div
+              ref={workflowTrackRef}
+              className="flex w-[400%] transition-transform duration-500 ease-out lg:transition-none"
+              style={{
+                transform:
+                  typeof window !== 'undefined' && window.innerWidth < 1024
+                    ? `translateX(-${activeTabIndex * 25}%)`
+                    : undefined,
+              }}
+            >
+              {WORKFLOW_TABS.map((tab, idx) => (
+                <div
+                  key={tab.id}
+                  className="grid w-1/4 shrink-0 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:p-12"
                 >
-                  {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+                  {/* Left Visual Flowchart Card */}
+                  <div className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_rgba(17,19,24,0.06)] sm:p-8 lg:col-span-6">
+                    <div className="flex flex-col items-center">
+                      {/* Trigger Node */}
+                      <div className="relative flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00D2D2] text-xs font-bold text-white">
+                          ⚡
+                        </span>
+                        <span className="text-xs font-semibold text-[#111318]">
+                          {tab.nodes.trigger}
+                        </span>
+                      </div>
+
+                      <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
+
+                      {/* Step 1 Node */}
+                      <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 shadow-xs">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">
+                          ✓
+                        </span>
+                        <span className="text-xs font-medium text-zinc-700">
+                          {tab.nodes.step1}
+                        </span>
+                      </div>
+
+                      <div className="h-6 w-px bg-zinc-300" aria-hidden="true" />
+
+                      {/* Decision Node */}
+                      <div className="flex w-full max-w-[290px] items-center gap-3 rounded-xl border border-sky-200 bg-[#F4FAFF] px-4 py-3 shadow-xs">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0066FF] text-xs font-bold text-white">
+                          ◆
+                        </span>
+                        <span className="text-xs font-semibold text-[#111318]">
+                          {tab.nodes.condition}
+                        </span>
+                      </div>
+
+                      {/* Branch Split */}
+                      <div className="mt-4 grid w-full grid-cols-2 gap-3">
+                        <div className="flex flex-col items-center">
+                          <span className="mb-2 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                            Sí
+                          </span>
+                          <div className="w-full rounded-xl border border-[#8CD8FF] bg-[#EBF8FF] px-3 py-2.5 text-center text-[11px] font-semibold text-[#111318]">
+                            {tab.nodes.yesBranch}
+                          </div>
+                          <div className="h-4 w-px bg-zinc-300" aria-hidden="true" />
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
+                            {tab.nodes.yesFollowUp}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col items-center">
+                          <span className="mb-2 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-semibold text-zinc-600">
+                            No
+                          </span>
+                          <div className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-center text-[11px] font-medium text-zinc-700">
+                            {tab.nodes.noBranch}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Editorial Description */}
+                  <div className="space-y-5 lg:col-span-6 lg:pl-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-zinc-600">
+                      <span className="text-[#0073EA]">0{idx + 1}</span>
+                      <span>/ 0{WORKFLOW_TABS.length} · {tab.label}</span>
+                    </span>
+                    <h2 className="font-display text-3xl leading-[1.1] font-medium tracking-[-0.03em] text-[#111318] sm:text-5xl">
+                      {tab.title}
+                    </h2>
+                    <p className="max-w-lg text-base leading-relaxed text-zinc-600">
+                      {tab.description}
+                    </p>
+                    <div className="pt-2">
+                      <Link
+                        to={ctaDestination}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#111318] transition-colors hover:text-[#0066FF]"
+                      >
+                        {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

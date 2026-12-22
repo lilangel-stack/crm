@@ -58,19 +58,7 @@ export function HomePage() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // 1. Top scroll progress bar
-      gsap.to('[data-gsap="scroll-progress"]', {
-        scaleX: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.2,
-        },
-      });
-
-      // 2. Hero staggered entrance
+      // 1. Hero staggered entrance
       gsap.from('[data-gsap="hero-stagger"]', {
         y: 26,
         opacity: 0,
@@ -352,8 +340,12 @@ export function HomePage() {
       });
     }, root);
 
-    const onLoad = (): void => ScrollTrigger.refresh();
+    const onLoad = (): void => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
     window.addEventListener('load', onLoad);
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
     return () => {
@@ -364,13 +356,6 @@ export function HomePage() {
 
   return (
     <div ref={pageRef} className="relative bg-white text-[#111318]">
-      {/* Scroll progress indicator */}
-      <div
-        aria-hidden="true"
-        data-gsap="scroll-progress"
-        className="fixed top-[72px] right-0 left-0 z-40 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0085FF] via-[#00B8D9] to-[#00D2D2]"
-      />
-
       {/* 1. Light Editorial Hero + Interactive Use-Case Grid + Trust Strip */}
       <LandingHeroSection isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />
 

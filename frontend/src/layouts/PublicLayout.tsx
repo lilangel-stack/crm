@@ -103,7 +103,14 @@ export function PublicLayout() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const isDark = theme === 'dark';
   const dashboardPath = user ? getDefaultRouteForRoles(user.roles) : '/login';
+
+  const navLinkClass = `inline-flex items-center rounded-full px-3.5 py-2 text-[14px] font-medium transition-all duration-200 ${
+    isDark
+      ? 'text-zinc-300 hover:bg-white/10 hover:text-white'
+      : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#111318]'
+  }`;
 
   return (
     <div
@@ -111,16 +118,20 @@ export function PublicLayout() {
       className="flex min-h-screen flex-col bg-white text-[#111318] transition-colors duration-300 selection:bg-[#00D2D2]/20 selection:text-[#111318] landing-dark:bg-[#090A0F] landing-dark:text-zinc-100 landing-dark:selection:bg-[#00D2D2]/30 landing-dark:selection:text-white"
     >
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 border-0 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/85 shadow-[0_8px_32px_rgba(17,19,24,0.04)] backdrop-blur-xl landing-dark:bg-[#090A0F]/80 landing-dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
-            : 'bg-white/95 backdrop-blur-md landing-dark:bg-[#090A0F]/95'
+            ? isDark
+              ? 'bg-[#090A0F]/80 backdrop-blur-xl'
+              : 'bg-white/85 backdrop-blur-xl'
+            : isDark
+              ? 'bg-[#090A0F]/95 backdrop-blur-md'
+              : 'bg-white/95 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Left: Brand + Primary Navigation */}
           <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5">
+            <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-85">
               <CrmBrandIcon className="h-7 w-7 shrink-0" />
               <span className="font-display text-[19px] tracking-[-0.03em] text-[#111318] landing-dark:text-white">
                 <strong className="font-bold">crm</strong>{' '}
@@ -135,10 +146,14 @@ export function PublicLayout() {
                   type="button"
                   onClick={() => setProductMenuOpen((prev) => !prev)}
                   aria-expanded={productMenuOpen}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3.5 py-2 text-[14px] font-medium transition-colors ${
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium transition-all duration-200 ${
                     productMenuOpen
-                      ? 'bg-[#EEF6FF] text-[#0066FF] landing-dark:bg-sky-500/15 landing-dark:text-sky-300'
-                      : 'text-zinc-700 hover:bg-zinc-100 hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:bg-white/[0.06] landing-dark:hover:text-white'
+                      ? isDark
+                        ? 'bg-sky-500/20 text-sky-300'
+                        : 'bg-[#EEF6FF] text-[#0066FF]'
+                      : isDark
+                        ? 'text-zinc-300 hover:bg-white/10 hover:text-white'
+                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#111318]'
                   }`}
                 >
                   Producto
@@ -247,53 +262,49 @@ export function PublicLayout() {
                 )}
               </div>
 
-              <a
-                href="/#portales"
-                className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:bg-white/[0.06] landing-dark:hover:text-white"
-              >
+              <a href="/#portales" className={navLinkClass}>
                 Portales
               </a>
-              <a
-                href="/#flujos"
-                className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:bg-white/[0.06] landing-dark:hover:text-white"
-              >
+              <a href="/#flujos" className={navLinkClass}>
                 Soluciones
               </a>
-              <a
-                href="/#planes"
-                className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:bg-white/[0.06] landing-dark:hover:text-white"
-              >
+              <a href="/#planes" className={navLinkClass}>
                 Precios
               </a>
-              <a
-                href="/#faq"
-                className="rounded-lg px-3.5 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:bg-white/[0.06] landing-dark:hover:text-white"
-              >
+              <a href="/#faq" className={navLinkClass}>
                 Preguntas
               </a>
             </nav>
           </div>
 
-          {/* Right: Theme Switcher + Auth Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          {/* Right: Theme Switcher + Auth Actions (clean borderless pills) */}
+          <div className="hidden items-center gap-2 md:flex">
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
-              title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700 transition-all hover:border-zinc-300 hover:bg-zinc-100 hover:text-[#111318] landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-amber-300 landing-dark:hover:border-white/30 landing-dark:hover:bg-white/10"
+              aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
+              title={isDark ? 'Modo claro' : 'Modo oscuro'}
+              className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-200 ${
+                isDark
+                  ? 'bg-white/[0.07] text-amber-300 hover:bg-white/[0.15]'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-[#111318]'
+              }`}
             >
-              {theme === 'dark' ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+              {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
 
             {isAuthenticated ? (
               <>
-                <span className="text-sm text-zinc-500 landing-dark:text-zinc-400">
+                <span className="px-2 text-sm text-zinc-500 landing-dark:text-zinc-400">
                   {user?.firstName} {user?.lastName}
                 </span>
                 <Link
                   to={dashboardPath}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#111318] px-5 text-sm font-medium text-white transition-all hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-zinc-200"
+                  className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium transition-all duration-200 ${
+                    isDark
+                      ? 'bg-white text-[#090A0F] hover:bg-zinc-200'
+                      : 'bg-[#111318] text-white hover:bg-zinc-800'
+                  }`}
                 >
                   Ir al Dashboard
                   <span aria-hidden="true">→</span>
@@ -301,21 +312,26 @@ export function PublicLayout() {
               </>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  className="px-3 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:text-[#111318] landing-dark:text-zinc-300 landing-dark:hover:text-white"
-                >
+                <Link to="/login" className={navLinkClass}>
                   Iniciar sesión
                 </Link>
                 <a
                   href="/#portales"
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-zinc-900 px-5 text-[14px] font-medium text-[#111318] transition-colors hover:bg-zinc-100 landing-dark:border-white/25 landing-dark:text-zinc-100 landing-dark:hover:bg-white/10"
+                  className={`inline-flex h-10 items-center justify-center rounded-full px-5 text-[14px] font-medium transition-all duration-200 ${
+                    isDark
+                      ? 'bg-white/[0.08] text-zinc-100 hover:bg-white/[0.16] hover:text-white'
+                      : 'bg-zinc-100 text-[#111318] hover:bg-zinc-200'
+                  }`}
                 >
                   Ver portales
                 </a>
                 <Link
                   to="/register"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#111318] px-5 text-[14px] font-medium text-white transition-all hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F] landing-dark:hover:bg-zinc-200"
+                  className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-all duration-200 ${
+                    isDark
+                      ? 'bg-white text-[#090A0F] hover:bg-zinc-200'
+                      : 'bg-[#111318] text-white hover:bg-zinc-800'
+                  }`}
                 >
                   Empezar ahora
                   <span aria-hidden="true">→</span>
@@ -328,17 +344,25 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700 landing-dark:border-white/15 landing-dark:bg-white/[0.06] landing-dark:text-amber-300"
+              aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors ${
+                isDark
+                  ? 'bg-white/[0.08] text-amber-300 hover:bg-white/[0.16]'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
             >
-              {theme === 'dark' ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+              {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 landing-dark:text-zinc-200 landing-dark:hover:bg-white/10"
+              className={`inline-flex cursor-pointer items-center justify-center rounded-full p-2 transition-colors ${
+                isDark
+                  ? 'text-zinc-200 hover:bg-white/10 hover:text-white'
+                  : 'text-zinc-700 hover:bg-zinc-100 hover:text-[#111318]'
+              }`}
             >
               {mobileMenuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </button>
@@ -415,18 +439,14 @@ export function PublicLayout() {
             </nav>
           </div>
         )}
-        {/* Diffused tapered bottom hairline + soft downward fade */}
+        {/* Subtle borderless downward fade */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-300/65 to-transparent transition-opacity duration-300 landing-dark:via-white/15 ${
-            scrolled ? 'opacity-100' : 'opacity-45'
-          }`}
-        />
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-full h-5 bg-gradient-to-b from-white/80 via-white/25 to-transparent transition-opacity duration-300 landing-dark:from-[#090A0F]/80 landing-dark:via-[#090A0F]/25 ${
-            scrolled ? 'opacity-100' : 'opacity-50'
-          }`}
+          className={`pointer-events-none absolute inset-x-0 top-full h-4 transition-opacity duration-300 ${
+            isDark
+              ? 'bg-gradient-to-b from-[#090A0F]/70 to-transparent'
+              : 'bg-gradient-to-b from-white/75 to-transparent'
+          } ${scrolled ? 'opacity-100' : 'opacity-0'}`}
         />
       </header>
 

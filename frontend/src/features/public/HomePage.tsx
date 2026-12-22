@@ -666,11 +666,11 @@ export function HomePage() {
         data-gsap="context-band"
         className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] pt-16 pb-0 text-white lg:pt-20"
       >
-        {/* Dynamic Ambient Spotlight behind character */}
+        {/* Dynamic Ambient Spotlight behind character (pure white studio glow) */}
         <div
           aria-hidden="true"
           data-gsap="context-aura"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_54%_at_50%_70%,rgba(0,210,210,0.24),rgba(0,115,234,0.10)_45%,transparent_74%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_52%_at_50%_70%,rgba(255,255,255,0.16),rgba(255,255,255,0.05)_44%,transparent_74%)]"
         />
 
         <div className="relative mx-auto flex w-full max-w-[1540px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-10">
@@ -753,19 +753,19 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Center Large Transparent 3D Character: Glowing Silhouette Base + Full-Color Scroll Reveal */}
+            {/* Center Large Transparent 3D Character: White-Glowing Silhouette Base + Full-Color Scroll Reveal */}
             <div className="flex items-end justify-center self-end overflow-visible">
               <div
                 data-gsap="context-character-stage"
-                className="relative w-full max-w-[600px] select-none lg:-mx-16 lg:-mt-14 lg:w-[132%] lg:max-w-[780px] xl:max-w-[840px]"
+                className="relative w-full max-w-[600px] select-none [mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_72%,transparent_97%)] lg:-mx-16 lg:-mt-14 lg:w-[132%] lg:max-w-[780px] xl:max-w-[840px]"
               >
-                {/* Layer 1: Pure Glowing Cyan-Rimmed Dark Silhouette (visible from the start) */}
+                {/* Layer 1: Pure White-Rimmed Dark Silhouette (visible from the start) */}
                 <img
                   src="/landing/context-agent.png"
                   alt=""
                   aria-hidden="true"
                   data-gsap="context-silhouette"
-                  className="block max-h-[82vh] w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(0,210,210,0.9))_drop-shadow(0_0_24px_rgba(0,210,210,0.38))]"
+                  className="block max-h-[82vh] w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
                 />
                 {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
                 <img
@@ -842,6 +842,12 @@ export function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* Seamless bottom fade to eliminate any sharp bottom cut */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent"
+        />
       </section>
 
       {/* 5, 6, 7, 8: Workflow Tabs, Testimonials Carousel, Pricing & FAQ */}

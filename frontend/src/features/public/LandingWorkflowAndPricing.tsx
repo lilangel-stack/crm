@@ -807,10 +807,10 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* Smooth fade transition from Testimonials into full-bleed Obsidian Pricing */}
+      {/* Smooth compact fade transition from Testimonials into full-bleed Obsidian Pricing */}
       <div
         aria-hidden="true"
-        className="h-28 bg-gradient-to-b from-white via-[#08080a]/35 to-[#08080a] transition-colors duration-300 sm:h-36 landing-dark:from-[#090A0F] landing-dark:via-[#08090C] landing-dark:to-[#08080a]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#08080a] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#08080a]"
       />
 
       {/* 7. Pricing / Planes Section — Full-bleed Obsidian with Live Mouse-Interactive ASCII Background */}
@@ -1037,10 +1037,10 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* Smooth fade transition from Obsidian Pricing into FAQ */}
+      {/* Smooth compact fade transition from Obsidian Pricing into FAQ */}
       <div
         aria-hidden="true"
-        className="h-28 bg-gradient-to-b from-[#08080a] via-[#08080a]/35 to-white transition-colors duration-300 sm:h-36 landing-dark:from-[#08080a] landing-dark:via-[#08090C] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#08080a] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#08080a] landing-dark:to-[#090A0F]"
       />
 
       {/* 8. Frequently Asked Questions Accordion */}

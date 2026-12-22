@@ -671,10 +671,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Smooth fade transition from Portals into pure-black Context section */}
+      {/* Smooth compact fade transition from Portals into pure-black Context section */}
       <div
         aria-hidden="true"
-        className="h-28 bg-gradient-to-b from-white via-[#050507]/35 to-[#050507] transition-colors duration-300 sm:h-36 landing-dark:from-[#090A0F] landing-dark:via-[#07080C] landing-dark:to-[#050507]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#050507] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#050507]"
       />
 
       {/* 4. Dramatic Dark Contrast Band — "Trabaja en contexto" Silhouette-to-Reveal Choreography */}
@@ -867,10 +867,10 @@ export function HomePage() {
         />
       </section>
 
-      {/* Smooth fade transition from pure-black Context section back into Workflow */}
+      {/* Smooth compact fade transition from pure-black Context section back into Workflow */}
       <div
         aria-hidden="true"
-        className="h-28 bg-gradient-to-b from-[#050507] via-[#050507]/35 to-white transition-colors duration-300 sm:h-36 landing-dark:from-[#050507] landing-dark:via-[#07080C] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#050507] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:to-[#090A0F]"
       />
 
       {/* 5, 6, 7, 8: Workflow Tabs, Testimonials Carousel, Pricing & FAQ */}

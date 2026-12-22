@@ -128,7 +128,7 @@ export function PublicLayout() {
               : 'bg-white/95 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14 xl:px-16">
+        <div className="flex h-[72px] w-full items-center justify-between px-5 sm:px-8 lg:px-10">
           {/* Left: Brand + Primary Navigation */}
           <div className="flex items-center gap-8">
             <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-85">
@@ -315,16 +315,6 @@ export function PublicLayout() {
                 <Link to="/login" className={navLinkClass}>
                   Iniciar sesión
                 </Link>
-                <a
-                  href="/#portales"
-                  className={`inline-flex h-10 items-center justify-center rounded-full px-5 text-[14px] font-medium transition-all duration-200 ${
-                    isDark
-                      ? 'bg-white/[0.08] text-zinc-100 hover:bg-white/[0.16] hover:text-white'
-                      : 'bg-zinc-100 text-[#111318] hover:bg-zinc-200'
-                  }`}
-                >
-                  Ver portales
-                </a>
                 <Link
                   to="/register"
                   className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-all duration-200 ${
@@ -333,7 +323,7 @@ export function PublicLayout() {
                       : 'bg-[#111318] text-white hover:bg-zinc-800'
                   }`}
                 >
-                  Empezar ahora
+                  Registrarse
                   <span aria-hidden="true">→</span>
                 </Link>
               </>

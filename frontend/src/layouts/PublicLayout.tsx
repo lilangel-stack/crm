@@ -128,7 +128,7 @@ export function PublicLayout() {
               : 'bg-white/95 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14 xl:px-16">
           {/* Left: Brand + Primary Navigation */}
           <div className="flex items-center gap-8">
             <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-85">

@@ -11,7 +11,11 @@ interface AsciiCell {
   seed: number;
 }
 
-export function InteractiveAsciiBackground() {
+export interface InteractiveAsciiBackgroundProps {
+  contained?: boolean;
+}
+
+export function InteractiveAsciiBackground({ contained = false }: InteractiveAsciiBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -36,8 +40,14 @@ export function InteractiveAsciiBackground() {
 
     const rebuildGrid = (): void => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      if (contained) {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+      } else {
+        width = window.innerWidth;
+        height = window.innerHeight;
+      }
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,9 +72,23 @@ export function InteractiveAsciiBackground() {
     };
 
     const handleMouseMove = (event: MouseEvent): void => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
+      if (contained) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = event.clientX - rect.left;
+        const relY = event.clientY - rect.top;
+        const inside =
+          relX >= -RADIUS &&
+          relX <= rect.width + RADIUS &&
+          relY >= -RADIUS &&
+          relY <= rect.height + RADIUS;
+        pointer.x = relX;
+        pointer.y = relY;
+        pointer.active = inside;
+      } else {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      }
     };
 
     const handleMouseLeave = (): void => {
@@ -72,6 +96,13 @@ export function InteractiveAsciiBackground() {
     };
 
     rebuildGrid();
+    const resizeObserver =
+      contained && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => rebuildGrid())
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(canvas);
+    }
     window.addEventListener('resize', rebuildGrid);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
@@ -156,17 +187,18 @@ export function InteractiveAsciiBackground() {
 
     return () => {
       window.cancelAnimationFrame(animationFrameId);
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', rebuildGrid);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []);
+  }, [contained]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+      className={`pointer-events-none inset-0 z-0 h-full w-full ${contained ? 'absolute' : 'fixed'}`}
     />
   );
 }

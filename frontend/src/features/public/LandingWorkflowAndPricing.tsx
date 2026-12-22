@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { InteractiveAsciiBackground } from '../../components/ui/InteractiveAsciiBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,6 +122,22 @@ const TESTIMONIAL_CARDS = [
     subtitle: 'trazabilidad en auditoría y RBAC',
     brand: 'SOLSTICE',
   },
+  {
+    type: 'metric' as const,
+    bg: 'bg-[#10B981] text-[#051B14]',
+    tag: 'Crecimiento comercial',
+    metric: '15x',
+    subtitle: 'retorno proyectado en cierre de cuentas',
+    brand: 'VÉRTICE',
+  },
+  {
+    type: 'quote' as const,
+    bg: 'bg-[#3B28CC] text-white',
+    quote:
+      'El portal de clientes eliminó correos innecesarios y nos dio visibilidad total del avance de cada cuenta.',
+    author: 'Carlos Salcedo, VP de Operaciones',
+    brand: 'NOVA',
+  },
 ];
 
 const PRICING_TIERS = [
@@ -210,6 +227,92 @@ const FAQ_ITEMS = [
   },
 ];
 
+interface AnimatedPriceValueProps {
+  value: number;
+  delay?: number;
+}
+
+function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+  const isVisibleRef = useRef(false);
+  const currentValRef = useRef(0);
+  const activeTweenRef = useRef<gsap.core.Tween | null>(null);
+
+  useLayoutEffect(() => {
+    const el = spanRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      currentValRef.current = value;
+      el.textContent = `$${value}`;
+      return;
+    }
+
+    const runCount = (fromVal: number, toVal: number, animDelay: number): void => {
+      activeTweenRef.current?.kill();
+      const counter = { val: fromVal };
+      el.textContent = `$${Math.round(fromVal)}`;
+      activeTweenRef.current = gsap.to(counter, {
+        val: toVal,
+        duration: 1.2,
+        delay: animDelay,
+        ease: 'power3.out',
+        onUpdate: () => {
+          const rounded = Math.round(counter.val);
+          currentValRef.current = rounded;
+          el.textContent = `$${rounded}`;
+        },
+      });
+    };
+
+    // If already visible on screen (e.g. toggling Anual <-> Mensual), animate smoothly to new price
+    if (isVisibleRef.current) {
+      runCount(currentValRef.current, value, 0);
+    } else {
+      el.textContent = '$0';
+      currentValRef.current = 0;
+    }
+
+    const target = el.closest('[data-gsap="pricing-grid"]') ?? el;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (!isVisibleRef.current) {
+            isVisibleRef.current = true;
+            runCount(0, value, delay);
+          }
+        } else if (isVisibleRef.current) {
+          isVisibleRef.current = false;
+          activeTweenRef.current?.kill();
+          currentValRef.current = 0;
+          el.textContent = '$0';
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(target);
+
+    return () => {
+      observer.disconnect();
+      activeTweenRef.current?.kill();
+    };
+  }, [value, delay]);
+
+  return (
+    <span
+      ref={spanRef}
+      data-gsap="price-counter"
+      className="font-display text-[42px] leading-none font-bold tracking-tight text-white tabular-nums"
+    >
+      $0
+    </span>
+  );
+}
+
 export function LandingWorkflowAndPricing({
   isAuthenticated,
   dashboardPath,
@@ -223,6 +326,9 @@ export function LandingWorkflowAndPricing({
   const workflowTrackRef = useRef<HTMLDivElement | null>(null);
   const workflowPillRef = useRef<HTMLDivElement | null>(null);
   const workflowTriggerRef = useRef<ScrollTrigger | null>(null);
+  const testimonialTrackRef = useRef<HTMLDivElement | null>(null);
+  const carouselBusyRef = useRef<boolean>(false);
+  const carouselPendingActionRef = useRef<'reset' | 'from-prev' | null>(null);
 
   const ctaDestination = isAuthenticated ? dashboardPath : '/register';
 
@@ -294,12 +400,114 @@ export function LandingWorkflowAndPricing({
     }
   };
 
+  const getCarouselStepWidth = (): number => {
+    const track = testimonialTrackRef.current;
+    if (!track) return 320;
+    const firstCard = track.firstElementChild as HTMLElement | null;
+    if (!firstCard) return 320;
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || '20') || 20;
+    return firstCard.getBoundingClientRect().width + gap;
+  };
+
+  useLayoutEffect(() => {
+    const track = testimonialTrackRef.current;
+    const action = carouselPendingActionRef.current;
+    if (!track || !action) return;
+    carouselPendingActionRef.current = null;
+
+    if (action === 'reset') {
+      gsap.set(track, { x: 0 });
+      carouselBusyRef.current = false;
+      return;
+    }
+
+    if (action === 'from-prev') {
+      const step = getCarouselStepWidth();
+      const firstCard = track.firstElementChild as HTMLElement | null;
+      gsap.set(track, { x: -step });
+      gsap.to(track, {
+        x: 0,
+        duration: 0.55,
+        ease: 'power3.out',
+        onComplete: () => {
+          carouselBusyRef.current = false;
+        },
+      });
+      if (firstCard) {
+        gsap.fromTo(
+          firstCard,
+          { scale: 0.93, opacity: 0.55 },
+          { scale: 1, opacity: 1, duration: 0.52, ease: 'power3.out', clearProps: 'transform,opacity' },
+        );
+      }
+    }
+  }, [carouselOffset]);
+
   const handlePrevCarousel = (): void => {
+    if (carouselBusyRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setCarouselOffset((prev) => (prev === 0 ? TESTIMONIAL_CARDS.length - 1 : prev - 1));
+      return;
+    }
+    carouselBusyRef.current = true;
+    carouselPendingActionRef.current = 'from-prev';
     setCarouselOffset((prev) => (prev === 0 ? TESTIMONIAL_CARDS.length - 1 : prev - 1));
   };
 
   const handleNextCarousel = (): void => {
-    setCarouselOffset((prev) => (prev + 1) % TESTIMONIAL_CARDS.length);
+    if (carouselBusyRef.current) return;
+    const track = testimonialTrackRef.current;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!track || prefersReducedMotion) {
+      setCarouselOffset((prev) => (prev + 1) % TESTIMONIAL_CARDS.length);
+      return;
+    }
+
+    carouselBusyRef.current = true;
+    const step = getCarouselStepWidth();
+    const visibleCount = window.innerWidth >= 1024 ? 4 : window.innerWidth >= 768 ? 2 : 1;
+    const enteringCard = track.children[visibleCount] as HTMLElement | undefined;
+
+    if (enteringCard) {
+      gsap.fromTo(
+        enteringCard,
+        { scale: 0.93, opacity: 0.55 },
+        { scale: 1, opacity: 1, duration: 0.52, ease: 'power3.out', clearProps: 'transform,opacity' },
+      );
+    }
+
+    gsap.to(track, {
+      x: -step,
+      duration: 0.55,
+      ease: 'power3.out',
+      onComplete: () => {
+        carouselPendingActionRef.current = 'reset';
+        setCarouselOffset((prev) => (prev + 1) % TESTIMONIAL_CARDS.length);
+      },
+    });
+  };
+
+  const handleJumpCarousel = (targetIndex: number): void => {
+    if (carouselBusyRef.current || targetIndex === carouselOffset) return;
+    const track = testimonialTrackRef.current;
+    setCarouselOffset(targetIndex);
+    if (track) {
+      gsap.fromTo(
+        track.children,
+        { y: 18, opacity: 0.45, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.48,
+          stagger: 0.045,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        },
+      );
+    }
   };
 
   const orderedCards = [
@@ -497,116 +705,192 @@ export function LandingWorkflowAndPricing({
             Por qué los equipos comerciales eligen CRM Ventas
           </h2>
 
-          <div
-            data-gsap="testimonials-grid"
-            className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
-          >
-            {orderedCards.map((card, index) => (
-              <article
-                key={`${card.brand}-${index}`}
-                data-gsap="testimonial-card"
-                className={`font-card flex min-h-[296px] flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 ${card.bg}`}
-              >
-                {card.type === 'quote' ? (
-                  <>
-                    <div>
-                      <span className="block font-display text-5xl leading-none font-bold text-[#00D2D2]">
-                        “
-                      </span>
-                      <p className="mt-3 text-[15.5px] leading-[1.55] font-medium tracking-[-0.01em] text-white">
-                        {card.quote}
-                      </p>
-                    </div>
-                    <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
-                      <span className="text-xs font-medium text-zinc-300">{card.author}</span>
-                      <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider">
-                        {card.brand}
-                      </span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-black/10 px-2.5 py-1 text-[11px] font-semibold">
-                        {card.tag}
-                      </span>
-                      <span className="font-mono text-[10.5px] font-bold tracking-wider opacity-80">
-                        {card.brand}
-                      </span>
-                    </div>
-                    <div className="mt-10">
-                      <p className="font-display text-5xl font-bold tracking-tight tabular-nums">
-                        {card.metric}
-                      </p>
-                      <p className="mt-2 text-[14.5px] leading-snug font-medium opacity-90">
-                        {card.subtitle}
-                      </p>
-                    </div>
-                  </>
-                )}
-              </article>
-            ))}
+          <div data-gsap="testimonials-grid" className="mt-12 overflow-hidden py-3 -my-3">
+            <div ref={testimonialTrackRef} className="flex gap-5 will-change-transform">
+              {orderedCards.map((card) => (
+                <article
+                  key={card.brand}
+                  data-gsap="testimonial-card"
+                  className={`font-card flex min-h-[296px] w-full shrink-0 flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1.5 md:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${card.bg}`}
+                >
+                  {card.type === 'quote' ? (
+                    <>
+                      <div>
+                        <span className="block font-display text-5xl leading-none font-bold text-[#00D2D2]">
+                          “
+                        </span>
+                        <p className="mt-3 text-[15.5px] leading-[1.55] font-medium tracking-[-0.01em] text-white">
+                          {card.quote}
+                        </p>
+                      </div>
+                      <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+                        <span className="text-xs font-medium text-zinc-300">{card.author}</span>
+                        <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider">
+                          {card.brand}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <span className="rounded-md bg-black/10 px-2.5 py-1 text-[11px] font-semibold">
+                          {card.tag}
+                        </span>
+                        <span className="font-mono text-[10.5px] font-bold tracking-wider opacity-80">
+                          {card.brand}
+                        </span>
+                      </div>
+                      <div className="mt-10">
+                        <p className="font-display text-5xl font-bold tracking-tight tabular-nums">
+                          {card.metric}
+                        </p>
+                        <p className="mt-2 text-[14.5px] leading-snug font-medium opacity-90">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
 
-          {/* Carousel Prev / Next Arrows */}
-          <div className="mt-7 flex items-center justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={handlePrevCarousel}
-              aria-label="Anterior caso de éxito"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318] landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-white/40 landing-dark:hover:text-white"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={handleNextCarousel}
-              aria-label="Siguiente caso de éxito"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-900 hover:text-[#111318] landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-white/40 landing-dark:hover:text-white"
-            >
-              →
-            </button>
+          {/* Carousel Pagination Dots + Animated Prev / Next Controls */}
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Indicadores de casos de éxito">
+              {TESTIMONIAL_CARDS.map((card, idx) => {
+                const active = idx === carouselOffset;
+                return (
+                  <button
+                    key={card.brand}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Ver caso ${card.brand}`}
+                    onClick={() => handleJumpCarousel(idx)}
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                      active
+                        ? 'w-7 bg-[#111318] landing-dark:bg-[#00D2D2]'
+                        : 'w-2 bg-zinc-300 hover:bg-zinc-400 landing-dark:bg-white/20 landing-dark:hover:bg-white/40'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handlePrevCarousel}
+                aria-label="Anterior caso de éxito"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:border-zinc-900 hover:text-[#111318] active:scale-90 landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-[#00D2D2] landing-dark:hover:text-white"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={handleNextCarousel}
+                aria-label="Siguiente caso de éxito"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:border-zinc-900 hover:text-[#111318] active:scale-90 landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-[#00D2D2] landing-dark:hover:text-white"
+              >
+                →
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Pricing / Planes Section */}
+      {/* 7. Pricing / Planes Section — Full-bleed Obsidian with Live Mouse-Interactive ASCII Background */}
       <section
         id="planes"
-        className="border-t border-zinc-100 bg-white py-20 transition-colors duration-300 sm:py-24 landing-dark:border-white/10 landing-dark:bg-[#090A0F]"
+        className="relative overflow-hidden bg-[#08080a] py-20 text-zinc-100 sm:py-28"
       >
-        <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white">
+        {/* Interactive mouse-reactive ASCII matrix background (same engine as Login / Register) */}
+        <InteractiveAsciiBackground contained />
+
+        {/* Subtle ambient monochrome glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_0%,rgba(255,255,255,0.08),transparent_70%)]"
+        />
+
+        {/* Subtle decorative halftone fluted column on the right edge (AuthLayout homage) */}
+        <svg
+          viewBox="0 0 180 520"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 z-0 hidden h-full w-48 opacity-25 lg:block"
+          preserveAspectRatio="xMaxYMid slice"
+        >
+          <defs>
+            <pattern id="pricing-halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="1.8" cy="1.8" r="1.1" fill="#d4d4d8" />
+            </pattern>
+          </defs>
+          <path d="M36 24 H156 L144 48 H138 L132 74 H60 L54 48 H48 Z" fill="url(#pricing-halftone)" opacity="0.7" />
+          <rect x="64" y="84" width="14" height="410" fill="url(#pricing-halftone)" opacity="0.85" />
+          <rect x="86" y="84" width="10" height="410" fill="url(#pricing-halftone)" opacity="0.5" />
+          <rect x="104" y="84" width="8" height="410" fill="url(#pricing-halftone)" opacity="0.28" />
+          <path d="M54 498 H142 L154 518 H42 Z" fill="url(#pricing-halftone)" opacity="0.65" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          {/* Top Header Bar matching AuthLayout header details */}
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.10] bg-[#0e0e10]/85 px-3.5 py-1.5 backdrop-blur-sm">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="h-4 w-4 text-white">
+                  <circle cx="18" cy="18" r="14" stroke="currentColor" strokeWidth="2.8" />
+                  <path
+                    d="M8.5 24.5C13.5 18 20.5 13 28.5 11.5"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-zinc-300 uppercase">
+                  CRM Ventas · Arquitectura & Planes
+                </span>
+              </div>
+
+              <h2 className="mt-5 font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
                 Planes diseñados para crecer contigo
               </h2>
-              <p className="mt-2.5 text-sm text-zinc-600 landing-dark:text-zinc-400">
-                Escala tu operación comercial con transparencia y control por usuario.
+              <p className="mt-3 max-w-xl font-card text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+                Control total de clientes, ventas y operaciones en un entorno minimalista y seguro
+                con facturación transparente por usuario.
               </p>
             </div>
 
-            {/* Yearly / Monthly Toggle */}
-            <div className="inline-flex items-center gap-3 text-sm">
+            {/* Obsidian Segmented Billing Switcher */}
+            <div className="inline-flex items-center rounded-full border border-white/[0.10] bg-[#0e0e10]/90 p-1.5 backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setBilling('yearly')}
-                className={`cursor-pointer font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                   billing === 'yearly'
-                    ? 'text-[#0066FF] landing-dark:text-[#00D2D2]'
-                    : 'text-zinc-500 hover:text-zinc-800 landing-dark:text-zinc-400 landing-dark:hover:text-white'
+                    ? 'bg-white text-[#08080a] shadow-sm'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Anual <span className="font-mono text-xs font-bold">AHORRA 33%</span>
+                <span>Anual</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                    billing === 'yearly'
+                      ? 'bg-[#08080a] text-white'
+                      : 'bg-white/[0.08] text-zinc-200'
+                  }`}
+                >
+                  -33%
+                </span>
               </button>
-              <span className="text-zinc-300 landing-dark:text-zinc-600">|</span>
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
-                className={`cursor-pointer font-medium transition-colors ${
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                   billing === 'monthly'
-                    ? 'font-semibold text-[#111318] landing-dark:text-white'
-                    : 'text-zinc-500 hover:text-zinc-800 landing-dark:text-zinc-400 landing-dark:hover:text-white'
+                    ? 'bg-white text-[#08080a] shadow-sm'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Mensual
@@ -614,54 +898,67 @@ export function LandingWorkflowAndPricing({
             </div>
           </div>
 
+          {/* 4 Obsidian Architectural Bento Cards */}
           <div
             data-gsap="pricing-grid"
             className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
           >
-            {PRICING_TIERS.map((tier) => {
+            {PRICING_TIERS.map((tier, idx) => {
               const price = billing === 'yearly' ? tier.yearly : tier.monthly;
               return (
                 <div
                   key={tier.name}
                   data-gsap="pricing-card"
-                  className={`font-card relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-6 transition-colors landing-dark:bg-[#111521] ${
+                  className={`font-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 ${
                     tier.popular
-                      ? 'border-[#0066FF] shadow-[0_18px_45px_rgba(0,102,255,0.12)] landing-dark:border-[#00C2D1] landing-dark:shadow-[0_20px_55px_rgba(0,194,209,0.14)]'
-                      : 'border-zinc-200 landing-dark:border-white/10'
+                      ? 'border-white/35 bg-[#121216]/90 shadow-[0_24px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.08)]'
+                      : 'border-white/[0.09] bg-[#0e0e10]/85 hover:border-white/22 hover:bg-[#131317]/90'
                   }`}
                 >
+                  {/* Top subtle studio sheen for Popular Pro card */}
                   {tier.popular && (
-                    <div className="-mx-6 -mt-6 mb-5 bg-[#101828] py-2 text-center font-mono text-[11px] font-semibold tracking-[0.08em] text-white uppercase landing-dark:bg-[#00C2D1] landing-dark:text-[#071018]">
-                      Más Popular
-                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.14),transparent_72%)]"
+                    />
                   )}
 
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111318] landing-dark:text-white">
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
+                        0{idx + 1} · Plan
+                      </span>
+                      {tier.popular && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.08em] text-[#08080a] uppercase">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#08080a]" />
+                          Más Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-3.5 font-display text-2xl font-semibold tracking-[-0.025em] text-white">
                       {tier.name}
                     </h3>
-                    <p className="mt-2 min-h-[44px] text-[13px] leading-[1.55] text-zinc-500 landing-dark:text-zinc-400">
+                    <p className="mt-2 min-h-[46px] text-[13px] leading-[1.6] text-zinc-400">
                       {tier.description}
                     </p>
 
-                    <div className="mt-6 flex items-baseline gap-2">
+                    <div className="mt-6 flex items-baseline gap-2.5">
                       {price !== null ? (
                         <>
                           {billing === 'yearly' && tier.monthly && (
-                            <span className="text-xl font-medium text-zinc-400 line-through tabular-nums landing-dark:text-zinc-500">
+                            <span className="text-lg font-medium text-zinc-600 line-through tabular-nums">
                               ${tier.monthly}
                             </span>
                           )}
-                          <span className="font-display text-4xl font-bold tracking-tight text-[#111318] tabular-nums landing-dark:text-white">
-                            ${price}
-                          </span>
-                          <span className="text-xs leading-tight text-zinc-500 landing-dark:text-zinc-400">
-                            usuario /<br />
+                          <AnimatedPriceValue value={price} delay={idx * 0.1} />
+                          <span className="font-mono text-[10.5px] leading-tight text-zinc-500 uppercase">
+                            usr /<br />
                             mes
                           </span>
                         </>
                       ) : (
-                        <p className="py-1.5 text-sm font-medium text-zinc-700 landing-dark:text-zinc-200">
+                        <p className="py-2 text-sm font-medium text-zinc-200">
                           Precio a medida para tu organización
                         </p>
                       )}
@@ -669,20 +966,34 @@ export function LandingWorkflowAndPricing({
 
                     <Link
                       to={ctaDestination}
-                      className={`mt-6 inline-flex h-11 w-full items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                      className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[13.5px] font-semibold transition-all duration-200 ${
                         tier.popular
-                          ? 'bg-[#0073EA] text-white hover:bg-[#0060C7] landing-dark:bg-[#00C2D1] landing-dark:text-[#071018] landing-dark:hover:bg-[#2CE0EE]'
-                          : 'border border-[#0073EA] bg-white text-[#0073EA] hover:bg-[#F0F7FF] landing-dark:border-white/20 landing-dark:bg-white/[0.04] landing-dark:text-white landing-dark:hover:border-white/40 landing-dark:hover:bg-white/10'
+                          ? 'bg-white text-[#08080a] shadow-[0_8px_24px_rgba(255,255,255,0.16)] hover:bg-zinc-200'
+                          : 'border border-white/[0.14] bg-white/[0.04] text-zinc-100 hover:border-white/35 hover:bg-white hover:text-[#08080a]'
                       }`}
                     >
-                      {tier.cta}
+                      <span>{tier.cta}</span>
+                      <span aria-hidden="true">→</span>
                     </Link>
 
-                    <ul className="mt-6 space-y-2.5 border-t border-zinc-100 pt-5 text-[13px] leading-snug text-zinc-600 landing-dark:border-white/10 landing-dark:text-zinc-300">
+                    {/* Hairline divider matching Login/Register */}
+                    <div className="my-6 flex items-center gap-2.5">
+                      <div className="h-px flex-1 bg-white/[0.08]" />
+                      <span className="font-mono text-[9.5px] tracking-[0.14em] text-zinc-600 uppercase">
+                        Incluye
+                      </span>
+                      <div className="h-px flex-1 bg-white/[0.08]" />
+                    </div>
+
+                    <ul className="space-y-3 text-[13px] leading-snug text-zinc-300">
                       {tier.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
                           <span
-                            className="mt-0.5 font-bold text-[#0073EA] landing-dark:text-[#00D2D2]"
+                            className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                              tier.popular
+                                ? 'bg-white text-[#08080a]'
+                                : 'border border-white/20 bg-white/[0.06] text-zinc-200'
+                            }`}
                             aria-hidden="true"
                           >
                             ✓
@@ -695,6 +1006,20 @@ export function LandingWorkflowAndPricing({
                 </div>
               );
             })}
+          </div>
+
+          {/* Security Footer Line echoing AuthLayout */}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
+            <p className="font-mono text-[11px] text-zinc-500">
+              Sesiones JWT + Refresh Token rotatorio HttpOnly · RBAC verificado en servidor ·
+              Auditoría inmutable.
+            </p>
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 font-medium text-zinc-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              ¿Ya tienes cuenta? Iniciar sesión →
+            </Link>
           </div>
         </div>
       </section>

@@ -309,11 +309,10 @@ export function HomePage() {
         });
       });
 
-      gsap.from('[data-gsap="testimonial-card"]', {
-        y: 38,
+      gsap.from('[data-gsap="testimonials-grid"]', {
+        y: 34,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.09,
+        duration: 0.7,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {

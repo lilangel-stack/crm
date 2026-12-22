@@ -334,7 +334,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
           </div>
         </div>
 
-        {/* Social Proof / Trust Strip */}
+        {/* Social Proof / Infinite Hover-Pausing Brand Carousel */}
         <div data-gsap="reveal-up" className="mx-auto mt-14 max-w-5xl text-center">
           <div className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF492C] text-[10px] font-bold text-white">
@@ -347,13 +347,47 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
             <span>Elegido por equipos comerciales modernos</span>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-semibold tracking-tight text-zinc-400">
-            <span className="text-zinc-800">AURUM FINTECH</span>
-            <span className="font-serif text-base italic text-zinc-700">Meridiano</span>
-            <span className="tracking-[0.16em] text-zinc-800">ANDES TECH</span>
-            <span className="text-zinc-700">Solstice</span>
-            <span className="tracking-widest text-zinc-800">VÉRTICE</span>
-            <span className="font-mono text-xs text-zinc-600">NOVA ENERGÍA</span>
+          <div
+            className="logo-marquee-viewport relative mt-7 overflow-hidden py-2"
+            aria-label="Empresas que confían en CRM Ventas"
+          >
+            {/* Soft left & right edge fade masks */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white via-white/85 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white via-white/85 to-transparent"
+            />
+
+            <div className="animate-logo-marquee items-center">
+              {[0, 1].map((trackIdx) => (
+                <div
+                  key={trackIdx}
+                  aria-hidden={trackIdx === 1}
+                  className="flex shrink-0 items-center gap-12 pr-12"
+                >
+                  {[
+                    { name: 'AURUM FINTECH', cls: 'font-display text-sm font-bold tracking-[0.06em] text-zinc-800' },
+                    { name: 'Meridiano', cls: 'font-serif text-lg font-semibold italic text-zinc-700' },
+                    { name: 'ANDES TECH', cls: 'text-sm font-bold tracking-[0.18em] text-zinc-800' },
+                    { name: 'Solstice', cls: 'font-display text-base font-semibold tracking-tight text-zinc-700' },
+                    { name: 'VÉRTICE', cls: 'text-sm font-bold tracking-[0.2em] text-zinc-800' },
+                    { name: 'NOVA ENERGÍA', cls: 'font-mono text-xs font-semibold tracking-[0.14em] text-zinc-700' },
+                    { name: 'PACÍFICO B2B', cls: 'font-display text-sm font-bold tracking-[0.08em] text-zinc-800' },
+                    { name: 'ATLAS CLOUD', cls: 'text-sm font-semibold tracking-[0.16em] text-zinc-700' },
+                  ].map((brand) => (
+                    <span
+                      key={`${trackIdx}-${brand.name}`}
+                      className={`inline-flex cursor-default items-center rounded-full border border-transparent px-4 py-1.5 whitespace-nowrap opacity-80 transition-all duration-200 hover:border-zinc-200 hover:bg-zinc-50 hover:opacity-100 ${brand.cls}`}
+                    >
+                      {brand.name}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

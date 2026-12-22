@@ -227,57 +227,82 @@ export function HomePage() {
         },
       });
 
-      // 6. Dark "Trabaja en contexto" band scrubbed choreography (Frames 12-13)
-      gsap.fromTo(
-        '[data-gsap="context-character"]',
-        { y: 70, scale: 0.92, opacity: 0.35 },
-        {
-          y: 0,
-          scale: 1.02,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '[data-gsap="context-band"]',
-            start: 'top 85%',
-            end: 'center center',
-            scrub: 0.75,
-          },
-        },
-      );
+      // 6. Dark "Trabaja en contexto" band — Silhouette -> Full Reveal + Surrounding Cards on Scroll
+      const mm = gsap.matchMedia();
 
-      gsap.fromTo(
-        '[data-gsap="context-card-left"]',
-        { x: -45, y: 30, opacity: 0.2 },
-        {
-          x: 0,
-          y: -12,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '[data-gsap="context-band"]',
-            start: 'top 80%',
-            end: 'center 42%',
-            scrub: 0.8,
-          },
-        },
-      );
+      const buildContextTimeline = (scrollTriggerConfig: ScrollTrigger.Vars): void => {
+        const tl = gsap.timeline({ scrollTrigger: scrollTriggerConfig });
 
-      gsap.fromTo(
-        '[data-gsap="context-card-right"]',
-        { x: 45, y: 40, opacity: 0.2 },
-        {
-          x: 0,
-          y: -14,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '[data-gsap="context-band"]',
-            start: 'top 80%',
-            end: 'center 42%',
-            scrub: 0.8,
-          },
-        },
-      );
+        // Start state: glowing silhouette only, color image clipped away, surrounding cards hidden
+        tl.fromTo(
+          '[data-gsap="context-aura"]',
+          { scale: 0.65, opacity: 0.25 },
+          { scale: 1.15, opacity: 0.95, duration: 0.7, ease: 'power2.out' },
+          0,
+        )
+          .fromTo(
+            '[data-gsap="context-character-stage"]',
+            { y: 30, scale: 0.93 },
+            { y: 0, scale: 1.03, duration: 0.85, ease: 'power2.out' },
+            0,
+          )
+          .fromTo(
+            '[data-gsap="context-reveal-img"]',
+            { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.15 },
+            { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.65, ease: 'power2.inOut' },
+            0.08,
+          )
+          .fromTo(
+            '[data-gsap="context-silhouette"]',
+            { opacity: 1 },
+            { opacity: 0.2, duration: 0.5, ease: 'power2.out' },
+            0.55,
+          )
+          .fromTo(
+            '[data-gsap="context-card-tl"]',
+            { x: 90, y: 45, scale: 0.8, opacity: 0 },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' },
+            0.32,
+          )
+          .fromTo(
+            '[data-gsap="context-card-tr"]',
+            { x: -90, y: 45, scale: 0.8, opacity: 0 },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' },
+            0.38,
+          )
+          .fromTo(
+            '[data-gsap="context-card-bl"]',
+            { x: 85, y: 35, scale: 0.8, opacity: 0 },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' },
+            0.52,
+          )
+          .fromTo(
+            '[data-gsap="context-card-br"]',
+            { x: -85, y: 35, scale: 0.8, opacity: 0 },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' },
+            0.58,
+          );
+      };
+
+      mm.add('(min-width: 1024px)', () => {
+        buildContextTimeline({
+          trigger: '[data-gsap="context-band"]',
+          start: 'top top',
+          end: '+=950',
+          pin: true,
+          scrub: 0.85,
+          anticipatePin: 1,
+        });
+      });
+
+      mm.add('(max-width: 1023px)', () => {
+        buildContextTimeline({
+          trigger: '[data-gsap="context-band"]',
+          start: 'top 72%',
+          end: 'bottom 85%',
+          scrub: 0.8,
+        });
+      });
 
       // 7. Generic scroll reveal sections & staggered grids
       gsap.utils.toArray<HTMLElement>('[data-gsap="reveal-up"]').forEach((el) => {
@@ -628,17 +653,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Dramatic Dark Contrast Band — "Trabaja en contexto" with 3D Hero Agent (Frames 12 & 13) */}
+      {/* 4. Dramatic Dark Contrast Band — "Trabaja en contexto" Silhouette-to-Reveal Choreography */}
       <section
         id="contexto"
         data-gsap="context-band"
-        className="relative overflow-hidden bg-[#050507] pt-24 pb-0 text-white"
+        className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] pt-24 pb-0 text-white"
       >
+        {/* Dynamic Ambient Spotlight behind character */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_80%,rgba(0,210,210,0.16),transparent_70%)]"
+          data-gsap="context-aura"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_44%_46%_at_50%_72%,rgba(0,210,210,0.22),rgba(0,115,234,0.08)_45%,transparent_72%)]"
         />
-        <div className="relative mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
+
+        <div className="relative mx-auto flex w-full max-w-[1260px] flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8">
           <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-4xl leading-[1.06] font-medium tracking-[-0.03em] text-white sm:text-6xl">
               Trabaja en contexto
@@ -647,7 +675,7 @@ export function HomePage() {
               CRM Ventas centraliza tus datos comerciales, tareas y auditoría para que cada equipo
               tome decisiones con confianza y precisión.
             </p>
-            <div className="mt-8">
+            <div className="mt-7">
               <Link
                 to={ctaDestination}
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-[#111318] transition-all hover:scale-[1.02] hover:bg-zinc-200"
@@ -658,52 +686,94 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 3-Column Stage: Left Floating Widget | Center 3D Specialist | Right Floating Widgets */}
-          <div className="mt-12 grid items-end gap-6 lg:grid-cols-12">
-            {/* Left Floating Card */}
-            <div
-              data-gsap="context-card-left"
-              className="mb-10 rounded-2xl border border-white/12 bg-white/[0.05] p-6 backdrop-blur-md lg:col-span-3 lg:mb-16"
-            >
-              <p className="text-center text-sm font-medium text-zinc-200">Módulos integrados</p>
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {[
-                  { label: 'CLI', bg: 'bg-[#00D2D2] text-[#111318]' },
-                  { label: 'VTA', bg: 'bg-[#0073EA] text-white' },
-                  { label: 'TSK', bg: 'bg-[#FFD100] text-[#111318]' },
-                  { label: '+11', bg: 'bg-white text-[#111318]' },
-                ].map((badge) => (
-                  <span
-                    key={badge.label}
-                    className={`flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold shadow-lg ${badge.bg}`}
-                  >
-                    {badge.label}
-                  </span>
-                ))}
+          {/* 3-Column Interactive Scroll Stage: 2 Left Cards | Center Silhouette-to-Color 3D Agent | 2 Right Cards */}
+          <div className="mt-8 grid items-end gap-6 lg:grid-cols-12">
+            {/* Left Floating Cards Column */}
+            <div className="space-y-4 pb-8 lg:col-span-3 lg:pb-16">
+              <div
+                data-gsap="context-card-tl"
+                className="rounded-2xl border border-white/12 bg-white/[0.05] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-md"
+              >
+                <p className="text-center text-xs font-medium text-zinc-200">Módulos integrados</p>
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  {[
+                    { label: 'CLI', bg: 'bg-[#00D2D2] text-[#111318]' },
+                    { label: 'VTA', bg: 'bg-[#0073EA] text-white' },
+                    { label: 'TSK', bg: 'bg-[#FFD100] text-[#111318]' },
+                    { label: '+11', bg: 'bg-white text-[#111318]' },
+                  ].map((badge) => (
+                    <span
+                      key={badge.label}
+                      className={`flex h-10 w-10 items-center justify-center rounded-full text-[11px] font-bold shadow-lg ${badge.bg}`}
+                    >
+                      {badge.label}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-3 text-center text-[11px] text-zinc-400">
+                  Clientes, Ventas, Tareas y Auditoría
+                </p>
               </div>
-              <p className="mt-4 text-center text-xs text-zinc-400">
-                Clientes, Ventas, Tareas, Actividades y Auditoría
-              </p>
+
+              <div
+                data-gsap="context-card-bl"
+                className="rounded-2xl border border-white/12 bg-white/[0.05] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-md"
+              >
+                <div className="flex items-center justify-between text-[11px] font-medium text-zinc-300">
+                  <span>Flujo en tiempo real</span>
+                  <span className="inline-flex items-center gap-1 text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Activo
+                  </span>
+                </div>
+                <div className="mt-3 space-y-2 text-[11px]">
+                  {[
+                    { label: 'Lead calificado automáticamente', dot: 'bg-[#00D2D2]' },
+                    { label: 'Cartera asignada por rol', dot: 'bg-[#0073EA]' },
+                    { label: 'Auditoría inmutable guardada', dot: 'bg-emerald-400' },
+                  ].map((step) => (
+                    <div
+                      key={step.label}
+                      className="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-2 text-zinc-200"
+                    >
+                      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${step.dot}`} />
+                      <span className="truncate">{step.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Center 3D Character (matching Frame 13) */}
-            <div
-              data-gsap="context-character"
-              className="flex justify-center lg:col-span-6"
-            >
-              <img
-                src="/landing/context-agent.jpg"
-                alt="Especialista CRM operando en contexto"
-                className="w-full max-w-[440px] object-contain mix-blend-lighten select-none"
-              />
+            {/* Center Transparent 3D Character: Glowing Silhouette Base + Full-Color Scroll Reveal */}
+            <div className="flex justify-center lg:col-span-6">
+              <div
+                data-gsap="context-character-stage"
+                className="relative w-full max-w-[460px] select-none"
+              >
+                {/* Layer 1: Pure Glowing Cyan-Rimmed Dark Silhouette (visible from the start) */}
+                <img
+                  src="/landing/context-agent.png"
+                  alt=""
+                  aria-hidden="true"
+                  data-gsap="context-silhouette"
+                  className="block w-full object-contain [filter:brightness(0)_drop-shadow(0_0_2px_rgba(0,210,210,0.9))_drop-shadow(0_0_22px_rgba(0,210,210,0.35))]"
+                />
+                {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
+                <img
+                  src="/landing/context-agent.png"
+                  alt="Especialista CRM operando en contexto"
+                  data-gsap="context-reveal-img"
+                  className="absolute inset-0 h-full w-full object-contain [filter:drop-shadow(0_24px_45px_rgba(0,0,0,0.75))]"
+                />
+              </div>
             </div>
 
-            {/* Right Stacked Floating Cards */}
-            <div
-              data-gsap="context-card-right"
-              className="mb-10 space-y-4 lg:col-span-3 lg:mb-16"
-            >
-              <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-4 backdrop-blur-md">
+            {/* Right Floating Cards Column */}
+            <div className="space-y-4 pb-8 lg:col-span-3 lg:pb-16">
+              <div
+                data-gsap="context-card-tr"
+                className="rounded-2xl border border-white/12 bg-white/[0.05] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-md"
+              >
                 <p className="text-center text-[11px] font-medium text-zinc-400">
                   Rendimiento comercial
                 </p>
@@ -737,7 +807,10 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-4 backdrop-blur-md">
+              <div
+                data-gsap="context-card-br"
+                className="rounded-2xl border border-white/12 bg-white/[0.05] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-md"
+              >
                 <p className="text-center text-[11px] font-medium text-zinc-400">
                   Reportes ejecutivos
                 </p>

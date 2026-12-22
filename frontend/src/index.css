@@ -80,3 +80,29 @@
 .coin-interactive:hover .coin-disc {
   animation: coin-spin-once 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+@keyframes logo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.logo-marquee-viewport:hover .animate-logo-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee {
+    animation: none;
+  }
+}

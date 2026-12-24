@@ -863,8 +863,11 @@ export function HomePage() {
         />
       </section>
 
-      {/* Seamless dark bridge between pure-black Context section and dark Workflow section */}
-      <div aria-hidden="true" className="relative z-10 -my-0.5 h-6 bg-[#050507] sm:h-8" />
+      {/* Smooth compact fade transition from pure-black Context section back into Workflow */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#050507] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:to-[#090A0F]"
+      />
 
       {/* 5, 6, 7, 8: Workflow Tabs, Testimonials Carousel, Pricing & FAQ */}
       <LandingWorkflowAndPricing isAuthenticated={isAuthenticated} dashboardPath={dashboardPath} />

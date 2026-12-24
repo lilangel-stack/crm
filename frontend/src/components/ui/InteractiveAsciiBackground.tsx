@@ -44,11 +44,15 @@ export function InteractiveAsciiBackground({
         isDarkTheme = true;
         return;
       }
-      isDarkTheme = canvas.closest("[data-landing-theme='dark']") !== null;
+      const root =
+        canvas.closest('[data-landing-theme]') ?? document.querySelector('[data-landing-theme]');
+      isDarkTheme = root?.getAttribute('data-landing-theme') === 'dark';
     };
 
     syncTheme();
-    const themeRoot = adaptiveTheme ? canvas.closest('[data-landing-theme]') : null;
+    const themeRoot = adaptiveTheme
+      ? (canvas.closest('[data-landing-theme]') ?? document.querySelector('[data-landing-theme]'))
+      : null;
     const themeObserver =
       themeRoot && typeof MutationObserver !== 'undefined'
         ? new MutationObserver(() => syncTheme())
@@ -137,6 +141,9 @@ export function InteractiveAsciiBackground({
 
     const render = (): void => {
       frameTick += 1;
+      if (adaptiveTheme && frameTick % 15 === 0) {
+        syncTheme();
+      }
       ctx.clearRect(0, 0, width, height);
 
       // Subtle glow under the live cursor
@@ -198,11 +205,11 @@ export function InteractiveAsciiBackground({
               ctx.fillStyle = `rgba(217, 119, 6, ${(0.08 + e * 0.7).toFixed(3)})`;
             }
           } else if (e > 0.65) {
-            ctx.fillStyle = `rgba(17, 19, 24, ${(0.32 + e * 0.35).toFixed(3)})`;
+            ctx.fillStyle = `rgba(5, 5, 7, ${(0.58 + e * 0.4).toFixed(3)})`;
           } else if (e > 0.3) {
-            ctx.fillStyle = `rgba(39, 39, 42, ${(0.18 + e * 0.32).toFixed(3)})`;
+            ctx.fillStyle = `rgba(17, 19, 24, ${(0.34 + e * 0.45).toFixed(3)})`;
           } else {
-            ctx.fillStyle = `rgba(82, 82, 91, ${(0.08 + e * 0.25).toFixed(3)})`;
+            ctx.fillStyle = `rgba(24, 24, 27, ${(0.14 + e * 0.35).toFixed(3)})`;
           }
 
           ctx.fillText(cell.char, cell.x, cell.y);
@@ -210,7 +217,7 @@ export function InteractiveAsciiBackground({
         } else {
           cell.energy = 0;
           if (cell.seed > 0.38) {
-            ctx.fillStyle = isDarkTheme ? 'rgba(255, 255, 255, 0.045)' : 'rgba(17, 19, 24, 0.08)';
+            ctx.fillStyle = isDarkTheme ? 'rgba(255, 255, 255, 0.045)' : 'rgba(17, 19, 24, 0.10)';
             ctx.fillText(
               DORMANT_CHARS[Math.floor(cell.seed * DORMANT_CHARS.length)] ?? '·',
               cell.x,

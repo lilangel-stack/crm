@@ -848,7 +848,7 @@ export function LandingWorkflowAndPricing({
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
           {/* Minimal Floating Billing Switcher Pill (matching top capsule aesthetic) */}
-          <div className="mb-8 flex justify-center sm:mb-10">
+          <div className="mb-4 flex justify-center sm:mb-6">
             <div className="inline-flex items-center rounded-full border border-zinc-200/80 bg-[#ECEEF2]/90 p-1.5 shadow-[0_10px_30px_rgba(17,19,24,0.06)] backdrop-blur-xl landing-dark:border-white/[0.12] landing-dark:bg-[#0b0b0e]/90 landing-dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
               <button
                 type="button"
@@ -884,17 +884,17 @@ export function LandingWorkflowAndPricing({
             </div>
           </div>
 
-          {/* Giant Bold "Precios" Typography Behind the Top of the Frosted Glass Cards */}
+          {/* Giant Bold "Precios" Typography Positioned Higher Behind the Top Edge of the Frosted Glass Cards */}
           <div className="relative z-0 text-center select-none">
-            <h2 className="font-display text-[clamp(4.75rem,16vw,14.5rem)] leading-[0.82] font-bold tracking-[-0.045em] text-[#111318] landing-dark:text-white">
+            <h2 className="font-display text-[clamp(4.75rem,16vw,14.5rem)] leading-[0.86] font-bold tracking-[-0.045em] text-[#111318] landing-dark:text-white">
               Precios
             </h2>
           </div>
 
-          {/* 3 Translucent Frosted-Glass Pricing Cards Overlapping the Giant "Precios" Text */}
+          {/* 3 Translucent Frosted-Glass Pricing Cards Overlapping Only the Bottom Edge of "Precios" */}
           <div
             data-gsap="pricing-grid"
-            className="relative z-10 -mt-10 grid grid-cols-1 gap-6 sm:-mt-16 lg:-mt-24 lg:grid-cols-3"
+            className="relative z-10 -mt-4 grid grid-cols-1 gap-6 sm:-mt-6 lg:-mt-9 lg:grid-cols-3"
           >
             {PRICING_TIERS.map((tier, idx) => {
               const price = billing === 'yearly' ? tier.yearly : tier.monthly;

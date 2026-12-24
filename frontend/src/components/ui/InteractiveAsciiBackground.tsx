@@ -13,9 +13,13 @@ interface AsciiCell {
 
 export interface InteractiveAsciiBackgroundProps {
   contained?: boolean;
+  adaptiveTheme?: boolean;
 }
 
-export function InteractiveAsciiBackground({ contained = false }: InteractiveAsciiBackgroundProps) {
+export function InteractiveAsciiBackground({
+  contained = false,
+  adaptiveTheme = false,
+}: InteractiveAsciiBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -33,6 +37,28 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
     let height = 0;
     const cells: AsciiCell[] = [];
     const pointer = { x: -9999, y: -9999, active: false };
+    let isDarkTheme = true;
+
+    const syncTheme = (): void => {
+      if (!adaptiveTheme) {
+        isDarkTheme = true;
+        return;
+      }
+      isDarkTheme = canvas.closest("[data-landing-theme='dark']") !== null;
+    };
+
+    syncTheme();
+    const themeRoot = adaptiveTheme ? canvas.closest('[data-landing-theme]') : null;
+    const themeObserver =
+      themeRoot && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => syncTheme())
+        : null;
+    if (themeObserver && themeRoot) {
+      themeObserver.observe(themeRoot, {
+        attributes: true,
+        attributeFilter: ['data-landing-theme'],
+      });
+    }
 
     const CELL_W = 15;
     const CELL_H = 18;
@@ -113,7 +139,7 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
       frameTick += 1;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle warm glow under the live cursor
+      // Subtle glow under the live cursor
       if (pointer.active && !prefersReducedMotion) {
         const glow = ctx.createRadialGradient(
           pointer.x,
@@ -123,9 +149,15 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
           pointer.y,
           RADIUS * 1.15,
         );
-        glow.addColorStop(0, 'rgba(249, 115, 22, 0.11)');
-        glow.addColorStop(0.55, 'rgba(234, 88, 12, 0.04)');
-        glow.addColorStop(1, 'rgba(8, 8, 10, 0)');
+        if (isDarkTheme) {
+          glow.addColorStop(0, 'rgba(249, 115, 22, 0.11)');
+          glow.addColorStop(0.55, 'rgba(234, 88, 12, 0.04)');
+          glow.addColorStop(1, 'rgba(8, 8, 10, 0)');
+        } else {
+          glow.addColorStop(0, 'rgba(17, 19, 24, 0.06)');
+          glow.addColorStop(0.55, 'rgba(17, 19, 24, 0.02)');
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, width, height);
       }
@@ -157,12 +189,20 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
           }
 
           const e = cell.energy;
-          if (e > 0.65) {
-            ctx.fillStyle = `rgba(254, 215, 170, ${(0.45 + e * 0.5).toFixed(3)})`;
+          if (isDarkTheme) {
+            if (e > 0.65) {
+              ctx.fillStyle = `rgba(254, 215, 170, ${(0.45 + e * 0.5).toFixed(3)})`;
+            } else if (e > 0.3) {
+              ctx.fillStyle = `rgba(251, 146, 60, ${(0.25 + e * 0.65).toFixed(3)})`;
+            } else {
+              ctx.fillStyle = `rgba(217, 119, 6, ${(0.08 + e * 0.7).toFixed(3)})`;
+            }
+          } else if (e > 0.65) {
+            ctx.fillStyle = `rgba(17, 19, 24, ${(0.32 + e * 0.35).toFixed(3)})`;
           } else if (e > 0.3) {
-            ctx.fillStyle = `rgba(251, 146, 60, ${(0.25 + e * 0.65).toFixed(3)})`;
+            ctx.fillStyle = `rgba(39, 39, 42, ${(0.18 + e * 0.32).toFixed(3)})`;
           } else {
-            ctx.fillStyle = `rgba(217, 119, 6, ${(0.08 + e * 0.7).toFixed(3)})`;
+            ctx.fillStyle = `rgba(82, 82, 91, ${(0.08 + e * 0.25).toFixed(3)})`;
           }
 
           ctx.fillText(cell.char, cell.x, cell.y);
@@ -170,7 +210,7 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
         } else {
           cell.energy = 0;
           if (cell.seed > 0.38) {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+            ctx.fillStyle = isDarkTheme ? 'rgba(255, 255, 255, 0.045)' : 'rgba(17, 19, 24, 0.08)';
             ctx.fillText(
               DORMANT_CHARS[Math.floor(cell.seed * DORMANT_CHARS.length)] ?? '·',
               cell.x,
@@ -188,11 +228,12 @@ export function InteractiveAsciiBackground({ contained = false }: InteractiveAsc
     return () => {
       window.cancelAnimationFrame(animationFrameId);
       resizeObserver?.disconnect();
+      themeObserver?.disconnect();
       window.removeEventListener('resize', rebuildGrid);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [contained]);
+  }, [contained, adaptiveTheme]);
 
   return (
     <canvas

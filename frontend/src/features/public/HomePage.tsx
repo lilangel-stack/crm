@@ -666,39 +666,39 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Smooth compact fade transition from Portals into pure-black Context section */}
+      {/* Smooth compact divider between Portals and Context section */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#050507] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#050507]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:via-[#07070A] landing-dark:to-[#050507]"
       />
 
-      {/* 4. Dramatic Dark Contrast Band — "Trabaja en contexto" Silhouette-to-Reveal Choreography */}
+      {/* 4. Interactive Context Band — "Trabaja en contexto" Silhouette-to-Reveal Choreography */}
       <section
         id="contexto"
         data-gsap="context-band"
-        className="relative flex flex-col overflow-hidden bg-[#050507] pt-14 pb-0 text-white lg:h-[calc(100vh-72px)] lg:min-h-[620px] lg:pt-8 xl:pt-12"
+        className="relative flex flex-col overflow-hidden bg-white pt-14 pb-0 text-[#111318] transition-colors duration-300 lg:h-[calc(100vh-72px)] lg:min-h-[620px] lg:pt-8 xl:pt-12 landing-dark:bg-[#050507] landing-dark:text-white"
       >
-        {/* Dynamic Ambient Spotlight behind character (pure white studio glow) */}
+        {/* Dynamic Ambient Spotlight behind character */}
         <div
           aria-hidden="true"
           data-gsap="context-aura"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_52%_at_50%_70%,rgba(255,255,255,0.16),rgba(255,255,255,0.05)_44%,transparent_74%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_52%_at_50%_70%,rgba(17,19,24,0.08),rgba(17,19,24,0.025)_44%,transparent_74%)] landing-dark:bg-[radial-gradient(ellipse_48%_52%_at_50%_70%,rgba(255,255,255,0.16),rgba(255,255,255,0.05)_44%,transparent_74%)]"
         />
 
         <div className="relative mx-auto flex h-full min-h-0 w-full max-w-[1480px] flex-1 flex-col px-4 sm:px-6 lg:px-10">
           {/* Header Block (fixed height, never overlapped by character stage) */}
           <div data-gsap="reveal-up" className="relative z-20 mx-auto max-w-2xl shrink-0 text-center">
-            <h2 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl xl:text-6xl">
+            <h2 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl xl:text-6xl landing-dark:text-white">
               Trabaja en contexto
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-[15px] landing-dark:text-zinc-400">
               CRM Ventas centraliza tus datos comerciales, tareas y auditoría para que cada equipo
               tome decisiones con confianza y precisión.
             </p>
             <div className="mt-5">
               <Link
                 to={ctaDestination}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-[#111318] transition-all hover:scale-[1.02] hover:bg-zinc-200 xl:h-11 xl:px-7"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[#111318] px-6 text-sm font-medium text-white transition-all hover:scale-[1.02] hover:bg-zinc-800 xl:h-11 xl:px-7 landing-dark:bg-white landing-dark:text-[#111318] landing-dark:hover:bg-zinc-200"
               >
                 {isAuthenticated ? 'Ir al Dashboard' : 'Empezar ahora'}
                 <span aria-hidden="true">→</span>
@@ -712,9 +712,9 @@ export function HomePage() {
             <div className="space-y-4 pb-8 lg:self-center lg:pb-4 xl:space-y-5">
               <div
                 data-gsap="context-card-tl"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-6"
+                className="rounded-3xl border border-zinc-200/80 bg-zinc-50/90 p-5 shadow-[0_18px_45px_rgba(17,19,24,0.07)] backdrop-blur-md xl:p-6 landing-dark:border-white/14 landing-dark:bg-white/[0.06] landing-dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
               >
-                <p className="text-center text-sm font-semibold text-zinc-100">
+                <p className="text-center text-sm font-semibold text-[#111318] landing-dark:text-zinc-100">
                   Módulos integrados
                 </p>
                 <div className="mt-4 flex items-center justify-center gap-2.5 xl:mt-5 xl:gap-3">
@@ -722,7 +722,10 @@ export function HomePage() {
                     { label: 'CLI', bg: 'bg-[#00D2D2] text-[#111318]' },
                     { label: 'VTA', bg: 'bg-[#0073EA] text-white' },
                     { label: 'TSK', bg: 'bg-[#FFD100] text-[#111318]' },
-                    { label: '+11', bg: 'bg-white text-[#111318]' },
+                    {
+                      label: '+11',
+                      bg: 'bg-[#111318] text-white landing-dark:bg-white landing-dark:text-[#111318]',
+                    },
                   ].map((badge) => (
                     <span
                       key={badge.label}
@@ -732,19 +735,19 @@ export function HomePage() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-3.5 text-center text-xs text-zinc-400">
+                <p className="mt-3.5 text-center text-xs text-zinc-500 landing-dark:text-zinc-400">
                   Clientes, Ventas, Tareas y Auditoría
                 </p>
               </div>
 
               <div
                 data-gsap="context-card-bl"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-6"
+                className="rounded-3xl border border-zinc-200/80 bg-zinc-50/90 p-5 shadow-[0_18px_45px_rgba(17,19,24,0.07)] backdrop-blur-md xl:p-6 landing-dark:border-white/14 landing-dark:bg-white/[0.06] landing-dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-200">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#111318] landing-dark:text-zinc-200">
                   <span>Flujo en tiempo real</span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 text-emerald-600 landing-dark:text-emerald-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500 landing-dark:bg-emerald-400" />
                     Activo
                   </span>
                 </div>
@@ -756,7 +759,7 @@ export function HomePage() {
                   ].map((step) => (
                     <div
                       key={step.label}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-zinc-200"
+                      className="flex items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-zinc-700 landing-dark:border-white/[0.08] landing-dark:bg-white/[0.04] landing-dark:text-zinc-200"
                     >
                       <span className={`h-2 w-2 shrink-0 rounded-full ${step.dot}`} />
                       <span className="truncate">{step.label}</span>
@@ -772,20 +775,20 @@ export function HomePage() {
                 data-gsap="context-character-stage"
                 className="relative flex h-full max-h-full w-full items-end justify-center select-none [mask-image:linear-gradient(to_bottom,black_0%,black_74%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_74%,transparent_98%)]"
               >
-                {/* Layer 1: Pure White-Rimmed Dark Silhouette (visible from the start) */}
+                {/* Layer 1: Dark Silhouette (soft shadow on white, white-rimmed glow on dark) */}
                 <img
                   src="/landing/context-agent.png"
                   alt=""
                   aria-hidden="true"
                   data-gsap="context-silhouette"
-                  className="block h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
+                  className="block h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:brightness(0)_drop-shadow(0_10px_24px_rgba(17,19,24,0.18))] landing-dark:[filter:brightness(0)_drop-shadow(0_0_2px_rgba(255,255,255,0.95))_drop-shadow(0_0_24px_rgba(255,255,255,0.34))]"
                 />
                 {/* Layer 2: Full-Color Transparent PNG Revealed Progressively on Scroll */}
                 <img
                   src="/landing/context-agent.png"
                   alt="Especialista CRM operando en contexto"
                   data-gsap="context-reveal-img"
-                  className="pointer-events-none absolute inset-0 mx-auto h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:drop-shadow(0_24px_45px_rgba(0,0,0,0.75))]"
+                  className="pointer-events-none absolute inset-0 mx-auto h-full max-h-full w-auto max-w-full object-contain object-bottom [filter:drop-shadow(0_18px_32px_rgba(17,19,24,0.16))] landing-dark:[filter:drop-shadow(0_24px_45px_rgba(0,0,0,0.75))]"
                 />
               </div>
             </div>
@@ -794,12 +797,12 @@ export function HomePage() {
             <div className="space-y-4 pb-8 lg:self-center lg:pb-4 xl:space-y-5">
               <div
                 data-gsap="context-card-tr"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-5"
+                className="rounded-3xl border border-zinc-200/80 bg-zinc-50/90 p-4 shadow-[0_18px_45px_rgba(17,19,24,0.07)] backdrop-blur-md xl:p-5 landing-dark:border-white/14 landing-dark:bg-white/[0.06] landing-dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
               >
-                <p className="text-center text-xs font-semibold text-zinc-300">
+                <p className="text-center text-xs font-semibold text-zinc-700 landing-dark:text-zinc-300">
                   Rendimiento comercial
                 </p>
-                <div className="mt-3 rounded-2xl bg-white p-4 text-[#111318] xl:p-5">
+                <div className="mt-3 rounded-2xl border border-zinc-100 bg-white p-4 text-[#111318] shadow-xs xl:p-5 landing-dark:border-transparent landing-dark:shadow-none">
                   <p className="text-xs font-medium text-zinc-500">Tasa de conversión</p>
                   <div className="mt-1.5 flex items-end justify-between gap-3">
                     <div>
@@ -831,12 +834,12 @@ export function HomePage() {
 
               <div
                 data-gsap="context-card-br"
-                className="rounded-3xl border border-white/14 bg-white/[0.06] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md xl:p-5"
+                className="rounded-3xl border border-zinc-200/80 bg-zinc-50/90 p-4 shadow-[0_18px_45px_rgba(17,19,24,0.07)] backdrop-blur-md xl:p-5 landing-dark:border-white/14 landing-dark:bg-white/[0.06] landing-dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
               >
-                <p className="text-center text-xs font-semibold text-zinc-300">
+                <p className="text-center text-xs font-semibold text-zinc-700 landing-dark:text-zinc-300">
                   Reportes ejecutivos
                 </p>
-                <div className="mt-3 rounded-2xl bg-white p-4 text-[#111318] xl:p-5">
+                <div className="mt-3 rounded-2xl border border-zinc-100 bg-white p-4 text-[#111318] shadow-xs xl:p-5 landing-dark:border-transparent landing-dark:shadow-none">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <p className="font-display text-2xl font-bold tabular-nums">$54K</p>
@@ -859,14 +862,14 @@ export function HomePage() {
         {/* Seamless bottom fade to eliminate any sharp bottom cut */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-white via-white/80 to-transparent landing-dark:from-[#050507] landing-dark:via-[#050507]/80 landing-dark:to-transparent"
         />
       </section>
 
-      {/* Smooth compact fade transition from pure-black Context section back into Workflow */}
+      {/* Smooth compact divider between Context section and Workflow */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#050507] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:via-[#07070A] landing-dark:to-[#090A0F]"
       />
 
       {/* 5, 6, 7, 8: Workflow Tabs, Testimonials Carousel, Pricing & FAQ */}

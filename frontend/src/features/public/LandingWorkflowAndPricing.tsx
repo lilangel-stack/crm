@@ -293,7 +293,7 @@ function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
     <span
       ref={spanRef}
       data-gsap="price-counter"
-      className="font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-white tabular-nums sm:text-[50px]"
+      className="font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-[#111318] tabular-nums sm:text-[50px] landing-dark:text-white"
     >
       $0
     </span>
@@ -822,49 +822,49 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* Smooth compact fade transition from Testimonials into Pitch-Black Frosted Glass Pricing */}
+      {/* Smooth compact divider between Testimonials and Pricing */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#050507] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#050507]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:via-[#07070A] landing-dark:to-[#050507]"
       />
 
-      {/* 7. Pricing / Planes Section — Frosted Glass Cards over Giant White "Precios" Typography */}
+      {/* 7. Pricing / Planes Section — Frosted Glass Cards over Giant "Precios" Typography */}
       <section
         id="planes"
-        className="relative overflow-hidden bg-[#050507] py-20 text-zinc-100 sm:py-28"
+        className="relative overflow-hidden bg-white py-20 text-[#111318] transition-colors duration-300 sm:py-28 landing-dark:bg-[#050507] landing-dark:text-zinc-100"
       >
-        {/* Subtle interactive mouse-reactive ASCII background */}
-        <InteractiveAsciiBackground contained />
+        {/* Subtle interactive mouse-reactive ASCII background (adapts to light & dark theme) */}
+        <InteractiveAsciiBackground contained adaptiveTheme />
 
         {/* Soft top & bottom edge fades */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-[#050507] via-[#050507]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-white via-white/80 to-transparent landing-dark:from-[#050507] landing-dark:via-[#050507]/80 landing-dark:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-white via-white/80 to-transparent landing-dark:from-[#050507] landing-dark:via-[#050507]/80 landing-dark:to-transparent"
         />
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
           {/* Minimal Floating Billing Switcher Pill (matching top capsule aesthetic) */}
           <div className="mb-8 flex justify-center sm:mb-10">
-            <div className="inline-flex items-center rounded-full border border-white/[0.12] bg-[#0b0b0e]/90 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+            <div className="inline-flex items-center rounded-full border border-zinc-200/80 bg-[#ECEEF2]/90 p-1.5 shadow-[0_10px_30px_rgba(17,19,24,0.06)] backdrop-blur-xl landing-dark:border-white/[0.12] landing-dark:bg-[#0b0b0e]/90 landing-dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
               <button
                 type="button"
                 onClick={() => setBilling('yearly')}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                   billing === 'yearly'
-                    ? 'bg-white text-[#050507] shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#111318] text-white shadow-sm landing-dark:bg-white landing-dark:text-[#050507]'
+                    : 'text-zinc-500 hover:text-[#111318] landing-dark:text-zinc-400 landing-dark:hover:text-white'
                 }`}
               >
                 <span>Anual</span>
                 <span
                   className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                     billing === 'yearly'
-                      ? 'bg-[#050507] text-white'
-                      : 'bg-white/[0.08] text-zinc-200'
+                      ? 'bg-white text-[#111318] landing-dark:bg-[#050507] landing-dark:text-white'
+                      : 'bg-zinc-300/75 text-[#111318] landing-dark:bg-white/[0.08] landing-dark:text-zinc-200'
                   }`}
                 >
                   -33%
@@ -875,8 +875,8 @@ export function LandingWorkflowAndPricing({
                 onClick={() => setBilling('monthly')}
                 className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                   billing === 'monthly'
-                    ? 'bg-white text-[#050507] shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#111318] text-white shadow-sm landing-dark:bg-white landing-dark:text-[#050507]'
+                    : 'text-zinc-500 hover:text-[#111318] landing-dark:text-zinc-400 landing-dark:hover:text-white'
                 }`}
               >
                 Mensual
@@ -884,9 +884,9 @@ export function LandingWorkflowAndPricing({
             </div>
           </div>
 
-          {/* Giant Bold Pure-White "Precios" Typography Behind the Top of the Frosted Glass Cards */}
+          {/* Giant Bold "Precios" Typography Behind the Top of the Frosted Glass Cards */}
           <div className="relative z-0 text-center select-none">
-            <h2 className="font-display text-[clamp(4.75rem,16vw,14.5rem)] leading-[0.82] font-bold tracking-[-0.045em] text-white">
+            <h2 className="font-display text-[clamp(4.75rem,16vw,14.5rem)] leading-[0.82] font-bold tracking-[-0.045em] text-[#111318] landing-dark:text-white">
               Precios
             </h2>
           </div>
@@ -902,30 +902,32 @@ export function LandingWorkflowAndPricing({
                 <article
                   key={tier.name}
                   data-gsap="pricing-card"
-                  className={`font-card group relative flex min-h-[530px] flex-col justify-between overflow-hidden rounded-[26px] border p-8 shadow-[0_28px_85px_rgba(0,0,0,0.85)] backdrop-blur-[30px] transition-all duration-300 hover:-translate-y-1.5 ${
+                  className={`font-card group relative flex min-h-[530px] flex-col justify-between overflow-hidden rounded-[26px] border p-8 backdrop-blur-[30px] transition-all duration-300 hover:-translate-y-1.5 ${
                     tier.popular
-                      ? 'border-white/[0.18] bg-[#0a0a0d]/52 hover:border-white/30'
-                      : 'border-white/[0.11] bg-[#09090c]/58 hover:border-white/22'
+                      ? 'border-zinc-900/15 bg-white/62 shadow-[0_24px_70px_rgba(17,19,24,0.12)] hover:border-zinc-900/28 landing-dark:border-white/[0.18] landing-dark:bg-[#0a0a0d]/52 landing-dark:shadow-[0_28px_85px_rgba(0,0,0,0.85)] landing-dark:hover:border-white/30'
+                      : 'border-zinc-200/90 bg-white/68 shadow-[0_20px_55px_rgba(17,19,24,0.08)] hover:border-zinc-300 landing-dark:border-white/[0.11] landing-dark:bg-[#09090c]/58 landing-dark:shadow-[0_28px_85px_rgba(0,0,0,0.85)] landing-dark:hover:border-white/22'
                   }`}
                 >
                   {/* Top subtle specular highlight rim */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zinc-900/15 to-transparent landing-dark:via-white/30"
                   />
 
                   <div>
-                    <p className="text-[13.5px] font-medium text-zinc-300">{tier.name}</p>
+                    <p className="text-[13.5px] font-medium text-zinc-600 landing-dark:text-zinc-300">
+                      {tier.name}
+                    </p>
 
                     <div className="mt-5 flex items-baseline gap-1">
                       {price === 0 ? (
-                        <span className="bg-gradient-to-r from-white via-white to-zinc-500 bg-clip-text font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-transparent sm:text-[50px]">
+                        <span className="bg-gradient-to-r from-[#111318] via-[#111318] to-zinc-500 bg-clip-text font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-transparent sm:text-[50px] landing-dark:from-white landing-dark:via-white landing-dark:to-zinc-500">
                           Gratis
                         </span>
                       ) : (
                         <>
                           <AnimatedPriceValue value={price} delay={idx * 0.2} />
-                          <span className="font-display text-[34px] leading-none font-medium tracking-[-0.02em] text-zinc-500 sm:text-[38px]">
+                          <span className="font-display text-[34px] leading-none font-medium tracking-[-0.02em] text-zinc-400 sm:text-[38px] landing-dark:text-zinc-500">
                             /m
                           </span>
                         </>
@@ -933,13 +935,13 @@ export function LandingWorkflowAndPricing({
                     </div>
 
                     {/* Full-bleed subtle horizontal divider */}
-                    <div className="-mx-8 my-8 h-px bg-white/[0.08]" />
+                    <div className="-mx-8 my-8 h-px bg-zinc-200/80 landing-dark:bg-white/[0.08]" />
 
-                    <ul className="space-y-4.5 text-[13.5px] leading-snug text-zinc-400">
+                    <ul className="space-y-4.5 text-[13.5px] leading-snug text-zinc-600 landing-dark:text-zinc-400">
                       {tier.features.map((feat) => (
                         <li key={feat} className="flex items-center gap-3.5">
                           <span
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-[11px] font-semibold text-zinc-100"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100/90 text-[11px] font-semibold text-[#111318] landing-dark:border-white/[0.12] landing-dark:bg-white/[0.07] landing-dark:text-zinc-100"
                             aria-hidden="true"
                           >
                             ✓
@@ -955,8 +957,8 @@ export function LandingWorkflowAndPricing({
                       to={ctaDestination}
                       className={`inline-flex h-12 w-full items-center justify-center rounded-full text-[13.5px] font-semibold transition-all duration-200 ${
                         tier.popular
-                          ? 'bg-white text-[#050507] shadow-[0_10px_30px_rgba(255,255,255,0.18)] hover:bg-zinc-200'
-                          : 'border border-white/[0.12] bg-black/75 text-zinc-100 hover:border-white/30 hover:bg-white hover:text-[#050507]'
+                          ? 'bg-[#111318] text-white shadow-[0_10px_28px_rgba(17,19,24,0.2)] hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#050507] landing-dark:shadow-[0_10px_30px_rgba(255,255,255,0.18)] landing-dark:hover:bg-zinc-200'
+                          : 'border border-zinc-300 bg-white/80 text-[#111318] hover:border-[#111318] hover:bg-[#111318] hover:text-white landing-dark:border-white/[0.12] landing-dark:bg-black/75 landing-dark:text-zinc-100 landing-dark:hover:border-white/30 landing-dark:hover:bg-white landing-dark:hover:text-[#050507]'
                       }`}
                     >
                       {tier.cta}
@@ -969,10 +971,10 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* Smooth compact fade transition from Pitch-Black Pricing into FAQ */}
+      {/* Smooth compact divider between Pricing and FAQ */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#050507] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:via-[#07070A] landing-dark:to-[#090A0F]"
       />
 
       {/* 8. Frequently Asked Questions Accordion */}

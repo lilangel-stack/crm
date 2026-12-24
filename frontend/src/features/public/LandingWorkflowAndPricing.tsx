@@ -142,59 +142,45 @@ const TESTIMONIAL_CARDS = [
 
 const PRICING_TIERS = [
   {
-    name: 'Básico',
-    description: 'Gestiona los clientes, contactos y oportunidades esenciales de tu equipo.',
-    monthly: 18,
-    yearly: 12,
-    cta: 'Empezar gratis',
+    name: 'Plan Gratis',
+    monthly: 0,
+    yearly: 0,
+    cta: 'Empezar ahora',
     popular: false,
     features: [
-      '1 espacio de trabajo comercial',
-      'Panel de pipeline y clientes',
-      'Hasta 1,000 contactos activos',
-      'Tareas y actividades básicas',
+      'Hasta 1,000 contactos y clientes',
+      'Pipeline comercial y etapas básicas',
+      'Tareas y seguimiento diario',
+      'Soporte por correo electrónico',
+      'Seguridad básica por cuenta',
     ],
   },
   {
-    name: 'Estándar',
-    description: 'Automatiza procesos comerciales y organiza equipos de ventas.',
+    name: 'Plan Estándar',
     monthly: 25,
     yearly: 17,
-    cta: 'Empezar gratis',
-    popular: false,
-    features: [
-      'Portales para Administrador y Empleado',
-      'Asignación aislada de cartera',
-      'Hasta 10,000 contactos activos',
-      'Reportes de conversión en tiempo real',
-    ],
-  },
-  {
-    name: 'Pro',
-    description: 'Para equipos en crecimiento que escalan con portales y auditoría.',
-    monthly: 41,
-    yearly: 28,
-    cta: 'Empezar gratis',
+    cta: 'Empezar ahora',
     popular: true,
     features: [
-      'Los 3 portales: Admin, Empleado y Cliente',
-      'Matriz granular de roles y permisos (RBAC)',
-      'Auditoría inmutable de operaciones',
-      'Notificaciones en tiempo real y KPIs',
+      'Clientes y oportunidades ilimitadas',
+      'Portales Admin, Empleado y Cliente',
+      'Exportación de reportes y KPIs',
+      'Matriz de roles y permisos (RBAC)',
+      'Soporte prioritario por correo',
     ],
   },
   {
-    name: 'Enterprise',
-    description: 'Arquitectura a medida para organizaciones con cumplimiento avanzado.',
-    monthly: null,
-    yearly: null,
-    cta: 'Contactar ventas',
+    name: 'Plan Pro',
+    monthly: 41,
+    yearly: 28,
+    cta: 'Empezar ahora',
     popular: false,
     features: [
-      'Onboarding y migración asistida',
-      'Soporte prioritario dedicado 24/7',
-      'Contactos y oportunidades ilimitadas',
-      'Controles de seguridad personalizados',
+      'Todo lo incluido en Estándar',
+      'Auditoría inmutable en tiempo real',
+      'Analítica ejecutiva avanzada',
+      'Soporte dedicado 24/7',
+      'Controles anti-IDOR y cumplimiento',
     ],
   },
 ];
@@ -307,7 +293,7 @@ function AnimatedPriceValue({ value, delay = 0 }: AnimatedPriceValueProps) {
     <span
       ref={spanRef}
       data-gsap="price-counter"
-      className="font-display text-[42px] leading-none font-bold tracking-tight text-white tabular-nums"
+      className="font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-white tabular-nums sm:text-[50px]"
     >
       $0
     </span>
@@ -809,92 +795,40 @@ export function LandingWorkflowAndPricing({
         </div>
       </section>
 
-      {/* Smooth compact fade transition from Testimonials into full-bleed Obsidian Pricing */}
+      {/* Smooth compact fade transition from Testimonials into Pitch-Black Frosted Glass Pricing */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#08080a] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-white to-[#050507] transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#050507]"
       />
 
-      {/* 7. Pricing / Planes Section — Full-bleed Obsidian with Live Mouse-Interactive ASCII Background */}
+      {/* 7. Pricing / Planes Section — Frosted Glass Cards over Giant White "Precios" Typography */}
       <section
         id="planes"
-        className="relative overflow-hidden bg-[#08080a] py-20 text-zinc-100 sm:py-28"
+        className="relative overflow-hidden bg-[#050507] py-20 text-zinc-100 sm:py-28"
       >
-        {/* Interactive mouse-reactive ASCII matrix background (same engine as Login / Register) */}
+        {/* Subtle interactive mouse-reactive ASCII background */}
         <InteractiveAsciiBackground contained />
 
-        {/* Soft top & bottom edge fades so ASCII dots and radial glow never form a sharp horizontal border */}
+        {/* Soft top & bottom edge fades */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-[#08080a] via-[#08080a]/75 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/75"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-gradient-to-b from-[#050507] via-[#050507]/80 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#08080a] via-[#08080a]/75 to-transparent landing-dark:from-[#090A0F] landing-dark:via-[#090A0F]/75"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent"
         />
 
-        {/* Subtle ambient monochrome glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_18%,rgba(255,255,255,0.06),transparent_70%)]"
-        />
-
-        {/* Subtle decorative halftone fluted column on the right edge (AuthLayout homage) */}
-        <svg
-          viewBox="0 0 180 520"
-          fill="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 z-0 hidden h-full w-48 opacity-25 lg:block"
-          preserveAspectRatio="xMaxYMid slice"
-        >
-          <defs>
-            <pattern id="pricing-halftone" width="6" height="6" patternUnits="userSpaceOnUse">
-              <circle cx="1.8" cy="1.8" r="1.1" fill="#d4d4d8" />
-            </pattern>
-          </defs>
-          <path d="M36 24 H156 L144 48 H138 L132 74 H60 L54 48 H48 Z" fill="url(#pricing-halftone)" opacity="0.7" />
-          <rect x="64" y="84" width="14" height="410" fill="url(#pricing-halftone)" opacity="0.85" />
-          <rect x="86" y="84" width="10" height="410" fill="url(#pricing-halftone)" opacity="0.5" />
-          <rect x="104" y="84" width="8" height="410" fill="url(#pricing-halftone)" opacity="0.28" />
-          <path d="M54 498 H142 L154 518 H42 Z" fill="url(#pricing-halftone)" opacity="0.65" />
-        </svg>
-
-        <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          {/* Top Header Bar matching AuthLayout header details */}
-          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.10] bg-[#0e0e10]/85 px-3.5 py-1.5 backdrop-blur-sm">
-                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="h-4 w-4 text-white">
-                  <circle cx="18" cy="18" r="14" stroke="currentColor" strokeWidth="2.8" />
-                  <path
-                    d="M8.5 24.5C13.5 18 20.5 13 28.5 11.5"
-                    stroke="currentColor"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-zinc-300 uppercase">
-                  CRM Ventas · Arquitectura & Planes
-                </span>
-              </div>
-
-              <h2 className="mt-5 font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-                Planes diseñados para crecer contigo
-              </h2>
-              <p className="mt-3 max-w-xl font-card text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
-                Control total de clientes, ventas y operaciones en un entorno minimalista y seguro
-                con facturación transparente por usuario.
-              </p>
-            </div>
-
-            {/* Obsidian Segmented Billing Switcher */}
-            <div className="inline-flex items-center rounded-full border border-white/[0.10] bg-[#0e0e10]/90 p-1.5 backdrop-blur-md">
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+          {/* Minimal Floating Billing Switcher Pill (matching top capsule aesthetic) */}
+          <div className="mb-8 flex justify-center sm:mb-10">
+            <div className="inline-flex items-center rounded-full border border-white/[0.12] bg-[#0b0b0e]/90 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
               <button
                 type="button"
                 onClick={() => setBilling('yearly')}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                   billing === 'yearly'
-                    ? 'bg-white text-[#08080a] shadow-sm'
+                    ? 'bg-white text-[#050507] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -902,7 +836,7 @@ export function LandingWorkflowAndPricing({
                 <span
                   className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                     billing === 'yearly'
-                      ? 'bg-[#08080a] text-white'
+                      ? 'bg-[#050507] text-white'
                       : 'bg-white/[0.08] text-zinc-200'
                   }`}
                 >
@@ -912,9 +846,9 @@ export function LandingWorkflowAndPricing({
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                   billing === 'monthly'
-                    ? 'bg-white text-[#08080a] shadow-sm'
+                    ? 'bg-white text-[#050507] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -923,102 +857,62 @@ export function LandingWorkflowAndPricing({
             </div>
           </div>
 
-          {/* 4 Obsidian Architectural Bento Cards */}
+          {/* Giant Bold Pure-White "Precios" Typography Behind the Top of the Frosted Glass Cards */}
+          <div className="relative z-0 text-center select-none">
+            <h2 className="font-display text-[clamp(4.75rem,16vw,14.5rem)] leading-[0.82] font-bold tracking-[-0.045em] text-white">
+              Precios
+            </h2>
+          </div>
+
+          {/* 3 Translucent Frosted-Glass Pricing Cards Overlapping the Giant "Precios" Text */}
           <div
             data-gsap="pricing-grid"
-            className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
+            className="relative z-10 -mt-10 grid grid-cols-1 gap-6 sm:-mt-16 lg:-mt-24 lg:grid-cols-3"
           >
             {PRICING_TIERS.map((tier, idx) => {
               const price = billing === 'yearly' ? tier.yearly : tier.monthly;
               return (
-                <div
+                <article
                   key={tier.name}
                   data-gsap="pricing-card"
-                  className={`font-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 ${
+                  className={`font-card group relative flex min-h-[530px] flex-col justify-between overflow-hidden rounded-[26px] border p-8 shadow-[0_28px_85px_rgba(0,0,0,0.85)] backdrop-blur-[30px] transition-all duration-300 hover:-translate-y-1.5 ${
                     tier.popular
-                      ? 'border-white/35 bg-[#121216]/90 shadow-[0_24px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.08)]'
-                      : 'border-white/[0.09] bg-[#0e0e10]/85 hover:border-white/22 hover:bg-[#131317]/90'
+                      ? 'border-white/[0.18] bg-[#0a0a0d]/52 hover:border-white/30'
+                      : 'border-white/[0.11] bg-[#09090c]/58 hover:border-white/22'
                   }`}
                 >
-                  {/* Top subtle studio sheen for Popular Pro card */}
-                  {tier.popular && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.14),transparent_72%)]"
-                    />
-                  )}
+                  {/* Top subtle specular highlight rim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                  />
 
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
-                        0{idx + 1} · Plan
-                      </span>
-                      {tier.popular && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.08em] text-[#08080a] uppercase">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#08080a]" />
-                          Más Popular
+                  <div>
+                    <p className="text-[13.5px] font-medium text-zinc-300">{tier.name}</p>
+
+                    <div className="mt-5 flex items-baseline gap-1">
+                      {price === 0 ? (
+                        <span className="bg-gradient-to-r from-white via-white to-zinc-500 bg-clip-text font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-transparent sm:text-[50px]">
+                          Gratis
                         </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-3.5 font-display text-2xl font-semibold tracking-[-0.025em] text-white">
-                      {tier.name}
-                    </h3>
-                    <p className="mt-2 min-h-[46px] text-[13px] leading-[1.6] text-zinc-400">
-                      {tier.description}
-                    </p>
-
-                    <div className="mt-6 flex items-baseline gap-2.5">
-                      {price !== null ? (
+                      ) : (
                         <>
-                          {billing === 'yearly' && tier.monthly && (
-                            <span className="text-lg font-medium text-zinc-600 line-through tabular-nums">
-                              ${tier.monthly}
-                            </span>
-                          )}
                           <AnimatedPriceValue value={price} delay={idx * 0.2} />
-                          <span className="font-mono text-[10.5px] leading-tight text-zinc-500 uppercase">
-                            usr /<br />
-                            mes
+                          <span className="font-display text-[34px] leading-none font-medium tracking-[-0.02em] text-zinc-500 sm:text-[38px]">
+                            /m
                           </span>
                         </>
-                      ) : (
-                        <p className="py-2 text-sm font-medium text-zinc-200">
-                          Precio a medida para tu organización
-                        </p>
                       )}
                     </div>
 
-                    <Link
-                      to={ctaDestination}
-                      className={`mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[13.5px] font-semibold transition-all duration-200 ${
-                        tier.popular
-                          ? 'bg-white text-[#08080a] shadow-[0_8px_24px_rgba(255,255,255,0.16)] hover:bg-zinc-200'
-                          : 'border border-white/[0.14] bg-white/[0.04] text-zinc-100 hover:border-white/35 hover:bg-white hover:text-[#08080a]'
-                      }`}
-                    >
-                      <span>{tier.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                    {/* Full-bleed subtle horizontal divider */}
+                    <div className="-mx-8 my-8 h-px bg-white/[0.08]" />
 
-                    {/* Hairline divider matching Login/Register */}
-                    <div className="my-6 flex items-center gap-2.5">
-                      <div className="h-px flex-1 bg-white/[0.08]" />
-                      <span className="font-mono text-[9.5px] tracking-[0.14em] text-zinc-600 uppercase">
-                        Incluye
-                      </span>
-                      <div className="h-px flex-1 bg-white/[0.08]" />
-                    </div>
-
-                    <ul className="space-y-3 text-[13px] leading-snug text-zinc-300">
+                    <ul className="space-y-4.5 text-[13.5px] leading-snug text-zinc-400">
                       {tier.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5">
+                        <li key={feat} className="flex items-center gap-3.5">
                           <span
-                            className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                              tier.popular
-                                ? 'bg-white text-[#08080a]'
-                                : 'border border-white/20 bg-white/[0.06] text-zinc-200'
-                            }`}
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.07] text-[11px] font-semibold text-zinc-100"
                             aria-hidden="true"
                           >
                             ✓
@@ -1028,31 +922,30 @@ export function LandingWorkflowAndPricing({
                       ))}
                     </ul>
                   </div>
-                </div>
+
+                  <div className="mt-10 pt-2">
+                    <Link
+                      to={ctaDestination}
+                      className={`inline-flex h-12 w-full items-center justify-center rounded-full text-[13.5px] font-semibold transition-all duration-200 ${
+                        tier.popular
+                          ? 'bg-white text-[#050507] shadow-[0_10px_30px_rgba(255,255,255,0.18)] hover:bg-zinc-200'
+                          : 'border border-white/[0.12] bg-black/75 text-zinc-100 hover:border-white/30 hover:bg-white hover:text-[#050507]'
+                      }`}
+                    >
+                      {tier.cta}
+                    </Link>
+                  </div>
+                </article>
               );
             })}
-          </div>
-
-          {/* Security Footer Line echoing AuthLayout */}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
-            <p className="font-mono text-[11px] text-zinc-500">
-              Sesiones JWT + Refresh Token rotatorio HttpOnly · RBAC verificado en servidor ·
-              Auditoría inmutable.
-            </p>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 font-medium text-zinc-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-            >
-              ¿Ya tienes cuenta? Iniciar sesión →
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* Smooth compact fade transition from Obsidian Pricing into FAQ */}
+      {/* Smooth compact fade transition from Pitch-Black Pricing into FAQ */}
       <div
         aria-hidden="true"
-        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#08080a] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#090A0F] landing-dark:to-[#090A0F]"
+        className="relative z-10 -my-0.5 h-10 bg-gradient-to-b from-[#050507] to-white transition-colors duration-300 sm:h-12 landing-dark:from-[#050507] landing-dark:to-[#090A0F]"
       />
 
       {/* 8. Frequently Asked Questions Accordion */}

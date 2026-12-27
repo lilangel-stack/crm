@@ -325,7 +325,7 @@ export function PublicLayout() {
                   }`}
                 >
                   Registrarse
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true"></span>
                 </Link>
               </>
             )}
@@ -422,7 +422,7 @@ export function PublicLayout() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="rounded-full bg-[#111318] px-4 py-2.5 text-center text-sm font-medium text-white landing-dark:bg-white landing-dark:text-[#090A0F]"
                     >
-                      Empezar ahora →
+                      Empezar ahora 
                     </Link>
                   </>
                 )}

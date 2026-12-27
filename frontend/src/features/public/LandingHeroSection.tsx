@@ -527,7 +527,7 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                     to={primaryCtaPath}
                     className="mt-3 flex h-7 w-full items-center justify-center gap-1 rounded-full bg-[#111318] text-[10px] font-medium text-white transition-colors hover:bg-zinc-800 landing-dark:bg-white landing-dark:text-[#090A0F]"
                   >
-                    Empezar <span aria-hidden="true">→</span>
+                    Empezar <span aria-hidden="true"></span>
                   </Link>
                 </div>
               </div>

@@ -361,15 +361,24 @@ export function HomePage() {
       {/* Soft ambient divider between Hero and Benefits */}
       <div
         aria-hidden="true"
-        className="h-14 bg-gradient-to-b from-[#F5F7FD] via-[#F9FAFE] to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
+        className="h-14 bg-gradient-to-b from-[#F5F7FD] via-[#F9FAFE] to-white transition-colors duration-300 landing-dark:bg-[#090A0F] landing-dark:bg-none"
       />
 
-      {/* 2. "Menos administración. Más ingresos." — Vibrant Stacked Color Banners */}
+      {/* 2. "Menos administración. Más ingresos." — Glacial Glass Bento Cards */}
       <section
         id="beneficios"
-        className="bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
+        className="relative overflow-hidden bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
       >
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
+        {/* Soft glacial ambient light behind frosted glass bento grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)]"
+        >
+          <div className="absolute top-12 left-1/4 h-[420px] w-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.16),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14),transparent_70%)]" />
+          <div className="absolute right-1/5 bottom-8 h-[380px] w-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.14),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.14),transparent_70%)]" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
           <div
             data-gsap="reveal-up"
             className="flex flex-wrap items-center justify-between gap-4"
@@ -387,19 +396,33 @@ export function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Bento Card 1 (Full Width Top Row): Deep Cobalt Blue (#0044B8) */}
+            {/* Bento Card 1 (Full Width Top Row): Glacial Sapphire Glass */}
             <article
               data-gsap="feature-banner"
-              className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-[#0044B8] p-7 text-white sm:p-10 lg:col-span-12 lg:grid-cols-12 lg:p-12"
+              className="relative grid items-center gap-8 overflow-hidden rounded-[28px] border border-sky-200/75 bg-gradient-to-br from-white/82 via-[#EDF5FF]/72 to-[#DFEEFF]/62 p-7 text-[#111318] shadow-[0_24px_68px_rgba(37,99,235,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-2xl sm:p-10 lg:col-span-12 lg:grid-cols-12 lg:p-12 landing-dark:border-white/[0.12] landing-dark:from-[#16233E]/65 landing-dark:via-[#0F182D]/58 landing-dark:to-[#0A1020]/70 landing-dark:text-white landing-dark:shadow-[0_28px_85px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
             >
-              <div className="space-y-4 lg:col-span-5">
-                <span className="inline-flex rounded-full bg-white/15 px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-white uppercase backdrop-blur-xs">
+              {/* Glacial glass frost sheen & internal refraction orb */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 to-transparent landing-dark:via-sky-200/40"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.22),transparent_70%)] blur-2xl landing-dark:bg-[radial-gradient(circle,rgba(56,189,248,0.24),transparent_70%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -bottom-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.18),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(circle,rgba(37,99,235,0.26),transparent_70%)]"
+              />
+
+              <div className="relative z-10 space-y-4 lg:col-span-5">
+                <span className="inline-flex rounded-full border border-sky-300/60 bg-white/65 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-[#0369A1] uppercase backdrop-blur-md landing-dark:border-sky-300/20 landing-dark:bg-sky-400/12 landing-dark:text-sky-200">
                   Más oportunidades
                 </span>
-                <h3 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl">
+                <h3 className="font-display text-3xl leading-[1.06] font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-5xl landing-dark:text-white">
                   Un pipeline que avanza sin fricción
                 </h3>
-                <p className="font-card text-sm leading-relaxed text-blue-100 sm:text-base">
+                <p className="font-card text-sm leading-relaxed text-slate-600 sm:text-base landing-dark:text-sky-100/75">
                   Califica prospectos, asigna ejecutivos y mueve oportunidades desde el primer
                   contacto hasta el cierre con visibilidad total en cada etapa.
                 </p>
@@ -407,15 +430,15 @@ export function HomePage() {
 
               <div
                 data-gsap="banner-visual"
-                className="rounded-2xl bg-white/12 p-4 backdrop-blur-md sm:p-6 lg:col-span-7"
+                className="relative z-10 rounded-2xl border border-white/80 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-xl sm:p-5 lg:col-span-7 landing-dark:border-white/[0.10] landing-dark:bg-white/[0.04] landing-dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               >
-                <div className="font-card rounded-2xl bg-white p-5 text-[#111318] shadow-xl">
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <div className="font-card rounded-2xl border border-white/90 bg-white/75 p-5 text-[#111318] shadow-[0_14px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl landing-dark:border-white/[0.10] landing-dark:bg-[#0D1528]/72 landing-dark:text-white landing-dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+                  <div className="flex items-center justify-between border-b border-slate-200/70 pb-3 landing-dark:border-white/[0.08]">
                     <div className="flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-sm bg-[#00D2D2]" />
+                      <span className="h-3 w-3 rounded-sm bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.65)]" />
                       <span className="text-sm font-semibold">Nuevas oportunidades</span>
                     </div>
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 landing-dark:text-emerald-300">
                       +18.4% este mes
                     </span>
                   </div>
@@ -425,24 +448,29 @@ export function HomePage() {
                       {
                         task: 'Calificar cuenta Grupo Aurum Fintech',
                         badge: 'Completado',
-                        badgeCls: 'bg-emerald-100 text-emerald-700',
+                        badgeCls:
+                          'border border-emerald-400/30 bg-emerald-500/12 text-emerald-700 landing-dark:text-emerald-300',
                       },
                       {
                         task: 'Enviar propuesta a Meridiano Cloud',
                         badge: 'Completado',
-                        badgeCls: 'bg-emerald-100 text-emerald-700',
+                        badgeCls:
+                          'border border-emerald-400/30 bg-emerald-500/12 text-emerald-700 landing-dark:text-emerald-300',
                       },
                       {
                         task: 'Priorizar oportunidades por cierre Q1',
                         badge: 'En progreso',
-                        badgeCls: 'bg-[#FFD100] text-[#111318]',
+                        badgeCls:
+                          'border border-sky-400/35 bg-sky-500/14 text-sky-800 landing-dark:text-sky-200',
                       },
                     ].map((row) => (
                       <div
                         key={row.task}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-zinc-100 bg-zinc-50 px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/85 bg-white/65 px-3.5 py-2.5 text-xs backdrop-blur-md landing-dark:border-white/[0.08] landing-dark:bg-white/[0.045]"
                       >
-                        <span className="font-medium text-zinc-800">{row.task}</span>
+                        <span className="font-medium text-slate-800 landing-dark:text-zinc-100">
+                          {row.task}
+                        </span>
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${row.badgeCls}`}
                         >
@@ -455,41 +483,56 @@ export function HomePage() {
               </div>
             </article>
 
-            {/* Bento Card 2 (Bottom Left): Vibrant Sky Blue (#1685FF) */}
+            {/* Bento Card 2 (Bottom Left): Glacial Ice-Cyan Glass */}
             <article
               data-gsap="feature-banner"
-              className="flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-[#1685FF] p-7 text-white sm:p-9 lg:col-span-6"
+              className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-cyan-200/75 bg-gradient-to-br from-white/82 via-[#ECFAFF]/72 to-[#E0F2FE]/62 p-7 text-[#111318] shadow-[0_24px_68px_rgba(14,165,233,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-2xl sm:p-9 lg:col-span-6 landing-dark:border-white/[0.12] landing-dark:from-[#10263D]/62 landing-dark:via-[#0D1A2E]/58 landing-dark:to-[#0A1120]/70 landing-dark:text-white landing-dark:shadow-[0_28px_85px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
             >
-              <div className="space-y-4">
-                <span className="inline-flex rounded-full bg-white/20 px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-white uppercase backdrop-blur-xs">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/95 to-transparent landing-dark:via-cyan-200/40"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-16 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.24),transparent_70%)] blur-2xl landing-dark:bg-[radial-gradient(circle,rgba(34,211,238,0.24),transparent_70%)]"
+              />
+
+              <div className="relative z-10 space-y-4">
+                <span className="inline-flex rounded-full border border-cyan-300/60 bg-white/65 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-cyan-800 uppercase backdrop-blur-md landing-dark:border-cyan-300/20 landing-dark:bg-cyan-400/12 landing-dark:text-cyan-200">
                   Sin fricción
                 </span>
-                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-4xl">
+                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-4xl landing-dark:text-white">
                   Datos del CRM siempre confiables
                 </h3>
-                <p className="font-card text-sm leading-relaxed text-sky-50 sm:text-[15px]">
+                <p className="font-card text-sm leading-relaxed text-slate-600 sm:text-[15px] landing-dark:text-sky-100/75">
                   Cada cliente, tarea, nota y cambio de permiso queda sincronizado en servidor con
                   aislamiento por perfil y reportes ejecutivos en tiempo real.
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-white/15 p-4 backdrop-blur-md">
-                <div className="font-card grid gap-3.5 rounded-2xl bg-white p-5 text-[#111318] shadow-xl sm:grid-cols-2">
-                  <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-4">
-                    <p className="text-[11px] font-medium text-zinc-500">Ingresos Q1 a la fecha</p>
-                    <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums">
+              <div className="relative z-10 rounded-2xl border border-white/80 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-xl landing-dark:border-white/[0.10] landing-dark:bg-white/[0.04] landing-dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                <div className="font-card grid gap-3.5 rounded-2xl border border-white/90 bg-white/75 p-5 text-[#111318] shadow-[0_14px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:grid-cols-2 landing-dark:border-white/[0.10] landing-dark:bg-[#0D1528]/72 landing-dark:text-white landing-dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+                  <div className="rounded-xl border border-white/85 bg-white/65 p-4 backdrop-blur-md landing-dark:border-white/[0.08] landing-dark:bg-white/[0.045]">
+                    <p className="text-[11px] font-medium text-slate-500 landing-dark:text-zinc-400">
+                      Ingresos Q1 a la fecha
+                    </p>
+                    <p className="mt-1 font-display text-3xl font-bold tracking-tight tabular-nums text-[#0F172A] landing-dark:text-white">
                       $128,450
                     </p>
-                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-200">
-                      <div className="h-full w-4/5 rounded-full bg-[#00B8D9]" />
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200/80 landing-dark:bg-white/10">
+                      <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB]" />
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-4">
-                    <p className="text-[11px] font-medium text-zinc-500">Estado de seguridad</p>
-                    <p className="mt-1 text-lg font-semibold text-[#111318]">RBAC + Auditoría</p>
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <div className="rounded-xl border border-white/85 bg-white/65 p-4 backdrop-blur-md landing-dark:border-white/[0.08] landing-dark:bg-white/[0.045]">
+                    <p className="text-[11px] font-medium text-slate-500 landing-dark:text-zinc-400">
+                      Estado de seguridad
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-[#0F172A] landing-dark:text-white">
+                      RBAC + Auditoría
+                    </p>
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 landing-dark:text-emerald-300">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]" />
                       Acceso verificado
                     </p>
                   </div>
@@ -497,67 +540,78 @@ export function HomePage() {
               </div>
             </article>
 
-            {/* Bento Card 3 (Bottom Right): Vivid Canary Yellow (#FFD100) */}
+            {/* Bento Card 3 (Bottom Right): Glacial Frost-Indigo & Mint Glass */}
             <article
               data-gsap="feature-banner"
-              className="flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-[#FFD100] p-7 text-[#111318] sm:p-9 lg:col-span-6"
+              className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-indigo-200/75 bg-gradient-to-br from-white/82 via-[#F0F5FF]/72 to-[#E8F4FD]/62 p-7 text-[#111318] shadow-[0_24px_68px_rgba(99,102,241,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-2xl sm:p-9 lg:col-span-6 landing-dark:border-white/[0.12] landing-dark:from-[#192040]/62 landing-dark:via-[#111830]/58 landing-dark:to-[#0A1120]/70 landing-dark:text-white landing-dark:shadow-[0_28px_85px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
             >
-              <div className="space-y-4">
-                <span className="inline-flex rounded-full bg-black/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-[#111318] uppercase">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/95 to-transparent landing-dark:via-indigo-200/40"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-14 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.20),rgba(99,102,241,0.12)_55%,transparent_72%)] blur-2xl landing-dark:bg-[radial-gradient(circle,rgba(52,211,153,0.20),rgba(99,102,241,0.18)_55%,transparent_72%)]"
+              />
+
+              <div className="relative z-10 space-y-4">
+                <span className="inline-flex rounded-full border border-indigo-300/60 bg-white/65 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-indigo-800 uppercase backdrop-blur-md landing-dark:border-indigo-300/20 landing-dark:bg-indigo-400/12 landing-dark:text-indigo-200">
                   Pronóstico claro
                 </span>
-                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-4xl">
+                <h3 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-4xl landing-dark:text-white">
                   Distribución del pipeline en un vistazo
                 </h3>
-                <p className="font-card text-sm leading-relaxed text-zinc-800 sm:text-[15px]">
+                <p className="font-card text-sm leading-relaxed text-slate-600 sm:text-[15px] landing-dark:text-sky-100/75">
                   Identifica cuellos de botella por etapa comercial y proyecta ingresos mensuales con
                   métricas transparentes para todo el equipo.
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-black/6 p-4">
-                <div className="font-card rounded-2xl bg-white p-5 shadow-lg">
-                  <p className="text-sm font-semibold text-[#111318]">Distribución del pipeline</p>
+              <div className="relative z-10 rounded-2xl border border-white/80 bg-white/40 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-xl landing-dark:border-white/[0.10] landing-dark:bg-white/[0.04] landing-dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                <div className="font-card rounded-2xl border border-white/90 bg-white/75 p-5 shadow-[0_14px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl landing-dark:border-white/[0.10] landing-dark:bg-[#0D1528]/72 landing-dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+                  <p className="text-sm font-semibold text-[#0F172A] landing-dark:text-white">
+                    Distribución del pipeline
+                  </p>
                   <div
                     data-gsap="pipeline-bar"
                     className="mt-4 flex h-11 w-full gap-1.5 overflow-hidden rounded-xl"
                   >
                     <div
                       data-gsap="pipeline-segment"
-                      className="w-[11%] rounded-l-lg bg-[#64748B]"
+                      className="w-[11%] rounded-l-lg bg-slate-400/80 backdrop-blur-sm landing-dark:bg-slate-400/65"
                       title="Descubrimiento 11%"
                     />
                     <div
                       data-gsap="pipeline-segment"
-                      className="w-[30%] bg-[#5B9BD5]"
+                      className="w-[30%] bg-sky-400/85 backdrop-blur-sm"
                       title="Propuesta 30%"
                     />
                     <div
                       data-gsap="pipeline-segment"
-                      className="w-[36%] bg-[#34D399]"
+                      className="w-[36%] bg-cyan-400/85 backdrop-blur-sm"
                       title="Negociación 36%"
                     />
                     <div
                       data-gsap="pipeline-segment"
-                      className="w-[23%] rounded-r-lg bg-[#10B981]"
+                      className="w-[23%] rounded-r-lg bg-emerald-400/90 backdrop-blur-sm"
                       title="Cierre 23%"
                     />
                   </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-600">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 landing-dark:text-zinc-300">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#64748B]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-400" />
                       Descubrimiento 11%
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#5B9BD5]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
                       Propuesta 30%
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
                       Negociación 36%
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                       Cierre 23%
                     </span>
                   </div>

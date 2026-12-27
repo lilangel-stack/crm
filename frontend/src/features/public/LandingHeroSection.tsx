@@ -59,17 +59,16 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
   return (
     <section
       data-gsap="hero-section"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F4F7FE] to-[#F5F7FD] pt-8 pb-14 transition-colors duration-300 sm:pt-12 sm:pb-20 lg:pt-14 landing-dark:from-[#090A0F] landing-dark:via-[#0B0F1A] landing-dark:to-[#090A0F]"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F4F7FE] to-[#F5F7FD] pt-8 pb-14 transition-colors duration-300 sm:pt-12 sm:pb-20 lg:pt-14 landing-dark:bg-[#090A0F] landing-dark:bg-none"
     >
-      {/* Ethereal radial background glow */}
+      {/* Ethereal radial background glow (masked at top & bottom to prevent any edge seam) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-8%] h-[620px] w-[760px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(96,165,250,0.22),rgba(191,219,254,0.12)_48%,transparent_72%)] blur-2xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.22),rgba(37,99,235,0.08)_48%,transparent_72%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-[-10%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(199,210,254,0.24),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(30,64,175,0.16),transparent_70%)]"
-      />
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_84%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_84%,transparent_100%)]"
+      >
+        <div className="absolute top-6 right-[-6%] h-[560px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(96,165,250,0.22),rgba(191,219,254,0.12)_48%,transparent_72%)] blur-2xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.18),rgba(37,99,235,0.06)_48%,transparent_70%)]" />
+        <div className="absolute bottom-8 left-[-8%] h-[400px] w-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(199,210,254,0.24),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(30,64,175,0.12),transparent_70%)]" />
+      </div>
 
       <div className="relative mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
         {/* Main Asymmetric 2-Column Hero */}
@@ -187,16 +186,16 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
           {/* RIGHT COLUMN: Layered 3D Glass Ribbon + Tilted Dashboard + Assistant Card + Mobile Phone */}
           <div className="relative z-10 lg:col-span-7">
             <div className="relative mx-auto min-h-[440px] max-w-[700px] sm:min-h-[510px] lg:min-h-[525px]">
-              {/* Translucent 3D Frosted Glass Ribbon Backdrop (seamless in light & dark modes) */}
+              {/* Translucent 3D Frosted Glass Ribbon Backdrop (seamless zero-edge mask in light & dark modes) */}
               <div
                 aria-hidden="true"
                 data-gsap="hero-ribbon"
-                className="pointer-events-none absolute -inset-x-10 -top-16 -bottom-10 flex items-center justify-center select-none"
+                className="pointer-events-none absolute -inset-x-12 -top-16 -bottom-12 flex items-center justify-center select-none [mask-image:radial-gradient(ellipse_50%_48%_at_50%_50%,black_25%,transparent_72%)] [-webkit-mask-image:radial-gradient(ellipse_50%_48%_at_50%_50%,black_25%,transparent_72%)]"
               >
                 <img
                   src="/landing/hero-glass-ribbon.jpg"
                   alt=""
-                  className="h-full w-full scale-[1.15] object-contain opacity-95 mix-blend-multiply [mask-image:radial-gradient(ellipse_66%_64%_at_50%_50%,black_52%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_66%_64%_at_50%_50%,black_52%,transparent_100%)] landing-dark:opacity-45 landing-dark:invert landing-dark:hue-rotate-180 landing-dark:mix-blend-screen"
+                  className="h-full w-full scale-[1.08] object-contain opacity-95 mix-blend-multiply landing-dark:opacity-55 landing-dark:invert landing-dark:hue-rotate-180 landing-dark:brightness-[0.86] landing-dark:contrast-[1.35] landing-dark:mix-blend-screen"
                 />
               </div>
 
@@ -232,12 +231,12 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                 </svg>
               </div>
 
-              {/* TILTED DESKTOP CRM DASHBOARD MOCKUP (outer GSAP wrapper, inner CSS rotation) */}
+              {/* TILTED DESKTOP CRM DASHBOARD MOCKUP (outer GSAP wrapper, inner CSS rotation, borderless glass) */}
               <div
                 data-gsap="hero-dashboard"
                 className="relative z-20 mx-auto mt-6 w-full max-w-[535px] lg:mr-20 lg:ml-0"
               >
-                <div className="origin-center rounded-[24px] border border-white/95 bg-white/95 p-3.5 shadow-[0_32px_90px_rgba(32,62,130,0.14)] backdrop-blur-md transition-transform duration-500 ease-out hover:rotate-[1.5deg] sm:p-4 lg:rotate-[3.5deg] landing-dark:border-white/12 landing-dark:bg-[#111522]/95 landing-dark:shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+                <div className="origin-center rounded-[24px] bg-white/90 p-3.5 shadow-[0_32px_90px_rgba(32,62,130,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl transition-transform duration-500 ease-out hover:rotate-[1.5deg] sm:p-4 lg:rotate-[3.5deg] landing-dark:bg-[#121829]/82 landing-dark:shadow-[0_32px_95px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.09)]">
                   <div className="grid grid-cols-12 gap-3">
                     {/* Mini Sidebar */}
                     <aside className="col-span-3 hidden flex-col justify-between border-r border-zinc-100 pr-2.5 sm:flex landing-dark:border-white/[0.07]">
@@ -445,12 +444,12 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                 </div>
               </div>
 
-              {/* FLOATING OVERLAPPING ASSISTANT CARD (Bottom-Left of Dashboard) */}
+              {/* FLOATING OVERLAPPING ASSISTANT CARD (Bottom-Left of Dashboard, borderless glass) */}
               <div
                 data-gsap="hero-assistant-card"
                 className="relative z-30 mt-4 max-w-[218px] sm:absolute sm:bottom-10 sm:left-0 sm:mt-0"
               >
-                <div className="rounded-[20px] border border-white/95 bg-white/95 p-4 shadow-[0_22px_55px_rgba(32,62,130,0.16)] backdrop-blur-md sm:-rotate-[2deg] landing-dark:border-white/15 landing-dark:bg-[#151A2B]/95 landing-dark:shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+                <div className="rounded-[20px] bg-white/90 p-4 shadow-[0_22px_55px_rgba(32,62,130,0.15),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:-rotate-[2deg] landing-dark:bg-[#161D31]/85 landing-dark:shadow-[0_24px_65px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)]">
                   <div className="flex items-start justify-between">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#60A5FA] to-[#2563EB] text-lg font-medium text-white shadow-[0_10px_20px_rgba(37,99,235,0.38)]">
                       +
@@ -466,12 +465,12 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
                 </div>
               </div>
 
-              {/* OVERLAPPING TILTED MOBILE PHONE MOCKUP (Right Side) */}
+              {/* OVERLAPPING TILTED MOBILE PHONE MOCKUP (Right Side, borderless glass) */}
               <div
                 data-gsap="hero-phone"
                 className="relative z-30 mx-auto mt-5 w-[192px] sm:absolute sm:right-4 sm:bottom-4 sm:mt-0 lg:right-6"
               >
-                <div className="rounded-[30px] border-[4px] border-white bg-[#FAFBFD] p-3.5 shadow-[0_32px_75px_rgba(25,45,95,0.18)] transition-transform duration-500 ease-out hover:rotate-[3deg] sm:rotate-[6deg] landing-dark:border-[#232940] landing-dark:bg-[#121726] landing-dark:shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+                <div className="rounded-[30px] bg-[#FAFBFD]/92 p-3.5 shadow-[0_32px_75px_rgba(25,45,95,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl transition-transform duration-500 ease-out hover:rotate-[3deg] sm:rotate-[6deg] landing-dark:bg-[#13192B]/88 landing-dark:shadow-[0_30px_85px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.10)]">
                   {/* Phone Top Bar */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
@@ -566,11 +565,11 @@ export function LandingHeroSection({ isAuthenticated, dashboardPath }: LandingHe
           </div>
         </div>
 
-        {/* BOTTOM FULL-WIDTH FLOATING QUICK-START BAR (Matching Reference) */}
+        {/* BOTTOM FULL-WIDTH FLOATING QUICK-START BAR (Borderless Glacial Glass) */}
         <form
           onSubmit={handleQuickStart}
           data-gsap="hero-bar"
-          className="relative z-30 mt-10 flex flex-col gap-4 rounded-[26px] border border-white/95 bg-white/92 p-4 shadow-[0_24px_70px_rgba(32,62,130,0.09)] backdrop-blur-md sm:p-5 lg:mt-14 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:px-6 lg:py-4 landing-dark:border-white/10 landing-dark:bg-[#111522]/90 landing-dark:shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+          className="relative z-30 mt-10 flex flex-col gap-4 rounded-[26px] bg-white/88 p-4 shadow-[0_24px_70px_rgba(32,62,130,0.09),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-5 lg:mt-14 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:px-6 lg:py-4 landing-dark:bg-white/[0.045] landing-dark:shadow-[0_24px_75px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.09)]"
         >
           {/* Left intro */}
           <div className="flex items-center gap-3.5 lg:pr-6">

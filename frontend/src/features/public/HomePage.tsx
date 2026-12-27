@@ -58,94 +58,90 @@ export function HomePage() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // 1. Hero staggered entrance
+      // 1. Hero staggered entrance (left editorial column)
       gsap.from('[data-gsap="hero-stagger"]', {
-        y: 26,
+        y: 24,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.72,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
-      gsap.from('[data-gsap="hero-usecase"]', {
-        y: 18,
+      // 2. Hero layered 3D visual entrance (dashboard, assistant card, phone, bottom bar)
+      gsap.from('[data-gsap="hero-ribbon"]', {
+        scale: 0.92,
         opacity: 0,
-        scale: 0.96,
-        duration: 0.55,
-        stagger: 0.04,
-        delay: 0.25,
+        duration: 1.0,
         ease: 'power2.out',
+        clearProps: 'opacity',
+      });
+
+      gsap.from('[data-gsap="hero-dashboard"]', {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        delay: 0.14,
+        ease: 'power3.out',
+        clearProps: 'opacity',
+      });
+
+      gsap.from('[data-gsap="hero-assistant-card"]', {
+        y: 26,
+        x: -18,
+        opacity: 0,
+        duration: 0.75,
+        delay: 0.28,
+        ease: 'power3.out',
+        clearProps: 'opacity,x',
+        onComplete: () => {
+          gsap.to('[data-gsap="hero-assistant-card"]', {
+            y: 7,
+            duration: 3.0,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
+        },
+      });
+
+      gsap.from('[data-gsap="hero-phone"]', {
+        y: 34,
+        x: 20,
+        opacity: 0,
+        duration: 0.82,
+        delay: 0.24,
+        ease: 'power3.out',
+        clearProps: 'opacity,x',
+        onComplete: () => {
+          gsap.to('[data-gsap="hero-phone"]', {
+            y: -8,
+            duration: 3.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
+        },
+      });
+
+      gsap.from('[data-gsap="hero-float-note"]', {
+        opacity: 0,
+        y: 12,
+        duration: 0.65,
+        delay: 0.45,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'opacity',
+      });
+
+      gsap.from('[data-gsap="hero-bar"]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        delay: 0.34,
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
-
-      // 3. Hero floating 3D avatars: gentle ambient bob + scrubbed scroll parallax
-      gsap.to('[data-gsap="hero-float-tr"]', {
-        y: -12,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-      gsap.to('[data-gsap="hero-float-ml"]', {
-        y: 10,
-        duration: 3.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-      gsap.to('[data-gsap="hero-float-mr"]', {
-        y: -10,
-        duration: 3.0,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('[data-gsap="hero-float-tr"]', {
-        x: 34,
-        scrollTrigger: {
-          trigger: '[data-gsap="hero-section"]',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-      gsap.to('[data-gsap="hero-float-ml"]', {
-        x: -38,
-        scrollTrigger: {
-          trigger: '[data-gsap="hero-section"]',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-      gsap.to('[data-gsap="hero-float-mr"]', {
-        x: 38,
-        scrollTrigger: {
-          trigger: '[data-gsap="hero-section"]',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      // Hero preview card rises subtly on scroll
-      gsap.fromTo(
-        '[data-gsap="hero-preview"]',
-        { y: 24, scale: 0.97 },
-        {
-          y: -10,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '[data-gsap="hero-preview"]',
-            start: 'top 92%',
-            end: 'top 25%',
-            scrub: 0.6,
-          },
-        },
-      );
 
       // 4. Vibrant stacked feature banners + inner UI parallax
       gsap.utils.toArray<HTMLElement>('[data-gsap="feature-banner"]').forEach((banner) => {
@@ -365,7 +361,7 @@ export function HomePage() {
       {/* Soft ambient divider between Hero and Benefits */}
       <div
         aria-hidden="true"
-        className="h-14 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
+        className="h-14 bg-gradient-to-b from-[#F5F7FD] via-[#F9FAFE] to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
       />
 
       {/* 2. "Menos administración. Más ingresos." — Vibrant Stacked Color Banners */}

@@ -215,8 +215,8 @@ export class PrismaReportsRepository implements ReportsRepository {
 
   async getClientDashboard(userId: string): Promise<ClientDashboardData> {
     const [customer, unreadNotificationsCount, assignedTasksCount] = await Promise.all([
-      this.prisma.customer.findFirst({
-        where: { userId, deletedAt: null },
+      this.prisma.customer.findUnique({
+        where: { userId },
         include: {
           assignments: {
             where: { unassignedAt: null },
@@ -230,6 +230,19 @@ export class PrismaReportsRepository implements ReportsRepository {
               },
             },
           },
+          activities: {
+            where: { isVisibleToClient: true },
+            orderBy: [{ occurredAt: 'desc' }, { createdAt: 'desc' }],
+            take: 5,
+            include: {
+              performedBy: { select: { firstName: true, lastName: true } },
+            },
+          },
+          _count: {
+            select: {
+              activities: { where: { isVisibleToClient: true } },
+            },
+          },
         },
       }),
       this.prisma.notification.count({
@@ -240,7 +253,7 @@ export class PrismaReportsRepository implements ReportsRepository {
       }),
     ]);
 
-    if (!customer) {
+    if (!customer || customer.deletedAt !== null) {
       return {
         account: {
           customerStatus: null,
@@ -256,22 +269,9 @@ export class PrismaReportsRepository implements ReportsRepository {
       };
     }
 
-    const [visibleActivitiesCount, recentActivityRows] = await Promise.all([
-      this.prisma.activity.count({
-        where: { customerId: customer.id, isVisibleToClient: true },
-      }),
-      this.prisma.activity.findMany({
-        where: { customerId: customer.id, isVisibleToClient: true },
-        orderBy: [{ occurredAt: 'desc' }, { createdAt: 'desc' }],
-        take: 5,
-        include: {
-          customer: { select: { companyName: true, firstName: true, lastName: true } },
-          performedBy: { select: { firstName: true, lastName: true } },
-        },
-      }),
-    ]);
-
     const primaryAssignment = customer.assignments[0];
+    const customerDisplayName =
+      customer.companyName ?? `${customer.firstName} ${customer.lastName}`;
 
     return {
       account: {
@@ -285,16 +285,15 @@ export class PrismaReportsRepository implements ReportsRepository {
           : null,
       },
       kpis: {
-        visibleActivitiesCount,
+        visibleActivitiesCount: customer._count.activities,
         unreadNotificationsCount,
         assignedTasksCount,
       },
-      recentActivities: recentActivityRows.map((row) => ({
+      recentActivities: customer.activities.map((row) => ({
         id: row.id,
         type: row.type,
         subject: row.subject,
-        customerName:
-          row.customer.companyName ?? `${row.customer.firstName} ${row.customer.lastName}`,
+        customerName: customerDisplayName,
         performedByName: `${row.performedBy.firstName} ${row.performedBy.lastName}`,
         occurredAt: row.occurredAt,
         isVisibleToClient: row.isVisibleToClient,

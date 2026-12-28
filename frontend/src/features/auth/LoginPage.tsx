@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getDefaultRouteForRoles } from '../../app/providers/auth.context';
 import { useAuth } from '../../app/providers/useAuth';
 import { useToast } from '../../components/feedback/useToast';
 import { Button, Input } from '../../components/ui';
+import { healthService } from '../../services/health.service';
 import { ApiClientError } from '../../services/http-client';
 
 export function LoginPage() {
@@ -16,6 +17,10 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+
+  useEffect(() => {
+    healthService.warmUpBackend();
+  }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();

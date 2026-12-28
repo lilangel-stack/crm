@@ -47,10 +47,9 @@ export class JwtAuthGuard implements CanActivate {
       throw new UnauthorizedDomainException('Invalid access token payload.');
     }
 
-    const user = await this.prisma.user.findFirst({
+    const user = await this.prisma.user.findUnique({
       where: {
         id: payload.sub,
-        deletedAt: null,
       },
       select: {
         id: true,
@@ -59,6 +58,7 @@ export class JwtAuthGuard implements CanActivate {
         lastName: true,
         phone: true,
         status: true,
+        deletedAt: true,
         userRoles: {
           select: {
             role: {
@@ -80,7 +80,7 @@ export class JwtAuthGuard implements CanActivate {
       },
     });
 
-    if (!user || user.status !== UserStatus.ACTIVE) {
+    if (!user || user.deletedAt !== null || user.status !== UserStatus.ACTIVE) {
       throw new UnauthorizedDomainException('User account is inactive or no longer valid.');
     }
 

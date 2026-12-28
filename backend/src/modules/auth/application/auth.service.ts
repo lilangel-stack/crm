@@ -128,29 +128,29 @@ export class AuthService {
       throw new ForbiddenResourceException('Your account is inactive or suspended.');
     }
 
-    await this.authRepository.updateLastLogin(userRecord.id);
-
     const refreshToken = generateOpaqueToken();
     const familyId = randomUUID();
-    await this.authRepository.createRefreshToken({
-      userId: userRecord.id,
-      familyId,
-      tokenHash: sha256(refreshToken),
-      expiresAt: this.computeRefreshExpiry(),
-      ipAddress: meta.ipAddress,
-      userAgent: meta.userAgent,
-    });
 
-    const accessToken = await this.signAccessToken(userRecord);
-
-    await this.auditService.record({
-      actorUserId: userRecord.id,
-      action: 'LOGIN_SUCCESS',
-      entityType: 'Auth',
-      entityId: userRecord.id,
-      ipAddress: meta.ipAddress,
-      userAgent: meta.userAgent,
-    });
+    const [, , accessToken] = await Promise.all([
+      this.authRepository.updateLastLogin(userRecord.id),
+      this.authRepository.createRefreshToken({
+        userId: userRecord.id,
+        familyId,
+        tokenHash: sha256(refreshToken),
+        expiresAt: this.computeRefreshExpiry(),
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+      }),
+      this.signAccessToken(userRecord),
+      this.auditService.record({
+        actorUserId: userRecord.id,
+        action: 'LOGIN_SUCCESS',
+        entityType: 'Auth',
+        entityId: userRecord.id,
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+      }),
+    ]);
 
     return {
       accessToken,
@@ -169,15 +169,18 @@ export class AuthService {
     },
     meta: AuthRequestMeta,
   ): Promise<AuthSessionResult> {
-    const registrationEnabled = await this.authRepository.isSelfRegistrationEnabled();
+    const normalizedEmail = input.email.trim().toLowerCase();
+    const [registrationEnabled, existing] = await Promise.all([
+      this.authRepository.isSelfRegistrationEnabled(),
+      this.authRepository.findUserByEmail(normalizedEmail),
+    ]);
+
     if (!registrationEnabled) {
       throw new ForbiddenResourceException(
         'Public self-registration is currently disabled by administrator settings.',
       );
     }
 
-    const normalizedEmail = input.email.trim().toLowerCase();
-    const existing = await this.authRepository.findUserByEmail(normalizedEmail);
     if (existing) {
       throw new ConflictDomainException('An account with this email already exists.');
     }
@@ -193,26 +196,26 @@ export class AuthService {
     });
 
     const refreshToken = generateOpaqueToken();
-    await this.authRepository.createRefreshToken({
-      userId: createdUser.id,
-      familyId: randomUUID(),
-      tokenHash: sha256(refreshToken),
-      expiresAt: this.computeRefreshExpiry(),
-      ipAddress: meta.ipAddress,
-      userAgent: meta.userAgent,
-    });
-
-    const accessToken = await this.signAccessToken(createdUser);
-
-    await this.auditService.record({
-      actorUserId: createdUser.id,
-      action: 'USER_REGISTERED',
-      entityType: 'User',
-      entityId: createdUser.id,
-      newData: { email: createdUser.email, roles: createdUser.roles },
-      ipAddress: meta.ipAddress,
-      userAgent: meta.userAgent,
-    });
+    const [, accessToken] = await Promise.all([
+      this.authRepository.createRefreshToken({
+        userId: createdUser.id,
+        familyId: randomUUID(),
+        tokenHash: sha256(refreshToken),
+        expiresAt: this.computeRefreshExpiry(),
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+      }),
+      this.signAccessToken(createdUser),
+      this.auditService.record({
+        actorUserId: createdUser.id,
+        action: 'USER_REGISTERED',
+        entityType: 'User',
+        entityId: createdUser.id,
+        newData: { email: createdUser.email, roles: createdUser.roles },
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+      }),
+    ]);
 
     return {
       accessToken,
@@ -263,17 +266,18 @@ export class AuthService {
     }
 
     const nextRefreshToken = generateOpaqueToken();
-    await this.authRepository.rotateRefreshToken({
-      previousTokenId: storedToken.id,
-      userId: userRecord.id,
-      familyId: storedToken.familyId,
-      newTokenHash: sha256(nextRefreshToken),
-      expiresAt: this.computeRefreshExpiry(),
-      ipAddress: meta.ipAddress,
-      userAgent: meta.userAgent,
-    });
-
-    const accessToken = await this.signAccessToken(userRecord);
+    const [, accessToken] = await Promise.all([
+      this.authRepository.rotateRefreshToken({
+        previousTokenId: storedToken.id,
+        userId: userRecord.id,
+        familyId: storedToken.familyId,
+        newTokenHash: sha256(nextRefreshToken),
+        expiresAt: this.computeRefreshExpiry(),
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+      }),
+      this.signAccessToken(userRecord),
+    ]);
 
     return {
       accessToken,

@@ -70,6 +70,21 @@ async function ensureUserWithRole(input: {
 }
 
 async function seedDemoData(): Promise<void> {
+  // Fast-path guard for cloud cold starts (e.g., Render): skip 100+ queries when demo dataset is already seeded
+  if (process.env.FORCE_DEMO_SEED !== 'true') {
+    const [existingAdmin, sentinelAudit] = await Promise.all([
+      prisma.user.findUnique({ where: { email: 'admin@crm.local' }, select: { id: true } }),
+      prisma.auditLog.findUnique({
+        where: { id: '00000000-0000-4000-8000-000000000016' },
+        select: { id: true },
+      }),
+    ]);
+    if (existingAdmin && sentinelAudit) {
+      console.log('Demo dataset already present — skipping seed for fast startup.');
+      return;
+    }
+  }
+
   // Ensure base RBAC, settings, and core accounts exist first
   await seedDatabase(prisma);
 

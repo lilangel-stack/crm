@@ -2,6 +2,9 @@ import type { ApiSuccessResponse, PaginationMeta } from '../types/api.types';
 import type { NotificationItem } from '../types/insights.types';
 import { apiRequest } from './http-client';
 
+const UNREAD_PREFETCH_TTL_MS = 8_000;
+let unreadCountCache: { promise: Promise<number>; expiresAt: number } | null = null;
+
 export const notificationsService = {
   listNotifications(
     params: {
@@ -18,12 +21,33 @@ export const notificationsService = {
     return apiRequest<NotificationItem[], PaginationMeta>(`/notifications${suffix}`);
   },
 
-  async getUnreadCount(): Promise<number> {
-    const res = await apiRequest<{ unreadCount: number }>('/notifications/unread-count');
-    return res.data.unreadCount;
+  getUnreadCount(): Promise<number> {
+    if (unreadCountCache && unreadCountCache.expiresAt > Date.now()) {
+      const cached = unreadCountCache.promise;
+      unreadCountCache = null;
+      return cached;
+    }
+    return apiRequest<{ unreadCount: number }>('/notifications/unread-count').then(
+      (res) => res.data.unreadCount,
+    );
+  },
+
+  prefetchUnreadCount(): void {
+    const promise = apiRequest<{ unreadCount: number }>('/notifications/unread-count').then(
+      (res) => res.data.unreadCount,
+    );
+    promise.catch(() => {
+      if (unreadCountCache?.promise === promise) unreadCountCache = null;
+    });
+    unreadCountCache = { promise, expiresAt: Date.now() + UNREAD_PREFETCH_TTL_MS };
+  },
+
+  clearUnreadCountCache(): void {
+    unreadCountCache = null;
   },
 
   async markAsRead(id: string): Promise<NotificationItem> {
+    unreadCountCache = null;
     const res = await apiRequest<NotificationItem>(`/notifications/${id}/read`, {
       method: 'PATCH',
     });
@@ -31,6 +55,7 @@ export const notificationsService = {
   },
 
   async markAllAsRead(): Promise<number> {
+    unreadCountCache = null;
     const res = await apiRequest<{ updatedCount: number }>('/notifications/read-all', {
       method: 'PATCH',
     });

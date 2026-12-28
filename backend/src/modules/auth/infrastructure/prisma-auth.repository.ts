@@ -61,19 +61,25 @@ export class PrismaAuthRepository implements AuthRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findUserByEmail(email: string): Promise<AuthUserRecord | null> {
-    const user = await this.prisma.user.findFirst({
-      where: { email, deletedAt: null },
+    const user = await this.prisma.user.findUnique({
+      where: { email },
       include: userWithRbacInclude,
     });
-    return user ? mapAuthUser(user) : null;
+    if (!user || user.deletedAt !== null) {
+      return null;
+    }
+    return mapAuthUser(user);
   }
 
   async findUserById(id: string): Promise<AuthUserRecord | null> {
-    const user = await this.prisma.user.findFirst({
-      where: { id, deletedAt: null },
+    const user = await this.prisma.user.findUnique({
+      where: { id },
       include: userWithRbacInclude,
     });
-    return user ? mapAuthUser(user) : null;
+    if (!user || user.deletedAt !== null) {
+      return null;
+    }
+    return mapAuthUser(user);
   }
 
   async isSelfRegistrationEnabled(): Promise<boolean> {
@@ -88,17 +94,8 @@ export class PrismaAuthRepository implements AuthRepository {
   }
 
   async createClientUser(input: CreateRegisteredUserInput): Promise<AuthUserRecord> {
-    const created = await this.prisma.$transaction(async (tx) => {
-      const clientRole = await tx.role.findUnique({
-        where: { code: SYSTEM_ROLES.CLIENT },
-        select: { id: true },
-      });
-
-      if (!clientRole) {
-        throw new EntityNotFoundException('System Role', SYSTEM_ROLES.CLIENT);
-      }
-
-      return tx.user.create({
+    try {
+      const created = await this.prisma.user.create({
         data: {
           email: input.email,
           passwordHash: input.passwordHash,
@@ -108,21 +105,34 @@ export class PrismaAuthRepository implements AuthRepository {
           status: input.status,
           userRoles: {
             create: {
-              roleId: clientRole.id,
+              role: {
+                connect: { code: SYSTEM_ROLES.CLIENT },
+              },
             },
           },
         },
         include: userWithRbacInclude,
       });
-    });
 
-    return mapAuthUser(created);
+      return mapAuthUser(created);
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        (error as { code?: string }).code === 'P2025'
+      ) {
+        throw new EntityNotFoundException('System Role', SYSTEM_ROLES.CLIENT);
+      }
+      throw error;
+    }
   }
 
   async updateLastLogin(userId: string): Promise<void> {
     await this.prisma.user.update({
       where: { id: userId },
       data: { lastLoginAt: new Date() },
+      select: { id: true },
     });
   }
 

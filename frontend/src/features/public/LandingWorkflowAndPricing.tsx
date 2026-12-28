@@ -92,7 +92,12 @@ const WORKFLOW_TABS: WorkflowTab[] = [
 const TESTIMONIAL_CARDS = [
   {
     type: 'quote' as const,
-    bg: 'bg-[#1C1E26] text-white',
+    bg: 'border border-sky-200/80 bg-gradient-to-br from-white/85 via-[#EEF5FF]/74 to-[#E0EEFF]/62 text-[#0F172A] shadow-[0_22px_60px_rgba(37,99,235,0.09),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#16233E]/68 landing-dark:via-[#0F182D]/60 landing-dark:to-[#0A1020]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(59,130,246,0.24),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(56,189,248,0.26),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-sky-200/40',
+    accent: 'text-[#2563EB] landing-dark:text-sky-300',
+    tagCls:
+      'border border-sky-300/60 bg-white/65 text-sky-900 landing-dark:border-sky-300/20 landing-dark:bg-sky-400/12 landing-dark:text-sky-200',
     quote:
       'Ahora tenemos menos trabajo manual y datos mucho más confiables. Eso nos permite cerrar ventas con total claridad.',
     author: 'Laura Méndez, Directora Comercial',
@@ -100,7 +105,12 @@ const TESTIMONIAL_CARDS = [
   },
   {
     type: 'metric' as const,
-    bg: 'bg-[#00B2FF] text-[#111318]',
+    bg: 'border border-cyan-200/80 bg-gradient-to-br from-white/85 via-[#ECFAFF]/74 to-[#DCF2FE]/64 text-[#0F172A] shadow-[0_22px_60px_rgba(14,165,233,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#10273E]/66 landing-dark:via-[#0D1B2E]/60 landing-dark:to-[#0A1120]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(14,165,233,0.26),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(34,211,238,0.26),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-cyan-200/40',
+    accent: 'text-[#0284C7] landing-dark:text-cyan-300',
+    tagCls:
+      'border border-cyan-300/60 bg-white/65 text-cyan-900 landing-dark:border-cyan-300/20 landing-dark:bg-cyan-400/12 landing-dark:text-cyan-200',
     tag: 'Servicios profesionales',
     metric: '60%',
     subtitle: 'mejora en seguimiento de oportunidades',
@@ -108,7 +118,12 @@ const TESTIMONIAL_CARDS = [
   },
   {
     type: 'metric' as const,
-    bg: 'bg-[#FFD100] text-[#111318]',
+    bg: 'border border-indigo-200/80 bg-gradient-to-br from-white/85 via-[#F1F4FF]/74 to-[#E6ECFF]/64 text-[#0F172A] shadow-[0_22px_60px_rgba(99,102,241,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#1A2142]/66 landing-dark:via-[#121832]/60 landing-dark:to-[#0A1020]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(99,102,241,0.24),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(129,140,248,0.26),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-indigo-200/40',
+    accent: 'text-[#4F46E5] landing-dark:text-indigo-300',
+    tagCls:
+      'border border-indigo-300/60 bg-white/65 text-indigo-900 landing-dark:border-indigo-300/20 landing-dark:bg-indigo-400/12 landing-dark:text-indigo-200',
     tag: 'Operación B2B',
     metric: '3x',
     subtitle: 'velocidad en asignación de cartera',
@@ -116,7 +131,12 @@ const TESTIMONIAL_CARDS = [
   },
   {
     type: 'metric' as const,
-    bg: 'bg-[#00D2C8] text-[#111318]',
+    bg: 'border border-teal-200/80 bg-gradient-to-br from-white/85 via-[#ECFEFF]/74 to-[#DCFCE7]/58 text-[#0F172A] shadow-[0_22px_60px_rgba(20,184,166,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#0F2A33]/66 landing-dark:via-[#0C1D28]/60 landing-dark:to-[#09121C]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(20,184,166,0.24),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(45,212,191,0.25),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-teal-200/40',
+    accent: 'text-[#0D9488] landing-dark:text-teal-300',
+    tagCls:
+      'border border-teal-300/60 bg-white/65 text-teal-900 landing-dark:border-teal-300/20 landing-dark:bg-teal-400/12 landing-dark:text-teal-200',
     tag: 'Control empresarial',
     metric: '100%',
     subtitle: 'trazabilidad en auditoría y RBAC',
@@ -124,7 +144,12 @@ const TESTIMONIAL_CARDS = [
   },
   {
     type: 'metric' as const,
-    bg: 'bg-[#10B981] text-[#051B14]',
+    bg: 'border border-emerald-200/80 bg-gradient-to-br from-white/85 via-[#ECFDF5]/74 to-[#DFF7F2]/62 text-[#0F172A] shadow-[0_22px_60px_rgba(16,185,129,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#0F2B2A]/66 landing-dark:via-[#0C1D24]/60 landing-dark:to-[#09121A]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(16,185,129,0.22),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(52,211,153,0.24),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-emerald-200/40',
+    accent: 'text-[#059669] landing-dark:text-emerald-300',
+    tagCls:
+      'border border-emerald-300/60 bg-white/65 text-emerald-900 landing-dark:border-emerald-300/20 landing-dark:bg-emerald-400/12 landing-dark:text-emerald-200',
     tag: 'Crecimiento comercial',
     metric: '15x',
     subtitle: 'retorno proyectado en cierre de cuentas',
@@ -132,7 +157,12 @@ const TESTIMONIAL_CARDS = [
   },
   {
     type: 'quote' as const,
-    bg: 'bg-[#3B28CC] text-white',
+    bg: 'border border-violet-200/80 bg-gradient-to-br from-white/85 via-[#F3F2FF]/74 to-[#E7E9FF]/62 text-[#0F172A] shadow-[0_22px_60px_rgba(124,58,237,0.09),inset_0_1px_1px_rgba(255,255,255,0.95)] landing-dark:border-white/[0.12] landing-dark:from-[#1D1B42]/68 landing-dark:via-[#12142F]/60 landing-dark:to-[#0A0E1E]/72 landing-dark:text-white landing-dark:shadow-[0_26px_75px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
+    orb: 'bg-[radial-gradient(circle,rgba(139,92,246,0.22),transparent_70%)] landing-dark:bg-[radial-gradient(circle,rgba(167,139,250,0.24),transparent_70%)]',
+    sheen: 'via-white/95 landing-dark:via-violet-200/40',
+    accent: 'text-[#7C3AED] landing-dark:text-violet-300',
+    tagCls:
+      'border border-violet-300/60 bg-white/65 text-violet-900 landing-dark:border-violet-300/20 landing-dark:bg-violet-400/12 landing-dark:text-violet-200',
     quote:
       'El portal de clientes eliminó correos innecesarios y nos dio visibilidad total del avance de cada cuenta.',
     author: 'Carlos Salcedo, VP de Operaciones',
@@ -714,12 +744,21 @@ export function LandingWorkflowAndPricing({
         className="h-14 bg-gradient-to-b from-white via-zinc-50/70 to-white transition-colors duration-300 landing-dark:from-[#090A0F] landing-dark:via-white/[0.025] landing-dark:to-[#090A0F]"
       />
 
-      {/* 6. Colorful Metrics & Testimonials Carousel */}
+      {/* 6. Glacial Glass Metrics & Testimonials Carousel */}
       <section
         id="testimonios"
-        className="bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
+        className="relative overflow-hidden bg-white py-16 transition-colors duration-300 sm:py-24 landing-dark:bg-[#090A0F]"
       >
-        <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+        {/* Soft glacial ambient light behind frosted glass carousel */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_80%,transparent_100%)]"
+        >
+          <div className="absolute top-20 left-[12%] h-[340px] w-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.16),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14),transparent_70%)]" />
+          <div className="absolute right-[10%] bottom-12 h-[340px] w-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.14),transparent_70%)] blur-3xl landing-dark:bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.14),transparent_70%)]" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <h2
             data-gsap="reveal-up"
             className="mx-auto max-w-2xl text-center font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#111318] sm:text-5xl landing-dark:text-white"
@@ -727,46 +766,65 @@ export function LandingWorkflowAndPricing({
             Por qué los equipos comerciales eligen CRM Ventas
           </h2>
 
-          <div data-gsap="testimonials-grid" className="mt-12 overflow-hidden py-3 -my-3">
+          <div data-gsap="testimonials-grid" className="mt-12 overflow-x-clip px-2 -mx-2 py-10 -my-10">
             <div ref={testimonialTrackRef} className="flex gap-5 will-change-transform">
               {orderedCards.map((card) => (
                 <article
                   key={card.brand}
                   data-gsap="testimonial-card"
-                  className={`font-card flex min-h-[296px] w-full shrink-0 flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1.5 md:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${card.bg}`}
+                  className={`font-card relative flex min-h-[296px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[26px] p-7 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1.5 md:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${card.bg}`}
                 >
+                  {/* Top glacial glass frost sheen */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${card.sheen}`}
+                  />
+                  {/* Internal glacial refraction orb */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-16 -right-14 h-48 w-48 rounded-full blur-2xl ${card.orb}`}
+                  />
+
                   {card.type === 'quote' ? (
                     <>
-                      <div>
-                        <span className="block font-display text-5xl leading-none font-bold text-[#00D2D2]">
+                      <div className="relative z-10">
+                        <span
+                          className={`block font-display text-5xl leading-none font-bold ${card.accent}`}
+                        >
                           “
                         </span>
-                        <p className="mt-3 text-[15.5px] leading-[1.55] font-medium tracking-[-0.01em] text-white">
+                        <p className="mt-3 text-[15.5px] leading-[1.58] font-medium tracking-[-0.01em] text-slate-800 landing-dark:text-white/95">
                           {card.quote}
                         </p>
                       </div>
-                      <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
-                        <span className="text-xs font-medium text-zinc-300">{card.author}</span>
-                        <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider">
+                      <div className="relative z-10 mt-6 flex items-center justify-between gap-2 border-t border-slate-200/75 pt-4 landing-dark:border-white/12">
+                        <span className="text-xs font-medium text-slate-600 landing-dark:text-zinc-300">
+                          {card.author}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider backdrop-blur-md ${card.tagCls}`}
+                        >
                           {card.brand}
                         </span>
                       </div>
                     </>
                   ) : (
                     <>
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-md bg-black/10 px-2.5 py-1 text-[11px] font-semibold">
+                      <div className="relative z-10 flex items-center justify-between gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${card.tagCls}`}
+                        >
                           {card.tag}
                         </span>
-                        <span className="font-mono text-[10.5px] font-bold tracking-wider opacity-80">
+                        <span className="font-mono text-[10.5px] font-bold tracking-wider text-slate-500 landing-dark:text-zinc-400">
                           {card.brand}
                         </span>
                       </div>
-                      <div className="mt-10">
-                        <p className="font-display text-5xl font-bold tracking-tight tabular-nums">
+                      <div className="relative z-10 mt-10">
+                        <p className="font-display text-5xl font-bold tracking-tight text-[#0F172A] tabular-nums landing-dark:text-white">
                           {card.metric}
                         </p>
-                        <p className="mt-2 text-[14.5px] leading-snug font-medium opacity-90">
+                        <p className="mt-2 text-[14.5px] leading-snug font-medium text-slate-600 landing-dark:text-sky-100/80">
                           {card.subtitle}
                         </p>
                       </div>
@@ -792,7 +850,7 @@ export function LandingWorkflowAndPricing({
                     onClick={() => handleJumpCarousel(idx)}
                     className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
                       active
-                        ? 'w-7 bg-[#111318] landing-dark:bg-[#00D2D2]'
+                        ? 'w-7 bg-[#111318] landing-dark:bg-sky-300'
                         : 'w-2 bg-zinc-300 hover:bg-zinc-400 landing-dark:bg-white/20 landing-dark:hover:bg-white/40'
                     }`}
                   />
@@ -805,7 +863,7 @@ export function LandingWorkflowAndPricing({
                 type="button"
                 onClick={handlePrevCarousel}
                 aria-label="Anterior caso de éxito"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:border-zinc-900 hover:text-[#111318] active:scale-90 landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-[#00D2D2] landing-dark:hover:text-white"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/70 bg-white/75 text-slate-700 shadow-[0_8px_24px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:text-[#111318] active:scale-90 landing-dark:border-white/12 landing-dark:bg-white/[0.06] landing-dark:text-zinc-200 landing-dark:hover:border-sky-300/40 landing-dark:hover:text-white"
               >
                 ←
               </button>
@@ -813,7 +871,7 @@ export function LandingWorkflowAndPricing({
                 type="button"
                 onClick={handleNextCarousel}
                 aria-label="Siguiente caso de éxito"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:border-zinc-900 hover:text-[#111318] active:scale-90 landing-dark:border-white/15 landing-dark:bg-white/[0.05] landing-dark:text-zinc-200 landing-dark:hover:border-[#00D2D2] landing-dark:hover:text-white"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/70 bg-white/75 text-slate-700 shadow-[0_8px_24px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-sky-300 hover:text-[#111318] active:scale-90 landing-dark:border-white/12 landing-dark:bg-white/[0.06] landing-dark:text-zinc-200 landing-dark:hover:border-sky-300/40 landing-dark:hover:text-white"
               >
                 →
               </button>
